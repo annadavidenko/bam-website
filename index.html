@@ -16,7 +16,12 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="icon" href="favicon.ico">
   <link rel="manifest" href="site.webmanifest">
+  
+  <!-- Existing Global Styles -->
   <link rel="stylesheet" href="style.css">
+  
+  <!-- NEW: Biophilic Blueprint Quiz Styles -->
+  <link rel="stylesheet" href="bam-blueprint.css">
   
   <!-- Fallback in case JS fails to load the fade-up animations -->
   <noscript>
@@ -44,7 +49,8 @@
       <a href="products/">Products</a>
       <a href="clinical/">Clinicians</a>
       <a href="investors/">Investors</a>
-      <a href="questionnaire/" class="nav-cta">Join Waitlist</a>
+      <!-- Updated CTA to scroll to the new quiz on this page -->
+      <a href="#bam-quiz-section" class="nav-cta">Run Diagnostics</a>
     </div>
   </nav>
 
@@ -65,7 +71,8 @@
 
     <!-- PRIMARY CTA -->
     <div style="margin: 2rem 0 3rem 0;">
-      <a href="questionnaire/" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">Run Your System Diagnostics →</a>
+      <!-- Updated to scroll to the new quiz on this page -->
+      <a href="#bam-quiz-section" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">Run Your System Diagnostics →</a>
     </div>
 
     <div class="metrics-strip">
@@ -206,6 +213,18 @@
         <div class="sense"><strong>Chronoception</strong><span>Time slowing as you remain present</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- NEW SECTION: INTERACTIVE QUIZ -->
+  <section id="bam-quiz-section" class="fade-up" style="padding: 3rem 0; border-top: 1px solid var(--border-color);">
+    <div class="section-header clay">System Diagnostics</div>
+    <h2>Find Your Living Biome Pod</h2>
+    <p class="section-lead" style="max-width: 800px; margin: 0 auto 2rem auto;">
+      Complete the educational 33-Sense Sensory &amp; Habit Calibration Tool. Based on your current bandwidth, environment, and budget, the system will output your optimal BAM Ecosystem Blueprint.
+    </p>
+    
+    <!-- THIS IS WHERE THE QUIZ APP LOADS -->
+    <div id="bam-blueprint-app"></div>
   </section>
 
   <!-- COMPOSITE PROFILES (De-narrativized) -->
@@ -409,7 +428,11 @@ function googleTranslateElementInit() {
 </script>
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
+<!-- Existing Global Script -->
 <script src="script.js"></script>
+
+<!-- NEW: Biophilic Blueprint Quiz Logic -->
+<script type="module" src="bam-logic.js"></script>
 
 </body>
 </html>
