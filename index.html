@@ -20,7 +20,7 @@
   <!-- Existing Global Styles -->
   <link rel="stylesheet" href="style.css">
   
-  <!-- NEW: Biophilic Blueprint Quiz Styles -->
+  <!-- Biophilic Blueprint Quiz Styles -->
   <link rel="stylesheet" href="bam-blueprint.css">
   
   <!-- Fallback in case JS fails to load the fade-up animations -->
@@ -49,7 +49,6 @@
       <a href="products/">Products</a>
       <a href="clinical/">Clinicians</a>
       <a href="investors/">Investors</a>
-      <!-- Updated CTA to scroll to the new quiz on this page -->
       <a href="#bam-quiz-section" class="nav-cta">Run Diagnostics</a>
     </div>
   </nav>
@@ -71,7 +70,6 @@
 
     <!-- PRIMARY CTA -->
     <div style="margin: 2rem 0 3rem 0;">
-      <!-- Updated to scroll to the new quiz on this page -->
       <a href="#bam-quiz-section" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">Run Your System Diagnostics →</a>
     </div>
 
@@ -215,7 +213,7 @@
     </div>
   </section>
 
-  <!-- NEW SECTION: INTERACTIVE QUIZ -->
+  <!-- INTERACTIVE QUIZ SECTION -->
   <section id="bam-quiz-section" class="fade-up" style="padding: 3rem 0; border-top: 1px solid var(--border-color);">
     <div class="section-header clay">System Diagnostics</div>
     <h2>Find Your Living Biome Pod</h2>
@@ -224,7 +222,13 @@
     </p>
     
     <!-- THIS IS WHERE THE QUIZ APP LOADS -->
-    <div id="bam-blueprint-app"></div>
+    <div id="bam-blueprint-app">
+      <!-- Fallback message just in case JavaScript is slow or fails -->
+      <div style="text-align: center; padding: 4rem 2rem; color: #526156; background: #fcfaf6; border-radius: 16px; border: 1px solid #ddd5c7;">
+        <h3 style="color: #263d2e; margin-bottom: 0.5rem;">Loading Diagnostic Tool...</h3>
+        <p>If this message does not disappear, please ensure JavaScript is enabled in your browser.</p>
+      </div>
+    </div>
   </section>
 
   <!-- COMPOSITE PROFILES (De-narrativized) -->
@@ -431,7 +435,7 @@ function googleTranslateElementInit() {
 <!-- Existing Global Script -->
 <script src="script.js"></script>
 
-<!-- NEW: Biophilic Blueprint Quiz Logic -->
+<!-- Biophilic Blueprint Quiz Logic -->
 <script type="module" src="bam-logic.js"></script>
 
 </body>
