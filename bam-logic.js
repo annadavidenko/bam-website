@@ -1,9 +1,9 @@
-// js/bam-logic.js
+// bam-logic.js
 
 export function initializeBAM(container) {
   if (!container) return;
 
-  // 1. Define your questions, options, and mapping logic
+  // 1. Define your questions
   const questions = [
     {
       id: "q1",
@@ -15,7 +15,7 @@ export function initializeBAM(container) {
         { text: "A dry sponge", value: "sponge", element: "Water", tier: 0 }
       ]
     },
-    // ... Add Q2 through Q16 here ...
+    // Add Q2 through Q16 here in the same format
   ];
 
   // 2. Build the HTML for the quiz
@@ -44,7 +44,7 @@ export function initializeBAM(container) {
 
   quizHTML += `</div>`; // Close questions col
 
-  // 3. Build the results column (initially hidden or showing a placeholder)
+  // 3. Build the results column
   quizHTML += `
       <div class="bam-result-col" id="bam-results-panel">
         <span class="bam-tag">Your Blueprint</span>
@@ -58,7 +58,7 @@ export function initializeBAM(container) {
   // 4. Inject into the DOM
   container.innerHTML = quizHTML;
 
-  // 5. Add Event Listeners for the buttons
+  // 5. Add Event Listeners
   const buttons = container.querySelectorAll('.bam-opt-btn');
   const userSelections = {};
 
@@ -87,9 +87,7 @@ export function initializeBAM(container) {
 function calculateResult(selections) {
   const resultsPanel = document.getElementById('bam-results-panel');
   
-  // Example logic: If they picked "wire" for Q1 and "sponge" for Q2, etc.
-  // This is where you run your matrix scoring algorithm.
-  
+  // Example logic (replace with your actual matrix scoring)
   resultsPanel.innerHTML = `
     <span class="bam-tag">Level 1 Ecosystem</span>
     <h3 class="bam-pod-title">The Cool Mossarium</h3>
