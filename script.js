@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================
-     2. Fade-up on Scroll  ← 🔴 THE FIX
+     2. Fade-up on Scroll (Tall-Section Safe)
      ========================================= */
   const fadeEls = document.querySelectorAll('.fade-up');
 
@@ -67,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced || !('IntersectionObserver' in window)) {
-      // Show instantly for accessibility / old browsers
       fadeEls.forEach(el => el.classList.add('visible'));
     } else {
       const observer = new IntersectionObserver((entries) => {
@@ -78,8 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -60px 0px'
+        threshold: 0.01,
+        rootMargin: '0px 0px 0px 0px'
       });
 
       fadeEls.forEach(el => observer.observe(el));
