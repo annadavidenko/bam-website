@@ -59,4 +59,412 @@
     .fin-table tbody tr.total-row td{background:rgba(16,185,129,.05);color:var(--text-main);font-weight:700;}
     .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem;}
     .phase{padding:1.5rem;background:rgba(28,37,48,.6);border:1px solid var(--border-color);border-radius:12px;position:relative;}
-    .phase.active{border-color:var(--
+    .phase.active{border-color:var(--accent-bio);background:linear-gradient(180deg,rgba(16,185,129,.06) 0%,rgba(28,37,48,.6) 100%);}
+    .phase-num{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-clay);margin-bottom:.65rem;}
+    .phase.active .phase-num{color:var(--accent-bio);}
+    .phase h4{font-size:.95rem;font-weight:700;margin-bottom:.65rem;}
+    .phase p{font-size:.82rem;color:var(--text-body);line-height:1.55;}
+    .traction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;}
+    .traction-item{background:rgba(28,37,48,.5);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;position:relative;}
+    .traction-item .tag{position:absolute;top:.85rem;right:.85rem;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.22rem .55rem;border-radius:999px;background:rgba(16,185,129,.1);color:var(--accent-bio);border:1px solid rgba(16,185,129,.2);}
+    .traction-item .tag.amber{background:rgba(245,158,11,.1);color:var(--accent-gold);border-color:rgba(245,158,11,.2);}
+    .traction-item h4{font-size:.9rem;font-weight:700;margin-bottom:.45rem;color:var(--text-main);padding-right:4.5rem;}
+    .traction-item p{font-size:.82rem;color:var(--text-body);line-height:1.55;}
+    .faq-item{border-bottom:1px solid var(--border-color);padding:1.35rem 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item h4{font-size:.95rem;font-weight:700;margin-bottom:.55rem;color:var(--text-main);}
+    .faq-item p{font-size:.88rem;color:var(--text-body);line-height:1.65;}
+    .founder-card{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;align-items:start;padding:2.5rem;background:linear-gradient(135deg,rgba(28,37,48,.6) 0%,rgba(19,26,36,.4) 100%);border:1px solid var(--border-color);border-radius:16px;backdrop-filter:blur(12px);}
+    .founder-avatar{width:100%;aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent-clay),var(--accent-bio));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px -20px var(--accent-clay-glow);}
+    .founder-avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.98) contrast(1.03) brightness(.98);position:relative;z-index:1;}
+    .founder-avatar::before{content:'AD';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:900;color:#fff;letter-spacing:-.05em;z-index:0;}
+    .founder-avatar::after{content:'';position:absolute;inset:0;border-radius:14px;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 40px rgba(0,0,0,.3);pointer-events:none;z-index:2;}
+    .founder-info h3{font-size:1.35rem;margin-bottom:.35rem;}
+    .founder-role{color:var(--accent-clay);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.25rem;}
+    .founder-bio{color:var(--text-body);font-size:.92rem;line-height:1.7;margin-bottom:1rem;}
+    .founder-bio strong{color:var(--text-main);font-weight:600;}
+    .cta-panel{background:linear-gradient(135deg,rgba(200,118,90,.08) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(200,118,90,.3);border-radius:16px;padding:3rem;text-align:center;position:relative;overflow:hidden;}
+    .cta-panel h2{margin-bottom:1rem;}
+    .cta-panel p{color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;}
+    .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    @media(max-width:900px){
+      .summary-grid,.founder-card{grid-template-columns:1fr;}
+      .founder-avatar{max-width:200px;}
+      .chart-bars{height:190px;gap:.65rem;}
+      .chart-bar-fill{max-width:48px;}
+      .chart-bar-value{font-size:.68rem;}
+    }
+    @media(max-width:640px){
+      .summary-fact{flex-direction:column;gap:.35rem;}
+      .summary-fact .label{min-width:0;}
+      .fin-table{font-size:.78rem;}
+      .fin-table th,.fin-table td{padding:.6rem .7rem;}
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="container">
+
+  <!-- GLOBAL NAVIGATION (LOCKED) -->
+  <nav class="nav">
+    <a href="../" class="logo">
+      <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+      <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links">
+      <a href="../#framework">The Method</a>
+      <a href="../products/">Products</a>
+      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../resources/">Resources</a>
+      <a href="../about/">About</a>
+      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+    </div>
+  </nav>
+
+  <header class="page-header" id="main-content">
+    <a href="../" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+
+    <div class="page-label">Investor Briefing &middot; Karma Strategic Intelligence Inc.</div>
+    <h1>
+      Disciplined Unit Economics.<br>
+      <span class="gradient">Tariff-Proof Ontario Moat.</span>
+    </h1>
+    <p class="page-lead">
+      <strong>Karma Strategic Intelligence Inc.</strong> is creating the <strong>Nature-Assisted Regulation (NAR)</strong> category&mdash;combining 58% hardware margins, ~62% recurring biology refills, a 100% domestic Ontario circular supply chain, and a hard Q3 capital kill gate.
+    </p>
+
+    <div class="metrics-strip">
+      <div class="metric"><div class="metric-value">58% / 62%</div><div class="metric-label">Hardware / Refill Margin</div></div>
+      <div class="metric"><div class="metric-value">$8,115</div><div class="metric-label">Cash-Positive Break-Even</div></div>
+      <div class="metric"><div class="metric-value">$4,000</div><div class="metric-label">HELIX Micro-Grant Ask</div></div>
+      <div class="metric"><div class="metric-value">$260.6K</div><div class="metric-label">Year 3 Projected Revenue</div></div>
+    </div>
+  </header>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="summary" class="fade-up">
+    <div class="section-header clay">Executive Summary</div>
+    <h2>Who We Are, In Numbers</h2>
+
+    <div class="summary-panel">
+      <div class="summary-grid">
+        <div class="summary-text">
+          <h3>The 30-Second Thesis</h3>
+          <p>Modern populations spend ~90% of daily life indoors on flat screens that engage only 6 of 33 biological sensory channels. By decoupling living micro-ecosystems from the $1.4B pet hobby market, B.A.M.&trade; enters the <strong style="color: var(--text-main);">$1.8T global wellness &amp; biophilic design economy</strong> with a zero-factory-rent Ontario supply chain.</p>
+          <p>Our Year 1 wedge targets <strong style="color: var(--text-main);">private-practice Ontario Occupational Therapists (OTs)</strong> who have immediate credit-card authority&mdash;bypassing 6-month hospital procurement cycles. Every clinic receives a 20% referral code, turning a single $249 desk pod into a <strong style="color: var(--text-main);">$2,500+ annual channel</strong>.</p>
+          <p>We enforce 100% prepayment on pilot kits and 50% deposits on $2,190 office 10-packs, hitting cash-positive break-even at just <strong style="color: var(--text-main);">15 Core Kits + 2 Office 10-Packs ($8,115 rev)</strong>&mdash;protected by a strict Q3 Kill Gate.</p>
+
+          <div class="summary-facts">
+            <div class="summary-fact"><span class="label">Legal Entity</span><span class="value">Karma Strategic Intelligence Inc. (Federal Corp. #1001472307)</span></div>
+            <div class="summary-fact"><span class="label">IP Protection</span><span class="value">CIPO Trademark (TMA 1,251,262) &middot; Copyright &middot; Trade Secrets</span></div>
+            <div class="summary-fact"><span class="label">Unit Margins</span><span class="value">57.8% Hardware (~54.8% net) &middot; ~62.0% Recurring Refills</span></div>
+            <div class="summary-fact"><span class="label">Break-Even</span><span class="value">$8,115 Revenue / $4,700 GP (15 Kits + 2 Office 10-Packs)</span></div>
+            <div class="summary-fact"><span class="label">Immediate Ask</span><span class="value">$4,000 CAD Milestone Micro-Grant + 3 Ontario Clinic Intros</span></div>
+            <div class="summary-fact"><span class="label">Year 2 Horizon</span><span class="value">$250,000 CAD Seed Round (Opened Strictly Post-Q3 Proof)</span></div>
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <h4>Request the Investor Pack</h4>
+          <p>Includes our 12-slide 5-Minute HELIX Pitch Deck, Investor One-Pager, Executive Business Plan Booklet, and Unit Economics Sheet.</p>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary btn-block">Request the Investor Pack &rarr;</a>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Clinic%20Introduction" class="btn btn-ghost btn-block" style="margin-top: 0.75rem;">Offer a Warm Clinic Intro &rarr;</a>
+          <p style="margin-top: 1.25rem; font-size: .78rem; color: var(--text-dim); line-height: 1.55;">We respond to all investor, grant, and strategic inquiries within 2 business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET OPPORTUNITY & TRADE MOAT -->
+  <section class="fade-up">
+    <div class="section-header">Market &amp; Geoeconomic Moat</div>
+    <h2>$7.5T Macro Tailwind. 100% Tariff-Proof Architecture.</h2>
+    <p class="section-lead">
+      In 2026, the elimination of the US$800 de minimis threshold and strict CFIA/USDA biological border rules crush traditional cross-border hardware startups. B.A.M.&trade; turns Canadian geography and climate into a defensible moat.
+    </p>
+
+    <div class="grid-3" style="margin-top: 2rem;">
+      <div class="card">
+        <div class="metric-value" style="font-size: 1.65rem;">$1.8T TAM</div>
+        <div class="metric-label" style="margin-top: 0.5rem;">Wellness &amp; Biophilic Design</div>
+        <p style="margin-top: 1rem;">Global wellness reached $7.5T in 2025 (+8.9% YoY) and is projected to hit $10.9T by 2030, led by wellness real estate (+23.2%) and mental wellness (+11%).</p>
+      </div>
+      <div class="card">
+        <div class="metric-value" style="font-size: 1.65rem;">~7,350 OTs</div>
+        <div class="metric-label" style="margin-top: 0.5rem;">Ontario SAM + Boutique Offices</div>
+        <p style="margin-top: 1rem;">37% of Ontario Occupational Therapists practice in ambulatory/community care outside hospitals. Q1 beachhead: 50 GTA/Simcoe private clinics within a 90-minute drive.</p>
+      </div>
+      <div class="card bio">
+        <div class="metric-value" style="font-size: 1.65rem;">0% Tariffs</div>
+        <div class="metric-label" style="margin-top: 0.5rem;">Border-Proof US Licensing</div>
+        <p style="margin-top: 1rem;">100% domestic Ontario sourcing insulates Year 1&ndash;2 COGS. US expansion runs strictly via <strong>Regional IP Licensing</strong> to vetted US builders at ~90%+ margin&mdash;zero cross-border dirt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE ENGINES -->
+  <section id="model" class="fade-up">
+    <div class="section-header">Business Model</div>
+    <h2>Razor-and-Blades Hardware + Recurring Biology + IP.</h2>
+    <p class="section-lead">Zero factory rent. Local Ontario makers and Canadian breeders fulfill on demand, protecting working capital and net contribution margins (~54.8% after ~3% Stripe fees).</p>
+
+    <div class="engine-grid">
+      <div class="engine-card">
+        <div class="card-icon">&#9672;</div>
+        <h4>Tier 0 &amp; Tier 1 Entry</h4>
+        <p>$0 Forager Window Jar&trade; Guide (top-of-funnel trust + $9.99 workbook) &amp; $99 Founding Pilot Kit (100% Zero-Bug 30-day trial).</p>
+        <div class="engine-revenue"><strong>Pilot BOM:</strong> $72 CAD &middot; <strong>GP:</strong> $27 (27.3%)</div>
+      </div>
+      <div class="engine-card" style="border-color:rgba(16,185,129,.3);">
+        <div class="card-icon" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:var(--accent-bio);">&#10022;</div>
+        <h4>Tier 2: Pro Bio-Pod&trade;</h4>
+        <p>Core profit engine for private OTs and D2C desks. Upcycled glass, Ontario ceramic, hardy moss, sensor clip &amp; self-cleaning bio-loop.</p>
+        <div class="engine-revenue"><strong>Retail:</strong> $249 CAD &middot; <strong>BOM:</strong> $105 &middot; <strong>GP:</strong> $144 (57.8%)</div>
+      </div>
+      <div class="engine-card">
+        <div class="card-icon">&#9673;</div>
+        <h4>Recurring Bio &amp; Moss Refills</h4>
+        <p>Seasonal dormant moss discs and bio-crew refreshes every 3&ndash;6 months, triggered by optional Day-45/90 QR nudges (45&ndash;50% retention modeled).</p>
+        <div class="engine-revenue"><strong>Retail:</strong> $29&ndash;$59 &middot; <strong>Margin:</strong> ~62.0% Gross</div>
+      </div>
+      <div class="engine-card">
+        <div class="card-icon">&#9671;</div>
+        <h4>B2B Offices &amp; Leasing</h4>
+        <p>$2,190 Office 10-Packs (50% deposit), $249/mo Desk-as-a-Service leasing, and $349 Live Prop Workshops for hybrid teams.</p>
+        <div class="engine-revenue"><strong>10-Pack BOM:</strong> $920 &middot; <strong>GP:</strong> $1,270 (58.0%)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-YEAR CONSERVATIVE PRO FORMA -->
+  <section id="financials" class="fade-up">
+    <div class="section-header">Financial Projections</div>
+    <h2>3-Year Conservative Pro Forma (CAD)</h2>
+    <p class="section-lead">Intentionally conservative, cash-neutral incubation model accounting for ~3% Stripe fees, 45&ndash;50% refill retention, and a 3% winter DOA biological replacement reserve.</p>
+
+    <table class="fin-table">
+      <thead>
+        <tr>
+          <th>Revenue Stream (CAD)</th>
+          <th>Year 1 (OT Validation)</th>
+          <th>Year 2 (Office Scale)</th>
+          <th>Year 3 (Regional + US IP)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Core &amp; Pilot Kits</td><td>40 units (~$8,460)</td><td>180 units (~$41,820)</td><td>450 units (~$108,000)</td></tr>
+        <tr><td>B2B 10-Packs &amp; Workshops</td><td>3 bundles (~$6,570)</td><td>15 bundles (~$32,850)</td><td>40 bundles (~$87,600)</td></tr>
+        <tr><td>Refills, Books &amp; Digital IP</td><td>~$2,500</td><td>~$18,500</td><td>~$65,000</td></tr>
+        <tr class="total-row"><td>Total Projected Revenue</td><td>~$17,530</td><td>~$93,170</td><td>~$260,600</td></tr>
+        <tr class="total-row"><td>Net Contribution (~55% after fees)</td><td>~$9,640</td><td>~$51,240</td><td>~$143,330</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chart-wrap" style="margin-top: 2.5rem;">
+      <div class="chart-title">Conservative 3-Year Revenue Trajectory (CAD)</div>
+      <div class="chart-bars">
+        <div class="chart-bar" style="height: 10%;"><span class="chart-bar-value">$17.5K</span><div class="chart-bar-fill" style="height: 100%;"></div></div>
+        <div class="chart-bar" style="height: 36%;"><span class="chart-bar-value">$93.2K</span><div class="chart-bar-fill" style="height: 100%;"></div></div>
+        <div class="chart-bar" style="height: 100%;"><span class="chart-bar-value">$260.6K</span><div class="chart-bar-fill" style="height: 100%;"></div></div>
+      </div>
+      <div class="chart-labels">
+        <div class="chart-label">Year 1 (OT Pilot)</div>
+        <div class="chart-label">Year 2 (Offices)</div>
+        <div class="chart-label">Year 3 (US IP)</div>
+      </div>
+    </div>
+
+    <div class="highlight-box clay" style="margin-top: 2rem;">
+      <strong>Immediate $4,000 CAD HELIX Micro-Grant Allocation:</strong> $1,400 (35%) first micro-batch of 10 pilot kits &middot; $1,200 (30%) $2M CGL &amp; Product Liability Insurance &middot; $800 (20%) winter thermal packaging &amp; Ontario pilot logistics &middot; $600 (15%) $50 Bouncy Bobby card test + printed Sensory Profiles.
+    </div>
+  </section>
+
+  <!-- 12-MONTH ROADMAP & STRICT Q3 KILL GATE -->
+  <section id="roadmap" class="fade-up">
+    <div class="section-header">Execution &amp; Capital Discipline</div>
+    <h2>12-Month Roadmap &amp; Strict Q3 Kill Gate</h2>
+    <p class="section-lead">Zero fixed Year-1 payroll. Local makers and Canadian breeders fulfill on demand, backed by hard validation gates.</p>
+
+    <div class="roadmap">
+      <div class="phase active">
+        <div class="phase-num">Q1 &middot; Validation</div>
+        <h4>Foundation &amp; $50 Test</h4>
+        <p>Bind $2M CGL insurance; run $50 Bouncy Bobby card test (10 OTs); build 10 pilot kits; launch 10-page white paper to 50 Ontario clinics.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-num">Q2 &middot; Pilot Proof</div>
+        <h4>Break-Even Milestone</h4>
+        <p>Close &ge;5 paid clinic pre-sales; hit cash-positive break-even (15 Kits + 2 Office 10-Packs = $8,115 rev); onboard 2 backup breeders.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-num">Q3 &middot; Kill Gate &amp; IP</div>
+        <h4>Refills &amp; Book 1</h4>
+        <p>Launch automated refills, Book 1 (<em>Core Method</em>), and anonymous <em>90-Day Pilot Outcomes Report</em>; onboard subsidized Ontario co-op (SWPP).</p>
+      </div>
+      <div class="phase">
+        <div class="phase-num">Q4 &middot; B2B Scale</div>
+        <h4>Offices &amp; Seed Room</h4>
+        <p>Scale $2,190 Office 10-Packs &amp; 20% clinic affiliates; handoff fulfillment to local Ontario 3PL; open $250K Seed data room.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box bio" style="margin-top: 2rem;">
+      <strong>Strict Q3 Capital Kill Gate:</strong> If fewer than <strong>5 Ontario clinics pre-buy by Q3</strong>, Karma Strategic Intelligence Inc. immediately halts physical hardware inventory and pivots capital to ~90%-margin digital books, white papers, and Regional IP Licensing.
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="fade-up">
+    <div class="section-header">Founder &amp; Execution Proof</div>
+    <h2>Anna Davidenko</h2>
+
+    <div class="founder-card">
+      <div class="founder-avatar"><img src="../annaD.jpg" alt="Anna Davidenko, Founder &amp; CEO of Biophilic Anchor Method"></div>
+      <div class="founder-info">
+        <h3>Founder &amp; CEO &middot; Forensic Systems Architect</h3>
+        <div class="founder-role">Karma Strategic Intelligence Inc. (Federal Corp. #1001472307)</div>
+
+        <p class="founder-bio">
+          Anna neutralizes the four biggest risks of a solo hardware founder: <strong>4 years of physical glass-retail operations</strong> (Co-Founder, Boroheads Glass Gallery Boutique, Toronto&mdash;proving glass sourcing, margins, and vendor logistics), <strong>dual 4.0 GPAs at Seneca Polytechnic</strong> in Interactive Media Design (in-house web, quiz, 3D specs) and Honours BCIA (PIPEDA privacy, governance, audit), and <strong>4 years of live testing across 11 Ontario bio-labs</strong>.
+        </p>
+
+        <div class="credential-list">
+          <span class="credential">4 Yrs Glass Retail Ops (Boroheads, Toronto)</span>
+          <span class="credential">Dual 4.0 GPA &mdash; Seneca Polytechnic (IMD &amp; BCIA)</span>
+          <span class="credential">Addictions &amp; Community Services (Honours)</span>
+          <span class="credential">224 Hospital Days &middot; 11 Live Bio-Labs</span>
+          <span class="credential">CIPO Reg. TMA 1,251,262</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTOR Q&A -->
+  <section id="qa" class="fade-up">
+    <div class="section-header">Investor Q&amp;A</div>
+    <h2>Key Due-Diligence Questions</h2>
+    <p class="section-lead">Direct answers to the operational, regulatory, and financial questions investors ask most.</p>
+
+    <div style="max-width: 840px;">
+      <div class="faq-item">
+        <h4>How do you ship living moss in Canadian winters or into the US?</h4>
+        <p>From November to March, courier orders use dehydrated/dormant Canadian moss discs that rehydrate cleanly upon unboxing, paired with thermal liners and 72-hour heat packs (fully loaded into our $105 BOM), plus direct local hand-delivery across GTA/Simcoe clinics. For the US, we never ship physical soil across the border&mdash;we scale strictly via <strong>Regional IP Licensing</strong> to vetted US builders at ~90%+ margin, bypassing 2026 tariffs and CFIA/USDA border rules completely.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Could Health Canada or AODA flag this as a medical device or ESA?</h4>
+        <p>No. We enforce a strict <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong> non-clinical firewall: zero diagnostic, treatment, or cure claims; explicit disclosure that B.A.M. is not an AODA Service Animal or ESA; PIPEDA zero-biometric privacy on all QR check-ins; CFIA-exempt domestic species; and $2,000,000 CGL &amp; Product Liability Insurance bound prior to commercial delivery.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if adult OTs or office managers reject the &ldquo;Bouncy Bobby&rdquo; springtails?</h4>
+        <p>We test before we spend: our $50 Bouncy Bobby card test with 10 Ontario OTs runs before committing print capital. If &ge;30% hesitate on micro-fauna, our <strong>100% Zero-Bug Tier 1 Mineral &amp; Moss Pod</strong> immediately elevates as a co-equal flagship with zero lost sales.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do you protect working capital as a solo founder?</h4>
+        <p>Zero factory rent and zero Year-1 fixed payroll. We enforce 100% prepayment on pilot kits and 50% upfront deposits on $2,190 Office 10-Packs so customer cash funds local maker production. In Q3, we onboard a government-subsidized Ontario co-op student (SWPP) before transitioning to a local 3PL in Q4.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;" class="fade-up">
+    <div class="cta-panel">
+      <h2>Ready to Review the Full Data Room?</h2>
+      <p>Request our 5-Minute HELIX Pitch Deck, Investor One-Pager, and Executive Business Plan Booklet&mdash;or introduce us to a private Ontario OT clinic.</p>
+
+      <div class="cta-row">
+        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary">Request the Investor Pack &rarr;</a>
+        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Question" class="btn btn-ghost">Ask a Question</a>
+      </div>
+
+      <p style="margin-top:1.5rem;font-size:.8rem;color:var(--text-dim);">We respond to all serious inquiries within 2 business days.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- GLOBAL FOOTER (LOCKED) -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="logo">
+          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
+        </a>
+        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="../about/">About BAM</a>
+        <a href="../products/">Products</a>
+        <a href="../resources/">Resources</a>
+        <a href="../impact/">Community Impact</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Audiences</h5>
+        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../evidence-base/">Evidence Base</a>
+        <a href="./">Investors</a>
+        <a href="../questionnaire/">5-Elements Quiz</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal &amp; Ethics</h5>
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+      </div>
+      <div class="footer-disclaimer">
+        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Wash hands after handling soil or living moss. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+      </div>
+      <div class="footer-copyright">
+        <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted);">
+          <strong style="color: var(--text-main);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
+        </div>
+      </div>
+    </div>
+
+    <div id="google_translate_element"></div>
+  </div>
+</footer>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,fr,es,zh-CN,ar,hi,pt,ru,ja,ko',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- EXTERNAL JAVASCRIPT -->
+<script src="../script.js"></script>
+
+</body>
+</html>
