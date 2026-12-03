@@ -339,7 +339,8 @@ footer{background:var(--bg-panel);padding:4rem 0 2.5rem;border-top:1px solid var
 .footer-disclaimer{font-size:.72rem;color:var(--text-dim);line-height:1.6;max-width:900px;padding:1rem 1.25rem;background:rgba(255,255,255,.02);border-left:2px solid var(--border-bright);border-radius:0 6px 6px 0;}
 .footer-copyright{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;color:var(--text-dim);font-size:.75rem;padding-top:.5rem;}
 
-.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+/* Ensure all sections stay visible across all subpages */
+.fade-up{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease;}
 .fade-up.visible{opacity:1;transform:translateY(0);}
 
 /* =========================================
