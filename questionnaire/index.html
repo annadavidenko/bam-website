@@ -349,9 +349,9 @@
       <!-- ENVIRONMENTAL BLUEPRINT TABLE -->
       <div id="blueprintContainer"></div>
 
-      <!-- 4-NODE BREAKDOWN -->
+      <!-- 5-NODE BREAKDOWN -->
       <div class="node-breakdown">
-        <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 4-Node BAM You-Niverse Integration Plan</h4>
+        <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 5-Node BAM You-Niverse Integration Plan</h4>
         <div class="node-item">
           <strong>Node 1: You-niverse &amp; Geoeconomy</strong>
           <span id="node1"></span>
@@ -367,6 +367,11 @@
         <div class="node-item">
           <strong>Node 4: Living Companions &amp; Everyday Materials</strong>
           <span id="node4"></span>
+        </div>
+        <!-- NEW NODE 5 ADDED HERE -->
+        <div class="node-item" style="border-top:1px solid var(--border-bright); padding-top:1rem; margin-top:1rem;">
+          <strong>Node 5: The Smart Economy (Bio &gt; Techno)</strong>
+          <span id="node5"></span>
         </div>
       </div>
 
@@ -524,6 +529,7 @@ function googleTranslateElementInit() {
     const node2 = document.getElementById('node2');
     const node3 = document.getElementById('node3');
     const node4 = document.getElementById('node4');
+    const node5 = document.getElementById('node5'); // NEW
     const primaryTierLink = document.getElementById('primaryTierLink');
 
     // 1. LIFESTYLE PACE
@@ -672,7 +678,7 @@ function googleTranslateElementInit() {
       </div>
     `;
 
-    // 5. 4-NODE INTEGRATION PLAN
+    // 5. 5-NODE INTEGRATION PLAN
     node1.innerText = env === "sterile"
       ? "Optimized for clean, contained spaces where low maintenance and minimal environmental variables matter most."
       : env === "clinic"
@@ -694,6 +700,17 @@ function googleTranslateElementInit() {
       : kingdom === "flora"
       ? "Uses hardy moss and plant life as grounded reminders of growth and natural cycles without clinical claims."
       : "Frames aquatic, reptile, or insect observation as a thoughtful study of living systems, care boundaries, and sensory awareness.";
+
+    // NODE 5: THE SMART ECONOMY (NEW)
+    if (kingdom === "fauna") {
+      node5.innerText = "By choosing an aquatic or reptile pod, you are supporting local Ontario breeders and specialty pet shops, transitioning their inventory from a casual hobby into critical wellness infrastructure.";
+    } else if (kingdom === "insecta") {
+      node5.innerText = "By choosing a micro-fauna pod, you are supporting the emerging Canadian springtail and formicarium breeding economy, turning microscopic biology into a scalable wellness asset.";
+    } else if (kingdom === "mineralia") {
+      node5.innerText = "By choosing a mineral pod, you are supporting local geologists and ceramicists, proving that non-living natural elements are just as vital to human regulation as living ones.";
+    } else {
+      node5.innerText = "By choosing a flora pod, you are supporting Ontario moss growers and ceramicists. You are part of a Bio-First movement that repurposes the plant nursery industry into a preventative sensory supply chain.";
+    }
 
     // INJECT INTO DOM
     stateHeading.innerText = `Matched Ecosystem: ${podName}`;
