@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B.A.M. Ecosystem Blueprint | 33-Sense &amp; 5-Element Quiz</title>
-  <meta name="description" content="Discover your sensory focus, seasonal rhythm, and living-system match with the Biophilic Anchor Method™ (B.A.M.). Non-clinical, educational, and printable.">
+  <title>B.A.M.™ Environmental Blueprint | 9-Node Sensory &amp; Rhythm Diagnostic</title>
+  <meta name="description" content="Discover your Lifestyle Pace, Sensory Gap Score, 5-Elements calibration, and matched Biophilic Anchor Method™ (B.A.M.) ecosystem. 100% non-clinical, educational, and printable.">
   <meta name="theme-color" content="#0a0d12">
   
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -50,6 +50,14 @@
     .profile-meta-box strong{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent-clay);margin-bottom:.3rem;}
     .profile-meta-box span{font-size:.92rem;color:var(--text-main);line-height:1.5;}
 
+    .blueprint-box{margin-top:1.5rem;padding:1.5rem;background:rgba(16,185,129,.06);border:1px dashed var(--accent-bio);border-radius:12px;}
+    .blueprint-box h4{color:var(--accent-bio);margin-bottom:.5rem;font-size:1.05rem;letter-spacing:.4px;text-transform:uppercase;}
+    .blueprint-table{width:100%;font-size:.9rem;border-collapse:collapse;margin-top:.75rem;}
+    .blueprint-table tr{border-bottom:1px solid var(--border-bright);}
+    .blueprint-table tr:last-child{border-bottom:none;}
+    .blueprint-table td{padding:9px 4px;vertical-align:top;color:var(--text-body);line-height:1.5;}
+    .blueprint-table td:first-child{width:32%;color:var(--text-main);font-weight:700;}
+
     .node-breakdown{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-bright);}
     .node-item{margin-bottom:1rem;font-size:.9rem;line-height:1.6;}
     .node-item strong{color:var(--accent-bio);display:block;margin-bottom:.2rem;}
@@ -60,12 +68,13 @@
     @media(max-width:900px){
       .options-grid,.profile-meta-grid{grid-template-columns:1fr;}
       .quiz-container{padding:1.5rem;}
+      .blueprint-table td:first-child{width:40%;}
     }
     @media print{
       .nav,.nav-toggle,.back-link,.quiz-container,.result-actions,footer,#google_translate_element,.skip-link{display:none !important;}
       body{background:#fff !important;color:#111 !important;}
       #result{display:block !important;border:1px solid #333 !important;background:#fff !important;color:#111 !important;margin-top:0 !important;}
-      #result h2,#result p,.profile-meta-box span,.crisis-notice-box,.node-item{color:#111 !important;}
+      #result h2,#result p,.profile-meta-box span,.crisis-notice-box,.node-item,.blueprint-table td{color:#111 !important;}
     }
   </style>
 </head>
@@ -97,10 +106,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">3-Minute Ecosystem Blueprint &middot; Educational Tool</div>
+    <div class="page-label">9-Node Ecosystem Blueprint &middot; Educational Diagnostic</div>
     <h1>Find Your Living Biome Pod</h1>
     <p class="page-lead">
-      Our 33-sense observational lens spans living micro-ecosystems, aquatics, reptiles, insects, and mineral/stone anchors across a 42-biopod framework and 5-Elements cues. Answer six quick questions to generate a printable blueprint for your space—<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
+      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Deficit</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
     </p>
   </header>
 
@@ -117,7 +126,7 @@
       <!-- Q1: ENVIRONMENT (Node 1) -->
       <div class="question-block">
         <div class="question-title">1. Where will this setup live? (Node 1: You-niverse &amp; Geoeconomy)</div>
-        <span class="question-sub">Tailors hardware format and care expectations to your physical space and routine.</span>
+        <span class="question-sub">Tailors hardware containment and care expectations to your physical space.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="sterile" required>
@@ -125,11 +134,11 @@
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="office">
-            <div class="option-text"><strong>Office or Shared Desk</strong>Needs to look calm, tidy, and practical for workdays without distracting others.</div>
+            <div class="option-text"><strong>Office or Shared Desk</strong>Needs to look calm, tidy, and practical for workdays without distracting colleagues.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="clinic">
-            <div class="option-text"><strong>Private OT / Wellness Practice</strong>Supports calm desk or room presence with zero extra charting.</div>
+            <div class="option-text"><strong>Private OT / Wellness Practice</strong>Supports calm desk or session-room presence with zero extra charting.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="home">
@@ -145,7 +154,7 @@
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="flora" required>
-            <div class="option-text"><strong>Plants &amp; Moss</strong>Hardy moss, terrarium greenery, and quiet botanical growth.</div>
+            <div class="option-text"><strong>Plants &amp; Moss</strong>Hardy Canadian moss, terrarium greenery, and quiet botanical growth.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="fauna">
@@ -164,12 +173,12 @@
 
       <!-- Q3: SENSORY CHANNEL (33 Senses) -->
       <div class="question-block">
-        <div class="question-title">3. Which everyday sensory cue feels most refreshing to you?</div>
-        <span class="question-sub">Screens lean heavily on flat glass; pick the physical cue you want more of in your space.</span>
+        <div class="question-title">3. Which everyday sensory cue feels most missing in your room?</div>
+        <span class="question-sub">Screens engage only 6 of 33 sensory sub-modalities; pick the physical cue you miss most.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="visual" required>
-            <div class="option-text"><strong>Sight &amp; Natural Motion</strong>Organic shapes, greenery, or gentle visual movement away from screens.</div>
+            <div class="option-text"><strong>Sight &amp; Natural Motion</strong>Organic fractal shapes, greenery, or gentle motion away from flat glass.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="tactile">
@@ -177,7 +186,7 @@
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="olfactory">
-            <div class="option-text"><strong>Scent &amp; Earthiness</strong>The familiar, grounding scent of damp moss and rain (<em>geosmin</em>).</div>
+            <div class="option-text"><strong>Scent &amp; Earthiness</strong>The grounding scent of damp moss and rain (<em>geosmin</em>).</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="auditory">
@@ -193,39 +202,39 @@
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="spring" required>
-            <div class="option-text"><strong>Spring (Cool-to-Mild &amp; Fresh)</strong>New growth, light airiness, and starting fresh habits.</div>
+            <div class="option-text"><strong>Spring (Air &amp; Renewal)</strong>Cool-to-mild freshness, new growth, and starting clean daily habits.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="summer">
-            <div class="option-text"><strong>Summer (Warm &amp; Sunlit)</strong>Bright daylight cues, warmth, and active daytime energy.</div>
+            <div class="option-text"><strong>Summer (Fire / Daylight &amp; Warmth)</strong>Bright natural light cues, warmth, and active daytime energy.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="autumn">
-            <div class="option-text"><strong>Autumn (Crisp &amp; Grounded)</strong>Cooler air, earthy tones, and steady focus.</div>
+            <div class="option-text"><strong>Autumn (Minerals &amp; Grounding)</strong>Crisp air, earthy tones, and steady, structured focus.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="winter">
-            <div class="option-text"><strong>Winter (Cold-Season &amp; Quiet)</strong>Low-key stillness, indoor warmth, and simple low-chore routines.</div>
+            <div class="option-text"><strong>Winter (Water &amp; Stillness)</strong>Low-key stillness, indoor warmth, and simple low-chore routines.</div>
           </label>
         </div>
       </div>
 
-      <!-- Q5: CARE BANDWIDTH -->
+      <!-- Q5: CARE BANDWIDTH (Lifestyle Pace) -->
       <div class="question-block">
         <div class="question-title">5. What is your realistic weekly care bandwidth?</div>
-        <span class="question-sub">Designed for zero guilt—and letting go easily when a setup or space isn&rsquo;t a match.</span>
+        <span class="question-sub">Determines your Lifestyle Pace so your anchor never becomes another chore or source of guilt.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="zero" required>
-            <div class="option-text"><strong>Minimal / Low-Chore</strong>Prefer sealed or low-maintenance setups with minimal ongoing tasks.</div>
+            <div class="option-text"><strong>Zero Chore</strong>I need a sealed or minimal-upkeep anchor that thrives even during busy weeks.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="weekly">
-            <div class="option-text"><strong>~5 Minutes / Week</strong>Happy with a brief weekly mist or quick visual check-in.</div>
+            <div class="option-text"><strong>~5 Minutes / Week</strong>A quick weekly misting and visual check fits naturally into my schedule.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="daily">
-            <div class="option-text"><strong>Hands-On Routine</strong>Enjoy regular observation, care steps, and learning living-system rhythms.</div>
+            <div class="option-text"><strong>Hands-On Daily Ritual</strong>I enjoy daily observation, tending, and learning living-system rhythms.</div>
           </label>
         </div>
       </div>
@@ -250,19 +259,83 @@
         </div>
       </div>
 
-      <button type="submit" class="btn-submit">Generate My Ecosystem Blueprint &rarr;</button>
+      <!-- Q7: CHRONOBIOLOGY (Node 5) -->
+      <div class="question-block">
+        <div class="question-title">7. When does your daily energy dip hardest? (Node 5: Daylight Rhythm)</div>
+        <span class="question-sub">Natural light and visual cues help anchor your daily desk cadence around predictable energy dips.</span>
+        <div class="options-grid">
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="chrono" value="morning" required>
+            <div class="option-text"><strong>Morning Fog</strong>Slow start to the day; I benefit from bright daylight cues and crisp visual contrast.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="chrono" value="afternoon">
+            <div class="option-text"><strong>Afternoon Slump (Around 3 PM)</strong>Mid-day screen wall; I need a 60-second visual and tactile desk reset.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="chrono" value="night">
+            <div class="option-text"><strong>Wired in the Evening</strong>Hard to unplug after hours; I need a quiet, low-glare wind-down cue.</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q8: ATTENTIONAL RESTORATION (Node 6) -->
+      <div class="question-block">
+        <div class="question-title">8. What kind of mental fatigue hits you most? (Node 6: Soft Fascination)</div>
+        <span class="question-sub">Different desk demands drain attention differently; &ldquo;soft fascination&rdquo; gives focused effort a rest.</span>
+        <div class="options-grid">
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="fatigue" value="decision" required>
+            <div class="option-text"><strong>Decision Fatigue</strong>Too many choices all day; I need clean, minimalist visual simplicity.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="fatigue" value="task">
+            <div class="option-text"><strong>Task &amp; Screen Fatigue</strong>Hours on spreadsheets, code, or documents; I need gentle organic motion.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="fatigue" value="social">
+            <div class="option-text"><strong>People &amp; Meeting Fatigue</strong>Back-to-back calls or clients; I need a quiet, grounded physical anchor.</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q9: SENSORY THRESHOLD (Node 7) -->
+      <div class="question-block">
+        <div class="question-title">9. How do you respond to a busy, high-input room? (Node 7: Sensory Density)</div>
+        <span class="question-sub">Calibrates the visual complexity of your pod to match your natural sensory threshold.</span>
+        <div class="options-grid">
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="processing" value="low_input" required>
+            <div class="option-text"><strong>Low-Stimulus Preference</strong>Busy rooms drain me fast; I prefer calm, enclosed, predictable setups.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="processing" value="high_input">
+            <div class="option-text"><strong>High-Interest Observer</strong>Static objects bore me; I stay engaged with living movement and ecological detail.</div>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Generate My Environmental Blueprint &rarr;</button>
     </form>
 
     <!-- PRINTABLE OUTPUT -->
     <div id="result" aria-live="polite">
-      <div class="result-kicker">Your Personalized Blueprint &middot; B.A.M.&trade;</div>
+      <div class="result-kicker">Your Personalized Environmental Blueprint &middot; B.A.M.&trade;</div>
       <h2 id="profileStateHeading"></h2>
       <div class="result-type" id="resultType"></div>
       <p id="resultText"></p>
 
       <div class="profile-meta-grid">
         <div class="profile-meta-box">
-          <strong>5-Elements &amp; Seasonal Pairing</strong>
+          <strong>Your Required Lifestyle Pace</strong>
+          <span id="lifestylePace"></span>
+        </div>
+        <div class="profile-meta-box">
+          <strong>What You Are Currently Missing</strong>
+          <span id="missingFocus"></span>
+        </div>
+        <div class="profile-meta-box">
+          <strong>5-Elements &amp; Seasonal Calibration</strong>
           <span id="elementsFocus"></span>
         </div>
         <div class="profile-meta-box">
@@ -271,9 +344,12 @@
         </div>
       </div>
 
+      <!-- ENVIRONMENTAL BLUEPRINT TABLE (NODE 8) -->
+      <div id="blueprintContainer"></div>
+
       <!-- 4-NODE BREAKDOWN -->
       <div class="node-breakdown">
-        <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 4-Node BAM You-Niverse Summary</h4>
+        <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 4-Node BAM You-Niverse Integration Plan</h4>
         <div class="node-item">
           <strong>Node 1: You-niverse &amp; Geoeconomy</strong>
           <span id="node1"></span>
@@ -406,6 +482,7 @@ function googleTranslateElementInit() {
       preselectValue('env', 'sterile');
       preselectValue('kingdom', 'mineralia');
       preselectValue('care', 'zero');
+      preselectValue('processing', 'low_input');
     }
   }
 
@@ -427,13 +504,19 @@ function googleTranslateElementInit() {
     const season = document.querySelector('input[name="season"]:checked').value;
     const care = document.querySelector('input[name="care"]:checked').value;
     const economy = document.querySelector('input[name="economy"]:checked').value;
+    const chrono = document.querySelector('input[name="chrono"]:checked').value;
+    const fatigue = document.querySelector('input[name="fatigue"]:checked').value;
+    const processing = document.querySelector('input[name="processing"]:checked').value;
 
     const resultDiv = document.getElementById('result');
     const stateHeading = document.getElementById('profileStateHeading');
     const resultType = document.getElementById('resultType');
     const resultText = document.getElementById('resultText');
+    const lifestylePaceEl = document.getElementById('lifestylePace');
+    const missingFocusEl = document.getElementById('missingFocus');
     const elementsFocus = document.getElementById('elementsFocus');
     const senseFocus = document.getElementById('senseFocus');
+    const blueprintContainer = document.getElementById('blueprintContainer');
 
     const node1 = document.getElementById('node1');
     const node2 = document.getElementById('node2');
@@ -441,20 +524,48 @@ function googleTranslateElementInit() {
     const node4 = document.getElementById('node4');
     const primaryTierLink = document.getElementById('primaryTierLink');
 
+    // 1. LIFESTYLE PACE (Cross-referencing Care Bandwidth & Environment)
+    let lifestylePace = "";
+    if (care === "zero" || env === "sterile") {
+      lifestylePace = "The Frictionless Minimalist — You need a zero-chore, zero-guilt anchor that stays steady even when your schedule goes into overdrive.";
+    } else if (care === "weekly") {
+      lifestylePace = "The Rhythmic Observer — You thrive with a predictable ~5-minute weekly reset that mirrors your own need for a screen break.";
+    } else {
+      lifestylePace = "The Active Steward — You enjoy a hands-on daily ritual that pulls focus away from screens and into tangible observation.";
+    }
+
+    // 2. WHAT YOU ARE MISSING & WHY IT WORKS (Primary Sense)
+    let missingFocus = "";
+    let whyItWorks = "";
+    if (sense === "tactile") {
+      missingFocus = "Mechanoreception & Thermoreception (Tactile & Temperature Grounding)";
+      whyItWorks = "Because your day lacks physical texture and temperature contrast, this setup pairs cool mineral stone with tactile surfaces to interrupt the flat feedback loop of a keyboard and glass screen.";
+    } else if (sense === "visual") {
+      missingFocus = "Visual Soft Fascination & Depth Perception (Eye-Muscle Rest)";
+      whyItWorks = "Because straight digital lines and close-up glare fatigue your eyes, organic fractal geometry and gentle natural motion allow visual focus to soften and rest.";
+    } else if (sense === "olfactory") {
+      missingFocus = "Natural Earth & Damp-Moss Cues (Geosmin Familiarity)";
+      whyItWorks = "Indoor air rarely carries natural earth signals; subtle damp-moss and soil cues (geosmin) bring a familiar outdoor sensory anchor straight to your desk.";
+    } else {
+      missingFocus = "Natural Acoustic Pacing & Quiet Room Rhythm";
+      whyItWorks = "Repetitive office or device noise fragments attention; gentle water movement or quiet environmental pacing softens harsh room transitions.";
+    }
+
     const seasonMap = {
       spring: "Spring Rhythm (Air & Renewal)",
-      summer: "Summer Rhythm (Daylight & Warmth)",
+      summer: "Summer Rhythm (Fire / Daylight & Warmth)",
       autumn: "Autumn Rhythm (Minerals & Grounding)",
       winter: "Winter Rhythm (Water & Stillness)"
     };
 
     const senseMap = {
-      visual: "Sight & Natural Motion (Resting eyes from flat screens with organic visual cues)",
-      tactile: "Touch & Temperature (Cool stone, smooth glass, or textured natural surfaces)",
-      olfactory: "Scent & Earthiness (Subtle damp-moss / geosmin cues in appropriate setups)",
-      auditory: "Sound & Pacing (Calm water cues or quiet, low-noise desk rhythms)"
+      visual: "Sight & Natural Motion (Soft fascination away from flat screens)",
+      tactile: "Touch & Temperature (Cool stone, smooth glass, and natural texture)",
+      olfactory: "Scent & Earthiness (Subtle damp-moss / geosmin cues where appropriate)",
+      auditory: "Sound & Pacing (Calm water cues or quiet, unhurried desk rhythm)"
     };
 
+    // 3. MATCHED BIOPOD & COMMERCIAL TIER
     let podName = "Anchored Biome Pod™ Setup";
     let tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
     let summary = "";
@@ -463,55 +574,123 @@ function googleTranslateElementInit() {
     if (economy === "diy") {
       podName = "$0 Forager Window Jar™ Starter Path";
       tierText = "Free Guide · DIY Entry ($0 CAD)";
-      summary = "You prefer starting free and hands-on. Our $0 Forager Window Jar™ guide walks through putting together a simple jar setup with household and local natural materials while keeping expectations realistic and low-pressure.";
+      summary = "You prefer starting free and hands-on. Our <strong>$0 Forager Window Jar&trade; Guide</strong> shows how to assemble a simple jar setup with household and local natural materials while keeping expectations realistic and low-pressure.";
       link = "../resources/";
     } else if (env === "sterile" || care === "zero") {
-      podName = "Sterile / Low-Chore Mineral & Stone Anchor";
+      podName = "Sterile / Low-Chore Mineral & Moss Anchor";
       tierText = "Tier 1 · Founding Pilot / Zero-Bug Option ($99 CAD)";
-      summary = "Because you selected a sterile or low-chore setup, this path prioritizes clean containment, low maintenance, and tactile mineral/stone or enclosed cues without open-soil or high-upkeep animal tasks.";
+      summary = "Because you selected a sterile or low-chore setup, active fauna is filtered out in favour of clean containment, minimal maintenance, and tactile mineral/stone or enclosed moss cues.";
       link = "../products/";
     } else if (env === "office") {
       podName = "Workspace Desk Anchor Path";
       tierText = "B2B Workspace · Office 10-Pack ($2,190 CAD) or $249/mo Lease";
-      summary = "For shared or boutique office desks, a tidy, low-distraction setup helps teams create calm physical cues at work without adding clutter, open-habitat upkeep, or screen noise.";
+      summary = "For shared or boutique office desks, a tidy, sealed, 0%-plastic anchor creates calm physical cues at work without adding clutter, open-habitat upkeep, or screen noise.";
       link = "../partners/#offices";
     } else if (kingdom === "fauna" || kingdom === "insecta") {
       podName = "Living-System Observation & 42-Biopod Track";
       tierText = "Exploration & Mentorship Track + Core Pod Tiers";
-      summary = "Your interest in aquatics, reptiles, or insects connects to the broader 42-biopod and 33-sense study track. Because living animals and micro-fauna involve care, space, and safety considerations, we pair core desk hardware with structured mentorship and responsible husbandry planning.";
+      summary = "Your interest in aquatics, reptiles, or micro-fauna connects to our broader <strong>42-biopod</strong> and <strong>33-sense</strong> observational framework. Because living animals and insects involve housing, care, and safety responsibilities, we pair core desk hardware with structured mentorship and responsible husbandry planning.";
       link = "../about/";
+    } else if (kingdom === "mineralia") {
+      podName = "LithoPod™ Mineral & Cool-Stone Anchor";
+      tierText = "Tier 1 · Zero-Bug Mineral Focus ($99 CAD)";
+      summary = "Drawn to non-living earth materials, your setup emphasizes tactile thermoreception—the coolness of stone, balanced weight, and clean geometric form with zero biological upkeep.";
+      link = "../products/";
     } else {
       podName = "Anchored Biome Pod™ — Flora & Sensory Path";
       tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
-      summary = "This path centers on living botanical and sensory cues—combining hardy moss or low-chore greenery with simple weekly routines that fit naturally into a desk or clinic space.";
+      summary = "This path combines hardy Canadian moss or low-chore botanicals with simple weekly care (supported by our sealed self-cleaning <em>Bouncy Bobby</em> bio-loop or a 100% zero-bug option).";
       link = env === "clinic" ? "../evidence-base/" : "../products/";
     }
 
+    // 4. ENVIRONMENTAL SENSORY GAP INDEX & HABIT BLUEPRINT (Nodes 5–8)
+    let gapScore = 40;
+    if (env === "sterile" || env === "office") gapScore += 15;
+    if (care === "zero") gapScore += 10;
+    if (sense === "tactile" || sense === "olfactory") gapScore += 15;
+    if (chrono === "afternoon") gapScore += 10;
+    if (fatigue === "task") gapScore += 10;
+    if (gapScore > 100) gapScore = 100;
+
+    let cadence = "5 minutes daily (two 2.5-minute screen pauses)";
+    if (care === "zero" || env === "sterile") cadence = "60 seconds, 3 times a week (zero-chore touch/visual reset)";
+    if (care === "daily") cadence = "10–15 minutes daily (observation + light tending ritual)";
+
+    let timing = "Morning Window (7 AM – 10 AM): Place near natural daylight cues to start the workday grounded.";
+    if (chrono === "afternoon") timing = "3 PM Reset Trigger: Use during the mid-afternoon screen slump to break tunnel vision.";
+    if (chrono === "night") timing = "Evening Wind-Down (1 hour before rest): View under warm, low-glare lighting away from bright screens.";
+
+    let density = processing === "low_input"
+      ? "Low-Stimulus Density: Sealed, uncluttered layout with a single calm focal point."
+      : "High-Interest Density: Layered natural textures, living growth, or ecological motion to hold curiosity.";
+
+    const fatigueLabels = {
+      decision: "Decision Fatigue → Minimalist visual clarity (fewer competing choices)",
+      task: "Task & Screen Fatigue → Organic soft fascination (resting directed focus)",
+      social: "People & Meeting Fatigue → Quiet, non-demanding physical presence"
+    };
+
+    blueprintContainer.innerHTML = `
+      <div class="blueprint-box">
+        <h4>B.A.M.&trade; Environmental Sensory Blueprint</h4>
+        <p style="font-size:0.9rem;margin-bottom:0.5rem;">
+          <strong>Desk Sensory Gap Score:</strong> ${gapScore}/100
+          <span style="color:var(--text-muted);font-size:0.84rem;">(Higher scores reflect a wider gap between indoor screen demands and natural physical cues.)</span>
+        </p>
+        <table class="blueprint-table">
+          <tr>
+            <td>Sensory Threshold:</td>
+            <td>${processing === 'low_input' ? 'Low-Stimulus Preference (Calm, enclosed, predictable)' : 'High-Interest Observer (Engaged by living detail & movement)'}</td>
+          </tr>
+          <tr>
+            <td>Suggested Reset Cadence:</td>
+            <td>${cadence}</td>
+          </tr>
+          <tr>
+            <td>Daylight &amp; Energy Timing:</td>
+            <td>${timing}</td>
+          </tr>
+          <tr>
+            <td>Ecological Density:</td>
+            <td>${density}</td>
+          </tr>
+          <tr>
+            <td>Attention Restoration Focus:</td>
+            <td>${fatigueLabels[fatigue]}</td>
+          </tr>
+        </table>
+      </div>
+    `;
+
+    // 5. 4-NODE INTEGRATION PLAN
     node1.innerText = env === "sterile"
-      ? "Designed for clean, contained spaces where low maintenance and minimal environmental variables matter most."
+      ? "Optimized for clean, contained spaces where low maintenance and minimal environmental variables matter most."
       : env === "clinic"
-      ? "Suited for private Ontario OT or wellness spaces looking for a practical, non-clinical sensory anchor with zero extra charting."
+      ? "Suited for private Ontario OT or wellness spaces looking for a zero-admin, non-clinical sensory anchor between tasks."
       : env === "office"
       ? "Connects desk-level sensory calm with scalable workspace rollouts and circular Ontario supply."
       : "Connects your personal desk or room with calm, screen-free routines and a broader geoeconomic perspective.";
 
-    node2.innerText = `Pairs ${seasonMap[season]} with ${senseMap[sense]} to support unhurried attention, playful curiosity, and letting go without heavy guilt when conditions shift.`;
+    node2.innerText = `Your responses highlight a gap in ${missingFocus}. Introducing ${podName} with ${seasonMap[season]} brings tangible physical cues into your room—supporting playful curiosity and letting go without guilt when conditions shift.`;
 
     node3.innerText = economy === "diy"
-      ? "Starts with free educational guidance and everyday materials before investing in maker-built hardware."
+      ? "Starts with free educational guidance and everyday household materials before investing in maker-built hardware."
       : economy === "structured"
-      ? "Uses clear, repeatable tiers ($99 pilot, $249 pro pod, $2,190 office 10-pack / $249/mo lease, plus $29–$59 seasonal refills) built through local Ontario supply."
-      : "Supports circular reuse, upcycled materials, and independent makers/creators moving practical goods into real spaces.";
+      ? "Uses clear, repeatable tiers ($99 pilot, $249 pro pod, $2,190 office 10-pack / $249/mo lease, plus $29–$59 seasonal refills) fulfilled locally in Ontario."
+      : "Supports circular reuse, upcycled glass, Ontario ceramics, and independent makers moving practical goods into real spaces.";
 
     node4.innerText = kingdom === "mineralia"
-      ? "Highlights the quiet weight and texture of stones and vessels as steady physical anchors."
+      ? "Highlights the quiet weight and coolness of stone and vessels as steady everyday anchors."
       : kingdom === "flora"
-      ? "Uses plant life and moss as everyday reminders of growth, care, and natural cycles without clinical claims."
+      ? "Uses hardy moss and plant life as grounded reminders of growth and natural cycles without clinical claims."
       : "Frames aquatic, reptile, or insect observation as a thoughtful study of living systems, care boundaries, and sensory awareness.";
 
-    stateHeading.innerText = `Blueprint Match: ${podName}`;
+    // INJECT INTO DOM
+    stateHeading.innerText = `Matched Ecosystem: ${podName}`;
     resultType.innerText = tierText;
-    resultText.innerHTML = summary;
+    resultText.innerHTML = `${summary}<br><br><strong>Why This Matches Your Space &amp; Senses:</strong> ${whyItWorks}`;
+    lifestylePaceEl.innerText = lifestylePace;
+    missingFocusEl.innerText = missingFocus;
     elementsFocus.innerText = seasonMap[season];
     senseFocus.innerText = senseMap[sense];
     primaryTierLink.href = link;
