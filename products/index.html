@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products &amp; 4-Tier Ladder | Biophilic Anchor Method™</title>
-  <meta name="description" content="Biophilic Anchor Method™ (B.A.M.) 42-biopod hardware ladder in CAD: $0 Forager Window Jar™, $99 Zero-Bug / Sterile Pilot Kit, $249 Clinic / Pro Bio-Pod™, $29–$59 refills, and $2,190 Office 10-Packs.">
+  <meta name="description" content="Biophilic Anchor Method™ (B.A.M.) 42-biopod hardware ladder in CAD: $0 Forager Window Jar™, $99 Zero-Bug / Sterile Pilot Kit, $249 Clinic / Pro Bio-Pod™, $29–$59 refills, and $2,190 Office 10-Packs across Flora, Fauna, Insecta, and Mineralia.">
   <meta name="theme-color" content="#0a0d12">
   
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -33,6 +33,17 @@
     .service-row h4{font-size:1rem;font-weight:700;color:var(--text-main);margin-bottom:.35rem;}
     .service-row p{color:var(--text-body);font-size:.88rem;line-height:1.6;margin:0;}
     .service-price{font-size:1.15rem;font-weight:700;color:var(--accent-clay);text-align:right;}
+    
+    .kingdom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    .kingdom-card { background: rgba(16,185,129,.05); border: 1px dashed var(--accent-bio); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .kingdom-card h4 { color: var(--accent-bio); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .kingdom-card p { font-size: 0.85rem; color: var(--text-body); line-height: 1.5; margin: 0; }
+    
+    .bammies-promo { background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(200, 118, 90, 0.1)); border: 1px solid var(--accent-sand); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .bammies-promo h3 { color: var(--accent-sand); margin-bottom: 0.5rem; font-size: 1.3rem; }
+    .bammies-promo p { color: var(--text-body); font-size: 0.95rem; margin: 0; max-width: 600px; }
+    .mentor-note { font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem; font-style: italic; display: block; border-left: 2px solid var(--border-bright); padding-left: 10px; }
+    
     @media(max-width:640px){.service-row{grid-template-columns:1fr;}.service-price{text-align:left;}}
   </style>
 </head>
@@ -58,6 +69,8 @@
       <a href="../partners/">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
+      <!-- ADDED BAMMIES LINK HERE -->
+      <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
   </nav>
@@ -77,11 +90,50 @@
     </p>
   </header>
 
+  <!-- BAMMIES R&D PROMO -->
+  <div class="bammies-promo fade-up">
+    <div>
+      <h3>Curious about our light-powered R&amp;D concepts?</h3>
+      <p>Discover <strong>Affirmation Bammies™</strong>—moss-rock companions and living plants that blink in the sunlight, share calming affirmations, and give gentle heartbeat pulses. A 2-year R&amp;D concept exploring the intersection of biology and playful technology.</p>
+    </div>
+    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">Visit the R&amp;D Lab &rarr;</a>
+  </div>
+
+  <!-- THE 4 KINGDOMS -->
   <section class="fade-up">
+    <div class="section-header">The 42-Biopod Taxonomy</div>
+    <h2>Four Kingdoms. One Living Economy.</h2>
+    <p class="section-lead">
+      Our 9-Node Environmental Blueprint matches your sensory needs to one of four biological kingdoms. We do not manufacture the biology; we plug you directly into the existing Ontario supply chain of breeders, growers, and makers.
+    </p>
+    
+    <div class="kingdom-grid">
+      <div class="kingdom-card">
+        <h4>Flora</h4>
+        <p>Hardy Canadian mosses, cushion moss dishes, miniature ferns, and low-light botanicals. <br><em>(The core of our $249 Pro Bio-Pod)</em></p>
+      </div>
+      <div class="kingdom-card">
+        <h4>Fauna</h4>
+        <p>Nano-aquatics and cold-hardy bioactive habitats. <br><em>(Requires daily stewardship and space)</em></p>
+      </div>
+      <div class="kingdom-card">
+        <h4>Insecta</h4>
+        <p>Self-cleaning <em>Bouncy Bobby</em> springtails, isopods, and observation micro-habitats. <br><em>(Included in Bioactive Tiers)</em></p>
+      </div>
+      <div class="kingdom-card">
+        <h4>Mineralia</h4>
+        <p>Cool natural stone, geodes, river rocks, and ceramic/glass vessels. <br><em>(The foundation of our Zero-Bug Tier)</em></p>
+      </div>
+    </div>
+    <span class="mentor-note">[MENTOR NOTE: Ensure live animal tracks (Fauna/Insecta) strictly comply with local municipal bylaws and CFIA regulations before offering them for commercial sale outside Ontario.]</span>
+  </section>
+
+  <!-- COMMERCIAL TIERS -->
+  <section class="fade-up" style="border-top: 1px solid var(--border-color); padding-top: 3rem; margin-top: 3rem;">
     <div class="section-header clay">Commercial Hardware &amp; Ecosystem Ladder</div>
     <h2>Choose Your Living Desk Anchor.</h2>
     <p class="section-lead">
-      Start free with our $0 guide, select a 100% Zero-Bug / Sterile mineral or moss anchor, or deploy our flagship self-cleaning Bio-Pod&trade;. Every option pairs with our <strong>9-Node Environmental Blueprint</strong> and works analog-first (with optional 45-second QR care cards&mdash;no app, no login).
+      Start free with our $0 guide, select a 100% Zero-Bug / Sterile mineral or moss anchor, or deploy our flagship self-cleaning Bio-Pod&trade;. Every option pairs with our <strong>9-Node Environmental Blueprint</strong> and works analog-first.
     </p>
 
     <div class="product-grid">
@@ -136,6 +188,7 @@
     </div>
   </section>
 
+  <!-- B2B SERVICES -->
   <section class="fade-up">
     <div class="section-header">B2B, Maker &amp; Workspace Services</div>
     <h2>Turnkey workshops, leasing &amp; circular installations.</h2>
@@ -174,6 +227,7 @@
       </div>
       <div class="service-price">20% Commission</div>
     </div>
+    <span class="mentor-note">[MENTOR NOTE: Verify that the 20% referral commission complies with Ontario health practitioner advertising guidelines (e.g., CPSO, OSOT) regarding fee-splitting or kickbacks before rolling out to clinics.]</span>
   </section>
 
   <section class="fade-up" style="border-bottom:none;">
@@ -208,6 +262,8 @@
         <a href="../about/">About BAM</a>
         <a href="./">Products</a>
         <a href="../resources/">Resources</a>
+        <!-- ADDED BAMMIES LINK HERE -->
+        <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
