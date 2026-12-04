@@ -50,6 +50,7 @@
       text-decoration: none;
       border: 1px solid transparent;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
     }
     .btn-primary {
       background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
@@ -59,6 +60,7 @@
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
+      color: #ffffff;
     }
     .btn-ghost {
       background: rgba(19, 26, 36, 0.92);
@@ -217,7 +219,7 @@
     }
     .timeline-item {
       display: grid;
-      grid-template-columns: 135px 1fr;
+      grid-template-columns: 155px 1fr;
       gap: 1.5rem;
       padding: 1.5rem;
       background: rgba(28, 37, 48, 0.65);
@@ -226,7 +228,7 @@
       border-left: 3px solid var(--accent-clay, #c8765a);
     }
     .timeline-year {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--accent-clay, #c8765a);
       letter-spacing: 1px;
@@ -265,6 +267,40 @@
       gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
+    }
+
+    /* SCROLL TO TOP BUTTON */
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-bio, #10b981);
+      background: rgba(19, 26, 36, 0.95);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      transform: translateY(-2px);
     }
 
     /* FOOTER FALLBACK STYLING */
@@ -376,7 +412,7 @@
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION (LOCKED) -->
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -390,11 +426,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="./">About</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -403,19 +439,19 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">🌿 About B.A.M.&trade; &middot; Bio-First Systems Architecture</div>
+    <div class="page-label">🌿 About B.A.M.&trade; &middot; Bio Primary, Techno Secondary</div>
     <h1>
       Biology Primary. Techno Secondary.<br>
       <span class="gradient">The Geoeconomic Motherboard.</span>
     </h1>
     <p class="page-lead">
-      Operated by <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307), the Biophilic Anchor Method&trade; bridges forensic systems analysis, 33-sense biophysical design, and circular Ontario craftsmanship&mdash;connecting <strong>42 living &amp; mineral biopods</strong> with local makers and breeders to build non-clinical sensory infrastructure while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.
+      Operated by <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Trademark Reg. No. 1,251,262 / TMA 1,251,262; Zenodo DOI: 10.5281/zenodo.23674562) across a <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target 4-Volume B.A.M. Book Series with <strong>HELIX</strong> launch mentorship), the Biophilic Anchor Method&trade; bridges forensic systems analysis, 33-sense biophysical design, and circular Ontario craftsmanship&mdash;connecting <strong>42 Bio-Domes / Biopods</strong> (Flora, Fauna, Insecta &amp; Micro-Fauna, Mineralia) with local makers and breeders to build non-clinical sensory infrastructure (&ldquo;teachers, not doctors&rdquo;) while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly under <strong>PIPEDA zero-biometric privacy</strong>.
     </p>
   </header>
 
   <!-- FOUNDER & SYSTEMS ARCHITECT -->
   <section class="fade-up">
-    <div class="section-header clay">👤 Founder &amp; CEO</div>
+    <div class="section-header clay">🩺 Founder &amp; CEO</div>
     <h2>Anna Davidenko</h2>
 
     <div class="founder-card">
@@ -425,7 +461,7 @@
         <div class="founder-role">Founder &amp; CEO &middot; Karma Strategic Intelligence Inc.</div>
 
         <p class="founder-bio" style="font-style: italic; color: var(--text-main, #f3f4f6); border-left: 3px solid var(--accent-clay, #c8765a); padding-left: 1rem;">
-          &ldquo;I spent 224 days in a hospital bed watching sterile rooms fail to support the human spirit&mdash;and discovered firsthand how living ecosystems, aquatics, reptiles, and tactile natural materials restore rhythm and curiosity. B.A.M. is my life&rsquo;s legacy to ensure no one has to live or work inside an empty, disconnected box.&rdquo;
+          &ldquo;I spent 224 days in a hospital bed watching sterile rooms fail to support the human spirit&mdash;and discovered firsthand how living ecosystems, aquatics, reptiles, and tactile natural materials restore rhythm and curiosity. B.A.M. is my life&rsquo;s legacy to ensure no one&mdash;kids, families, or adults&mdash;has to live or work inside an empty, disconnected box.&rdquo;
         </p>
 
         <p class="founder-bio">
@@ -437,9 +473,9 @@
         </p>
 
         <div class="credential-list">
-          <span class="credential">🏺 4 Yrs Glass Retail Ops (Boroheads, Toronto)</span>
-          <span class="credential">🎓 Dual 4.0 GPA &mdash; Seneca Polytechnic (IMD &amp; BCIA)</span>
-          <span class="credential">🤝 Addictions &amp; Community Services (Honours)</span>
+          <span class="credential">♻️ 4 Yrs Glass Retail Ops (Boroheads, Toronto)</span>
+          <span class="credential">📖 Dual 4.0 GPA &mdash; Seneca Polytechnic (IMD &amp; BCIA)</span>
+          <span class="credential">🩺 Addictions &amp; Community Services (Honours)</span>
           <span class="credential">🌿 224 Hospital Days &middot; 11 Live Bio-Labs</span>
           <span class="credential">🛡️ CIPO Reg. TMA 1,251,262</span>
         </div>
@@ -449,17 +485,17 @@
 
   <!-- PHILOSOPHY -->
   <section class="fade-up">
-    <div class="section-header">🌱 The Core Thesis &middot; Bio &gt; Techno</div>
+    <div class="section-header">🌱 The Core Thesis &middot; Bio Primary, Techno Secondary</div>
     <h2>We Already Have the Stuff. Now We Connect It to Biology.</h2>
     <p class="section-lead">
-      Modern populations spend roughly <strong>90% of daily life indoors</strong> staring at flat, backlit glass. Flat screens wake up only a small slice of our <strong>33</strong> biological sensory sub-modalities, leaving tactile, thermal, acoustic, and spatial channels under-stimulated.
+      Modern populations spend roughly <strong>90% of daily life indoors</strong> staring at flat, backlit glass. Flat screens engage only a small slice of our <strong>33</strong> biological sensory sub-modalities, leaving tactile, thermal, acoustic, and spatial channels under-stimulated.
     </p>
     <p class="section-lead">
-      Digital wellness apps try to fix screen burnout by forcing you to stare at another screen&mdash;leading to Week-2 abandonment. B.A.M.&trade; flips the hierarchy: <strong>Biology is primary, technology is secondary</strong>. Using our <strong>9-Node Environmental Blueprint</strong> as a lightweight routing tool, we connect <strong>42 Bio-Domes / Biopods</strong> with existing Ontario ceramicists, makers, rock/mineral suppliers, and vetted plant, aquatic, reptile, and micro-fauna breeders into calm, analog-first setups that encourage curiosity and letting go without guilt.
+      Digital wellness apps try to fix screen burnout by forcing you to stare at another screen&mdash;leading to Week-2 abandonment. B.A.M.&trade; flips the hierarchy: <strong>Biology is primary, technology is secondary</strong>. Using our <strong>9-Node Blueprint Quiz</strong> (including Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score) as a lightweight routing tool, we connect <strong>42 Bio-Domes / Biopods</strong> and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> with existing Ontario ceramicists, makers, rock/mineral suppliers, and vetted plant, aquatic, reptile, and micro-fauna breeders into calm, analog-first setups that encourage curiosity and letting go without guilt.
     </p>
 
     <div class="highlight-box bio" style="margin-top: 1rem;">
-      <strong>🌍 Shared Biological Architecture:</strong> Both human biology and living ecosystems share foundational chemical elements&mdash;<strong>Carbon, Hydrogen, Oxygen, Nitrogen, and Phosphorus (C, H, O, N, P)</strong>. B.A.M.&trade; balances five corresponding environmental inputs (Water, Air, Fire [strictly daylight &amp; thermal cues&mdash;never open flame], Soil, and Minerals) across 42 bio-domes to align internal human rhythms with external natural cues.
+      <strong>🌍 Shared Biological Architecture &amp; 5 Elements:</strong> Both human biology and living ecosystems share foundational chemical elements&mdash;<strong>Carbon, Hydrogen, Oxygen, Nitrogen, and Phosphorus (C, H, O, N, P)</strong>. B.A.M.&trade; balances five corresponding environmental inputs (Water, Air, Fire [strictly natural daylight or gentle thermal cues&mdash;never open flame or candles], Soil, and Minerals) across 42 bio-domes to align internal human rhythms with external natural cues.
     </div>
   </section>
 
@@ -468,7 +504,7 @@
     <div class="section-header">🔬 The Operating Framework</div>
     <h2>Grounded in Biophysical Science &amp; Living Ecology.</h2>
     <p class="section-lead">
-      We operate strictly as <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong>&mdash;translating established environmental psychology, biophysical sensory science, and multi-kingdom ecology into standardized, non-clinical setups (including a one-click <strong>Sterile Environment Mode</strong> for low-chore or sensitive spaces).
+      We operate strictly as <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong>&mdash;translating established environmental psychology, biophysical sensory science, and multi-kingdom ecology into standardized, non-clinical setups (including a one-click <strong>Sterile Environment Mode</strong> for low-chore or sensitive spaces, with <strong>Ontario 988</strong> and <strong>ConnexOntario 1-866-531-2600</strong> always visible).
     </p>
 
     <div class="pillar-mini-grid">
@@ -478,54 +514,54 @@
         <p>Expands beyond the lay 5-sense model to engage thermoreception, mechanoreception, proprioception, chronoception (biological time vs. scrolling), and equilibrioception.</p>
       </div>
       <div class="pillar-mini">
-        <div class="pillar-mini-icon" aria-hidden="true">🌐</div>
+        <div class="pillar-mini-icon" aria-hidden="true">🌿</div>
         <h4>42 Bio-Domes &amp; Biopods</h4>
         <p>Spans live plants &amp; moss (Flora), aquatics &amp; reptiles (Fauna), micro-fauna/insects (Insecta), and rocks &amp; minerals (Mineralia)&mdash;matched to your Lifestyle Pace and care bandwidth.</p>
       </div>
       <div class="pillar-mini">
-        <div class="pillar-mini-icon" aria-hidden="true">🌿</div>
+        <div class="pillar-mini-icon" aria-hidden="true">🧭</div>
         <h4>Attention Restoration</h4>
         <p>Rooted in Attention Restoration Theory: brief &ldquo;soft fascination&rdquo; with living motion, fractal greenery, and cool stone gives screen-fatigued minds a restorative pause.</p>
       </div>
       <div class="pillar-mini">
         <div class="pillar-mini-icon" aria-hidden="true">♻️</div>
         <h4>Smart Circular Economy</h4>
-        <p>Repurposes existing Ontario makers, mineral suppliers, and breeders into local sensory setups while avoiding unnecessary plastic and testing materials honestly.</p>
+        <p>Repurposes existing Ontario makers, mineral suppliers, and breeders into local sensory setups while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.</p>
       </div>
     </div>
   </section>
 
-  <!-- TIMELINE -->
+  <!-- 2-YEAR R&D & 4-BOOK RUNWAY TIMELINE -->
   <section class="fade-up">
-    <div class="section-header clay">🗺️ Development Timeline</div>
-    <h2>From Lived Isolation to a Circular Bio-First Motherboard.</h2>
+    <div class="section-header clay">📖 2-Year R&amp;D &amp; 4-Book Runway</div>
+    <h2>From Lived Isolation to a Circular Bio-First Motherboard &amp; 2027 Book Series.</h2>
     <p class="section-lead">
-      Every tier, 9-node blueprint step, and operational SOP in B.A.M.&trade; was stress-tested in real Ontario conditions before launch.
+      Every tier, 9-node blueprint step, 2-year R&amp;D concept, and 2027 book volume in B.A.M.&trade; is built around real Ontario conditions, HELIX launch mentorship, and honest material testing.
     </p>
 
     <div class="timeline">
       <div class="timeline-item">
-        <div class="timeline-year"><span aria-hidden="true">🧪</span> Phase 01</div>
+        <div class="timeline-year"><span aria-hidden="true">🔬</span> Stage 01 &middot; Proof</div>
         <div class="timeline-text">
           <strong>Lived Proof &amp; 11 Live Bio-Labs.</strong> Following 224 hospital days, Anna spent four years engineering and testing 11 live Ontario bioactive ecosystems across plants, aquatics, reptiles, micro-fauna, and minerals&mdash;validating hardy mosses, self-cleaning springtail loops, and Canadian winter dormant-moss rehydration.
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-year"><span aria-hidden="true">🌐</span> Phase 02</div>
+        <div class="timeline-year"><span aria-hidden="true">🌿</span> Stage 02 &middot; System</div>
         <div class="timeline-text">
-          <strong>42 Bio-Domes &amp; 9-Node Blueprint Architecture.</strong> Organized 42 living and mineral ecosystem formats into a 9-Node Environmental Blueprint engine (featuring Lifestyle Pace, Desk Sensory Gap Score, and Sterile Environment Mode) paired with clear tiers and a 2-Year R&amp;D Lab (<a href="../bammies/" style="color: var(--accent-bio, #10b981);">Affirmation Bammies™</a>).
+          <strong>42 Bio-Domes &amp; 9-Node Blueprint Architecture.</strong> Organized 42 living and mineral ecosystem formats into a 9-Node Environmental Blueprint engine (featuring Lifestyle Pace, Desk Sensory Gap Score, and Sterile Environment Mode) paired with clear tiers and a 2-Year R&amp;D Lab (<a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>).
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-year"><span aria-hidden="true">🛡️</span> Phase 03</div>
+        <div class="timeline-year"><span aria-hidden="true">🛡️</span> Stage 03 &middot; IP</div>
         <div class="timeline-text">
-          <strong>Federal Incorporation &amp; CIPO IP.</strong> Incorporated Karma Strategic Intelligence Inc. (Federal Corp. #1001472307), registered Biophilic Anchor Method&trade; with CIPO (TMA 1,251,262), and archived core documentation via Zenodo.
+          <strong>Federal Incorporation &amp; CIPO IP.</strong> Incorporated Karma Strategic Intelligence Inc. (Federal Corp. #1001472307), registered Biophilic Anchor Method&trade; with CIPO (TMA 1,251,262), and archived core documentation via Zenodo under HELIX launch mentorship.
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-year"><span aria-hidden="true">🚀</span> Phase 04 &middot; Now</div>
+        <div class="timeline-year"><span aria-hidden="true">📖</span> Stage 04 &middot; 2027</div>
         <div class="timeline-text">
-          <strong>Ontario OT Pilot, Circular Supply &amp; 2027 Book Series.</strong> Executing our tariff-proof Ontario circular supply chain (prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly), onboarding private-practice Ontario OT clinics, and preparing our <strong>4-Volume B.A.M.&trade; Book Series</strong> for 2027 publication.
+          <strong>2-Year R&amp;D Runway, Ontario Rollout &amp; 4-Volume Book Series (2027).</strong> Executing our tariff-proof Ontario circular supply chain (prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly), onboarding private-practice Ontario OT clinics, advancing light-powered &amp; silent visual &ldquo;heartbeat&rdquo; R&amp;D concepts plus $0 freebies, and targeting 2027 for our <strong>4-Volume B.A.M.&trade; Book Series</strong>.
         </div>
       </div>
     </div>
@@ -536,21 +572,23 @@
     <div class="cta-panel">
       <h2>🧭 Explore Your Path With B.A.M.&trade;</h2>
       <p>
-        Take our 9-Node Environmental Blueprint Quiz, explore our 2-Year R&amp;D Lab &amp; 42 Bio-Domes, or review our clinic, maker, and investor pages.
+        Take our 9-Node Blueprint Quiz, explore Bammies™ &amp; Freebies (2-year R&amp;D) &amp; 42 Bio-Domes, or review our clinic, maker, and investor pages.
       </p>
       <div class="cta-actions">
-        <a href="../questionnaire/" class="btn btn-primary">🌿 Take the 9-Node Quiz &rarr;</a>
-        <a href="../bammies/" class="btn btn-ghost">✨ R&amp;D Lab (Bammies™)</a>
+        <a href="../questionnaire/" class="btn btn-primary">🧭 9-Node Blueprint Quiz &rarr;</a>
+        <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="../evidence-base/" class="btn btn-ghost">🔬 Evidence Base</a>
-        <a href="../partners/" class="btn btn-ghost">🤝 Clinics, Offices &amp; Makers</a>
-        <a href="../investors/" class="btn btn-ghost">📈 For Investors</a>
+        <a href="../partners/" class="btn btn-ghost">🤝 Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../investors/" class="btn btn-ghost">📖 For Investors</a>
       </div>
     </div>
   </section>
 
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED) -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -566,7 +604,7 @@
         <h5>Company</h5>
         <a href="./">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
@@ -574,10 +612,10 @@
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">5-Elements Quiz</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -611,6 +649,25 @@
     <div id="google_translate_element"></div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
 
 <script type="text/javascript">
 function googleTranslateElementInit() {
