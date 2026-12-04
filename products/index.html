@@ -16,6 +16,41 @@
   <link rel="stylesheet" href="../style.css">
   
   <style>
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
+      color: #ffffff;
+    }
+    .btn-ghost {
+      background: rgba(19, 26, 36, 0.95);
+      color: #f3f4f6;
+      border-color: #34d399;
+    }
+    .btn-ghost:hover {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem;}
     .product-card{background:linear-gradient(180deg,rgba(28,37,48,.8) 0%,rgba(19,26,36,.8) 100%);border:1px solid var(--border-color);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;}
     .product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-clay),var(--accent-sand));}
@@ -25,7 +60,7 @@
     .product-desc{color:var(--text-body);font-size:.92rem;line-height:1.7;margin-bottom:1.5rem;flex-grow:1;}
     .product-price{font-size:1.5rem;font-weight:800;color:var(--accent-clay);margin-bottom:.35rem;letter-spacing:-.02em;}
     .product-wholesale{font-size:.78rem;color:var(--text-dim);margin-bottom:1.25rem;letter-spacing:.5px;}
-    .product-tier{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px;background:rgba(16,185,129,.1);color:var(--accent-bio);border:1px solid rgba(16,185,129,.28);margin-bottom:1rem;}
+    .product-tier{display:inline-block;width:fit-content;font-size:.65rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px;background:rgba(16,185,129,.1);color:var(--accent-bio);border:1px solid rgba(16,185,129,.28);margin-bottom:1rem;}
     .product-tier.entry{background:rgba(200,118,90,.1);color:var(--accent-clay);border-color:rgba(200,118,90,.28);}
     .product-tier.premium{background:rgba(245,158,11,.1);color:var(--accent-gold);border-color:rgba(245,158,11,.28);}
     .service-row{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border-color);align-items:center;}
@@ -44,6 +79,10 @@
     .bammies-promo h3 { color: var(--accent-sand); margin-bottom: 0.5rem; font-size: 1.3rem; }
     .bammies-promo p { color: var(--text-body); font-size: 0.95rem; margin: 0; max-width: 600px; }
     .mentor-note { font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem; font-style: italic; display: block; border-left: 2px solid var(--border-bright); padding-left: 10px; }
+
+    .scroll-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:46px;height:46px;border-radius:999px;border:1px solid var(--accent-bio,#10b981);background:rgba(19,26,36,.95);color:#ffffff;font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:998;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.45);}
+    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+    .scroll-top-btn:hover{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);transform:translateY(-2px);}
     
     @media(max-width:640px){.service-row{grid-template-columns:1fr;}.service-price{text-align:left;}}
   </style>
@@ -53,7 +92,7 @@
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION (LOCKED) -->
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -67,11 +106,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="./">Products</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -80,38 +119,38 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">🌱 Products &amp; 4-Tier Ladder &middot; Bio &gt; Techno</div>
+    <div class="page-label">🌱 Products &amp; 4-Tier Ladder &middot; Bio Primary, Techno Secondary</div>
     <h1>
       42 Bio-Domes &amp; Biopods Mapped.<br>
       <span class="gradient">4 Standardized Tiers.</span>
     </h1>
     <p class="page-lead">
-      Acting as a <strong>Bio-First Motherboard</strong> across our <strong>42-biopod</strong> and <strong>33-sense</strong> architecture, B.A.M.&trade; connects living plants, moss, minerals/stone, and vetted living-system/maker partners into a circular Ontario supply chain while avoiding unnecessary plastic and testing materials honestly. All prices in CAD.
+      Acting as a <strong>Bio-First Motherboard (Bio &gt; Techno)</strong> across our <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, and <strong>9-Node Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), B.A.M.&trade; connects living plants, moss, minerals/stone, and vetted Canadian partners into a circular Ontario supply chain while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Built within a <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target series) with HELIX launch mentorship. All prices in CAD.
     </p>
   </header>
 
-  <!-- BAMMIES R&D PROMO -->
+  <!-- BAMMIES R&D & FREEBIES PROMO -->
   <div class="bammies-promo fade-up">
     <div>
-      <h3>✨ Curious about our light-powered R&amp;D concepts?</h3>
-      <p>Discover <strong>Affirmation Bammies™</strong>—moss-rock companions and living plants that blink in light, share calming affirmations and nature/stone facts, and offer gentle silent &ldquo;heartbeat&rdquo; visuals or DIY studio freebies/packs. A 2-year R&amp;D concept exploring the intersection of biology and playful technology.</p>
+      <h3>✨ Curious about Bammies™ &amp; Freebies (2-Year R&amp;D)?</h3>
+      <p>Discover <strong>Affirmation Bammies™</strong>—light-powered moss-rock companions and living plant prototypes that blink in light, share affirmations and nature/stone facts, and offer optional soft sound or a silent visual &ldquo;heartbeat&rdquo; pulse alongside a $0 starter freebie and creator/theme packs.</p>
     </div>
-    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">🌱 Visit the R&amp;D Lab &rarr;</a>
+    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">🌱 Visit Bammies™ &amp; Freebies &rarr;</a>
   </div>
 
   <!-- THE 4 KINGDOMS -->
   <section class="fade-up">
-    <div class="section-header">🌍 The 42-Biopod Taxonomy</div>
+    <div class="section-header">🌍 The 42 Bio-Domes &amp; Biopods Taxonomy</div>
     <h2>Four Kingdoms. One Living Economy.</h2>
     <p class="section-lead">
-      Our 9-Node Environmental Blueprint matches your sensory needs across our 42 Bio-Domes / Biopods. We do not manufacture the biology; we plug you directly into the existing Ontario supply chain of breeders, growers, and makers.
+      Our 9-Node Environmental Blueprint matches your sensory needs and 5-Elements rhythm (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles) across our 42 Bio-Domes / Biopods. Rather than relying on custom plastic factory tooling, we plug into existing Ontario makers, growers, and breeders.
     </p>
     
     <div class="kingdom-grid">
       <div class="kingdom-card">
         <span class="kingdom-emoji" aria-hidden="true">🌿</span>
         <h4>Flora</h4>
-        <p>Hardy Canadian mosses, cushion moss dishes, miniature ferns, and low-light botanicals. <br><em>(The core of our $249 Pro Bio-Pod)</em></p>
+        <p>Hardy Canadian mosses, cushion moss dishes, miniature ferns, and low-light botanicals. <br><em>(Core of our $249 Pro Bio-Pod)</em></p>
       </div>
       <div class="kingdom-card">
         <span class="kingdom-emoji" aria-hidden="true">🐢</span>
@@ -120,13 +159,13 @@
       </div>
       <div class="kingdom-card">
         <span class="kingdom-emoji" aria-hidden="true">🪲</span>
-        <h4>Insecta</h4>
-        <p>Self-cleaning <em>Bouncy Bobby</em> springtails, isopods, and observation micro-habitats. <br><em>(Included in Bioactive Tiers)</em></p>
+        <h4>Insecta &amp; Micro-Fauna</h4>
+        <p>Self-cleaning springtails, isopods, and observation micro-habitats. <br><em>(Included in Bioactive Tiers)</em></p>
       </div>
       <div class="kingdom-card">
         <span class="kingdom-emoji" aria-hidden="true">🪨</span>
         <h4>Mineralia</h4>
-        <p>Cool natural stone, geodes, river rocks, and ceramic/glass vessels. <br><em>(The foundation of our Low-Chore / Mineral Tier)</em></p>
+        <p>Cool natural stone, geodes, river rocks, and ceramic/glass vessels. <br><em>(Foundation of Low-Chore / Mineral Tier)</em></p>
       </div>
     </div>
     <span class="mentor-note">[MENTOR NOTE: Ensure live animal tracks (Fauna/Insecta) strictly comply with local municipal bylaws and CFIA regulations before offering them for commercial sale outside Ontario.]</span>
@@ -142,7 +181,7 @@
 
     <div class="product-grid">
       <div class="product-card">
-        <div class="product-icon" aria-hidden="true">🫙</div>
+        <div class="product-icon" aria-hidden="true">🌱</div>
         <span class="product-tier entry">Tier 0 &middot; Universal Access</span>
         <h3>Forager Window Jar&trade;</h3>
         <p class="product-desc">Our free, step-by-step digital guide to repurposing a household jar, local moss, and cool mineral stone into a simple sensory anchor at zero cost&mdash;paired with our 9-Node Environmental Blueprint and low-guilt care mindset.</p>
@@ -154,7 +193,7 @@
         <div class="product-icon" aria-hidden="true">🪨</div>
         <span class="product-tier entry">Tier 1 &middot; Low-Chore &amp; Mineral</span>
         <h3>Founding Pilot Kit</h3>
-        <p class="product-desc">A clean, enclosed mineral &amp; stone or hardy moss desk setup with a child-safe locking lid and printable <strong>Environmental Sensory Blueprint</strong>. <strong>Low-chore / minimal-upkeep</strong>&mdash;ideal for clean-desk spaces, 30-day Ontario clinic trials, and Frictionless Minimalists.</p>
+        <p class="product-desc">A clean, enclosed mineral &amp; stone or hardy moss desk setup with a child-safe locking lid and printable <strong>Environmental Sensory Blueprint</strong>. <strong>Low-chore / minimal-upkeep</strong>&mdash;ideal for clean-desk spaces, 30-day Ontario clinic trials, and low-guilt routines.</p>
         <div class="product-price">$99 CAD</div>
         <div class="product-wholesale">30-Day Pilot Entry &middot; 100% Prepaid</div>
       </div>
@@ -163,7 +202,7 @@
         <div class="product-icon" aria-hidden="true">🌿</div>
         <span class="product-tier">Tier 2 &middot; Core Flagship</span>
         <h3>Clinic / Pro Bio-Pod&trade;</h3>
-        <p class="product-desc">Upcycled glass vessel, local Ontario ceramic base, hardy moss, room sensor clip, and our sealed <strong>Bouncy Bobby</strong> micro-fauna cleanup crew that helps manage organic decay automatically&mdash;calibrated to your Lifestyle Pace and 5-Elements rhythm.</p>
+        <p class="product-desc">Upcycled glass vessel, local Ontario ceramic base, hardy moss, room sensor clip, and a sealed micro-fauna cleanup crew that helps manage organic decay automatically&mdash;calibrated to your Lifestyle Pace and 5-Elements rhythm.</p>
         <div class="product-price">$249 CAD</div>
         <div class="product-wholesale">Includes 90-Day Analog Care Card &amp; Optional QR</div>
       </div>
@@ -172,7 +211,7 @@
         <div class="product-icon" aria-hidden="true">♻️</div>
         <span class="product-tier">Recurring Refresh</span>
         <h3>Bio, Mineral &amp; Moss Refills</h3>
-        <p class="product-desc">Keep your setup aligned with seasonal shifts and 5-Elements rhythms using Canadian dormant moss discs, mineral/stone refreshes, and optional springtail bio-crew replenishment every 3&ndash;6 months.</p>
+        <p class="product-desc">Keep your setup aligned with seasonal shifts and 5-Elements rhythms using Canadian dormant moss discs, mineral/stone refreshes, and optional bio-crew replenishment every 3&ndash;6 months.</p>
         <div class="product-price">$29&ndash;$59 CAD</div>
         <div class="product-wholesale">Optional &middot; Prepaid 4-Season Pass Available</div>
       </div>
@@ -181,14 +220,14 @@
         <div class="product-icon" aria-hidden="true">🏢</div>
         <span class="product-tier premium">Tier 3/4 &middot; B2B Workspaces &amp; Living Systems</span>
         <h3>Office 10-Pack &amp; Living Tracks</h3>
-        <p class="product-desc">Ten enclosed Bio-Pods&trade; for offices and clinics (designed with minimal/tested plastic and natural Ontario materials), plus specialized living-system configurations (aquatics, reptiles, micro-fauna, and mineral habitats) developed with vetted Ontario makers, breeders, and mentorship oversight.</p>
+        <p class="product-desc">Ten enclosed Bio-Pods&trade; for offices and clinics (prioritizing natural Ontario materials, avoiding unnecessary plastic, and testing components honestly), plus specialized living-system configurations developed with vetted Ontario makers, breeders, and mentorship oversight.</p>
         <div class="product-price">$2,190 CAD</div>
         <div class="product-wholesale">Or $249/mo Desk-as-a-Service Lease &middot; 50% Deposit</div>
       </div>
     </div>
 
     <div class="highlight-box clay" style="margin-top: 2rem;">
-      <strong>🛡️ Safety, Hygiene, Husbandry &amp; Winter Guarantee:</strong> All Tier 1 and Tier 2 vessels feature child-safe locking lids and CFIA-exempt domestic Canadian biology. Specialized aquatic, reptile, or micro-fauna tracks within our 42-biopod taxonomy are non-clinical and educational&mdash;subject to responsible species husbandry, local housing/bylaw rules, and applicable specialist/mentorship guidance. Wash hands after handling soil, water, or living organisms. From November to March, courier shipments use dormant moss discs with insulated thermal liners&mdash;and GTA / Simcoe County clinics receive direct hand-delivery backed by our 48-hour biological replacement guarantee.
+      <strong>🛡️ Non-Clinical Safety (&ldquo;Teachers, Not Doctors&rdquo;), Hygiene, Husbandry &amp; Winter Guarantee:</strong> B.A.M.&trade; is 100% non-clinical educational sensory hardware (not a medical device, AODA Service Animal, or ESA; Ontario <strong>988</strong> &amp; ConnexOntario <strong>1-866-531-2600</strong>). Tier 1 and Tier 2 vessels feature child-safe locking lids and CFIA-exempt domestic Canadian biology. Specialized living-system tracks within our 42 Bio-Domes / Biopods follow responsible husbandry, municipal bylaws, and specialist/mentorship guidance. Wash hands after handling soil, water, or living organisms. From November to March, courier shipments use dormant moss discs with insulated thermal liners&mdash;and GTA / Simcoe County clinics receive direct hand-delivery backed by our 48-hour biological replacement guarantee.
     </div>
   </section>
 
@@ -197,13 +236,13 @@
     <div class="section-header">🤝 B2B, Maker &amp; Workspace Services</div>
     <h2>Turnkey workshops, leasing &amp; circular installations.</h2>
     <p class="section-lead">
-      Designed for private Ontario Occupational Therapy clinics, wellness practices, offices, and local makers/breeders building a circular bio-first economy.
+      Designed for private Ontario Occupational Therapy clinics, wellness practices, offices, and local makers/breeders building a circular bio-first economy under PIPEDA zero-biometric privacy.
     </p>
 
     <div class="service-row">
       <div>
         <h4><span aria-hidden="true">🎓</span> Live Prop Workshops (Clinics, OSOT &amp; Offices)</h4>
-        <p>Hands-on 60-minute educational workshop exploring the Indoor Sensory Gap, 33-Sense biophysical framework, 42-biopod taxonomy, and 5-Elements calibration using live Bio-Pods&trade;.</p>
+        <p>Hands-on 60-minute educational workshop exploring the Indoor Sensory Gap, 33-Sense biophysical framework, 42 Bio-Domes / Biopods taxonomy, and 5-Elements calibration using live Bio-Pods&trade;.</p>
       </div>
       <div class="service-price">$349 CAD</div>
     </div>
@@ -211,7 +250,7 @@
     <div class="service-row">
       <div>
         <h4><span aria-hidden="true">📅</span> Desk-as-a-Service Corporate Leasing</h4>
-        <p>Lease 10 sealed Bio-Pods&trade; for your team or waiting room with seasonal moss and bio-crew refreshes included&mdash;predictable monthly budgeting with zero staff watering chores.</p>
+        <p>Lease 10 sealed Bio-Pods&trade; for your team or waiting room with seasonal moss and bio-crew refreshes included&mdash;predictable monthly budgeting with simple, low-guilt care.</p>
       </div>
       <div class="service-price">$249 / mo</div>
     </div>
@@ -238,19 +277,21 @@
     <div class="cta-panel" style="background:linear-gradient(135deg,rgba(200,118,90,.08) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(200,118,90,.3);border-radius:16px;padding:3rem;text-align:center;">
       <h2 style="margin-bottom:1rem;">🧭 Not Sure Which Tier Fits Your Space &amp; Lifestyle Pace?</h2>
       <p style="color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;">
-        Take our 9-Node Environmental Blueprint Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
+        Take our 9-Node Blueprint Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
       </p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <a href="../questionnaire/" class="btn btn-primary">🌿 Take the 9-Node Quiz &rarr;</a>
-        <a href="../bammies/" class="btn btn-ghost">✨ Explore Bammies™ (R&amp;D)</a>
+        <a href="../questionnaire/" class="btn btn-primary">🧭 9-Node Blueprint Quiz &rarr;</a>
+        <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="mailto:info@biophilic-anchor-method.com?subject=BAM%20Order%20or%20Pilot%20Inquiry" class="btn btn-ghost">✉️ Request a Pilot or Order</a>
-        <a href="../partners/" class="btn btn-ghost">🤝 For Clinics, Offices &amp; Makers</a>
+        <a href="../partners/" class="btn btn-ghost">🤝 Partners (Clinics, Offices &amp; Makers)</a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED) -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -267,17 +308,17 @@
         <a href="../about/">About BAM</a>
         <a href="./">Products</a>
         <a href="../resources/">Resources</a>
-        <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">5-Elements Quiz</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -312,6 +353,25 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
 <script type="text/javascript">
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
@@ -321,7 +381,7 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
 </body>
