@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Affirmation Bammies™ &amp; 42 Bio-Domes (R&amp;D) | Biophilic Anchor Method™</title>
-  <meta name="description" content="Explore Affirmation Bammies™ (2-year R&amp;D concept) and the 42 Bio-Domes / Biopods taxonomy under Biophilic Anchor Method™ (B.A.M.) and Karma Strategic Intelligence Inc.">
+  <title>Bammies™ &amp; Freebies (2-Year R&amp;D) | Biophilic Anchor Method™</title>
+  <meta name="description" content="Explore Bammies™ &amp; Freebies (2-year R&amp;D concept) and the 42 Bio-Domes / Biopods taxonomy under Biophilic Anchor Method™ (B.A.M.) and Karma Strategic Intelligence Inc.">
   <meta name="theme-color" content="#0a0d12">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../style.css">
   <style>
     .bammies-wrap {
@@ -35,7 +40,7 @@
     }
     .bammies-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
       margin-bottom: 1.25rem;
     }
@@ -50,6 +55,9 @@
       font-size: 1.25rem;
       color: var(--accent-sand);
       margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
     .bammies-panel ul {
       padding-left: 1.25rem;
@@ -77,7 +85,8 @@
       flex-wrap: wrap;
       margin-top: 2rem;
     }
-    .bammies-actions a {
+    .bammies-actions a,
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -89,22 +98,67 @@
       border: 1px solid transparent;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .bam-btn-primary {
+    .bam-btn-primary,
+    .btn-primary {
       background: linear-gradient(135deg, var(--accent-clay), var(--accent-bio));
       color: #ffffff;
     }
-    .bam-btn-primary:hover {
+    .bam-btn-primary:hover,
+    .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px -10px var(--accent-bio-glow);
+      color: #ffffff;
     }
-    .bam-btn-ghost {
+    .bam-btn-ghost,
+    .btn-ghost {
       background: var(--bg-panel);
       color: var(--text-main);
       border-color: var(--border-bright) !important;
     }
-    .bam-btn-ghost:hover {
+    .bam-btn-ghost:hover,
+    .btn-ghost:hover {
       border-color: var(--accent-bio) !important;
       transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-bio, #10b981);
+      background: rgba(19, 26, 36, 0.95);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 820px) {
+      .bammies-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -112,6 +166,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="container bammies-wrap">
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -123,11 +178,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="./" style="color: var(--accent-bio);">Bammies™ &amp; 42 Bio-Domes</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="./" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -138,40 +193,40 @@
     </a>
 
     <header class="bammies-hero">
-      <span class="status-badge">2-Year R&amp;D Concept &middot; Bio Primary, Techno Secondary</span>
-      <h1>Affirmation Bammies™ &amp; <span class="gradient">42 Bio-Domes</span></h1>
+      <span class="status-badge">✨ 2-Year R&amp;D &amp; 4-Book Runway &middot; Bio Primary, Techno Secondary</span>
+      <h1>Bammies™ &amp; Freebies &middot; <span class="gradient">42 Bio-Domes</span></h1>
       <p class="hero-lead">
-        Light-powered living moss, stone companions, and 42 structured bio-dome / biopod archetypes&mdash;using technology to advance biology while avoiding unnecessary plastic, repurposing existing components, and testing materials honestly.
+        Light-powered living moss, stone companions, free starter downloads, and 42 structured bio-dome / biopod archetypes across our <strong>33 Senses</strong> and <strong>5 Elements</strong> (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles), developed with HELIX launch mentorship under <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Reg. TMA 1,251,262). We advance biology with technology while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly under a strict <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong> non-clinical boundary and <strong>PIPEDA zero-biometric privacy</strong>.
       </p>
     </header>
 
-    <!-- Deferred Image Slots (Swap in after 3:00 PM) -->
+    <!-- Deferred Image Slots -->
     <section class="bammies-slots" aria-label="Prototype and Infographic Image Slots" style="padding:0;border:none;">
       <div class="bammies-slot">
-        <strong>Image Slot 1 (After 3:00 PM — <code>/bammies-prototype.jpg</code>):</strong> Prototype Photo &mdash; Moss-Rock Bammie (Eyes Only) &amp; Living Plant Bammie (Eyes + Quotes).
+        <strong>🪨 Image Slot 1 (<code>/bammies-prototype.jpg</code>):</strong> Prototype Photo &mdash; Moss-Rock Bammie (Eyes Only) &amp; Living Plant Bammie (Eyes + Quotes).
       </div>
       <div class="bammies-slot">
-        <strong>Image Slot 2 (After 3:00 PM — <code>/bammies-infographic.jpg</code>):</strong> Affirmation Bammies™ Infographic &mdash; Bio-Signals, Silent Heartbeat, Facts &amp; Parts ($39&ndash;$65 CAD Est.).
+        <strong>✨ Image Slot 2 (<code>/bammies-infographic.jpg</code>):</strong> Bammies™ &amp; Freebies Infographic &mdash; Bio-Signals, Silent Heartbeat, Facts, $0 Starter Freebie &amp; Parts ($39&ndash;$65 CAD Est.).
       </div>
       <div class="bammies-slot">
-        <strong>Image Slot 3 (After 3:00 PM — <code>/biopods-42-taxonomy.jpg</code>):</strong> 42 Bio-Domes / Biopods Taxonomy Graphic (Flora, Insecta/Micro-Fauna, Fauna, Mineralia).
+        <strong>🌿 Image Slot 3 (<code>/biopods-42-taxonomy.jpg</code>):</strong> 42 Bio-Domes / Biopods Taxonomy Graphic (Flora, Insecta &amp; Micro-Fauna, Fauna, Mineralia).
       </div>
     </section>
 
     <div class="bammies-grid">
       <article class="bammies-panel">
-        <h2>Moss-Rock Bammie (Eyes Only)</h2>
-        <p>Smooth natural stone and moss paired with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (no disposable batteries needed).</p>
+        <h2><span aria-hidden="true">🪨</span> Moss-Rock Bammie (Eyes Only)</h2>
+        <p>Smooth natural stone and moss paired with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (no disposable batteries needed), calibrated for gentle sensory cues and low-guilt care.</p>
       </article>
       <article class="bammies-panel">
-        <h2>Living Plant Bammie (Eyes + Quotes)</h2>
-        <p>Compact living moss or botanical vessel paired with a mini low-power display showing eyes, uplifting affirmations, and gentle water/light nudges.</p>
+        <h2><span aria-hidden="true">🌱</span> Living Plant Bammie (Eyes + Quotes)</h2>
+        <p>Compact living moss or botanical vessel paired with a mini low-power display showing eyes, uplifting affirmations, and gentle water/light nudges matched to your Lifestyle Pace.</p>
       </article>
     </div>
 
     <article class="bammies-panel">
-      <h2>Bio-Signals, Optional Sound &amp; Silent &ldquo;Heartbeat&rdquo; Mode (R&amp;D)</h2>
-      <p>Inspired by plant and fungal electrical/bio-potential translation, Bammies™ explore mapping subtle signal shifts or light/moisture states to gentle expressions.</p>
+      <h2><span aria-hidden="true">✨</span> Bio-Signals, Optional Sound &amp; Silent &ldquo;Heartbeat&rdquo; Mode (2-Year R&amp;D)</h2>
+      <p>Inspired by plant and fungal electrical/bio-potential translation across our 2-year R&amp;D and 4-book runway (2027 target 4-Volume B.A.M. Book Series), Bammies™ explore mapping subtle signal shifts or light/moisture states to gentle expressions.</p>
       <ul>
         <li><strong>Optional Soft Sound:</strong> Subtle, calm tone or chime when enabled&mdash;never loud or disruptive.</li>
         <li><strong>Silent &ldquo;Heartbeat&rdquo; Mode:</strong> When audio is muted or in a quiet/still stretch, the screen can display a calm visual pulse or rhythm&mdash;framed honestly as a visual pulse/rhythm on stone rather than a literal biological heartbeat.</li>
@@ -180,18 +235,18 @@
 
     <div class="bammies-grid">
       <article class="bammies-panel">
-        <h2>Affirmations + Plant &amp; Stone Facts</h2>
-        <p>Designed so kids and adults connect nature and tech with curiosity: learn how moss drinks through tiny leaves and how stones carry geological history and physical mineral responses.</p>
+        <h2><span aria-hidden="true">📖</span> Affirmations + Plant &amp; Stone Facts</h2>
+        <p>Designed so kids, families, and adults connect nature and tech with curiosity: learn how moss drinks through tiny leaves and how stones carry geological history and physical mineral responses.</p>
       </article>
       <article class="bammies-panel">
-        <h2>Custom Eyes, Quotes &amp; Bammies™ Studio</h2>
-        <p>Personalize eyes and messages for your chosen plant or stone&mdash;starting with a <strong>$0 Starter Freebie</strong> (basic eyes + 15 quotes) and optional <strong>Creator/Theme Packs</strong> (botany, geology, calm routines).</p>
+        <h2><span aria-hidden="true">♻️</span> Custom Eyes, Quotes &amp; Bammies™ Freebies Studio</h2>
+        <p>Personalize eyes and messages for your chosen plant or stone&mdash;starting with a <strong>$0 Starter Freebie</strong> (basic eyes + 15 quotes) and optional <strong>Creator / Theme Packs</strong> (botany, geology, calm routines) while keeping <a href="../questionnaire/" style="color: var(--accent-bio, #10b981);">Sterile Mode</a> and low-chore options accessible.</p>
       </article>
     </div>
 
     <article class="bammies-panel">
-      <h2>42 Bio-Domes / Biopods Across 4 Groups</h2>
-      <p>Filtered through the 9-Node Blueprint (including low-chore / non-living mineral options when rooms require no soil or active organisms, and playful curiosity without heavy care guilt):</p>
+      <h2><span aria-hidden="true">🌿</span> 42 Bio-Domes / Biopods Across 4 Groups</h2>
+      <p>Filtered through the <strong>9-Node Blueprint Quiz</strong> (including Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score for low-chore or non-living mineral options when rooms require no soil or active organisms, plus playful curiosity without heavy care guilt):</p>
       <ul>
         <li><strong>Flora:</strong> Hardy mosses, cushion moss dishes, miniature ferns, and low-light botanicals.</li>
         <li><strong>Insecta &amp; Micro-Fauna:</strong> Springtails, isopods, and observation micro-habitats (for spaces allowing micro-life).</li>
@@ -201,26 +256,121 @@
     </article>
 
     <article class="bammies-panel">
-      <h2>Bench Prototype Parts Estimate (CAD &middot; Excludes Labour &amp; Scaling)</h2>
+      <h2><span aria-hidden="true">🔬</span> Bench Prototype Parts Estimate (CAD &middot; Excludes Labour &amp; Scaling)</h2>
       <ul>
         <li>Ceramic Vessel &amp; Natural Stone: <strong>$12&ndash;$18 CAD</strong></li>
         <li>Live Moss / Compact Plant: <strong>$5&ndash;$8 CAD</strong></li>
         <li>Repurposed Mini Eyes / E-Ink Display: <strong>$14&ndash;$27 CAD</strong></li>
         <li>Indoor Solar Strip, Capacitor &amp; Moisture Sensor: <strong>$8&ndash;$12 CAD</strong></li>
-        <li><strong>Estimated Prototype Parts Total:</strong> <strong>$39&ndash;$65 CAD</strong> (bench R&amp;D estimate; electronic modules/housings are tested rather than claimed plastic-free)</li>
+        <li><strong>Estimated Prototype Parts Total:</strong> <strong>$39&ndash;$65 CAD</strong> (bench R&amp;D estimate; electronic modules/housings are prioritized with natural materials, avoiding unnecessary plastic, and tested honestly)</li>
       </ul>
     </article>
 
     <div class="bammies-notice">
-      <strong>Non-Clinical &amp; R&amp;D Notice:</strong> Biophilic Anchor Method™ (B.A.M., CIPO Reg. TMA 1,251,262) under Karma Strategic Intelligence Inc. provides non-clinical sensory education&mdash;not medical care, diagnosis, therapy, or emotional support animal (ESA) certification. Affirmation Bammies™, bio-signal/heartbeat displays, and studio packs are early 2-year R&amp;D concepts, not guaranteed commercial products. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
+      <strong>🛡️ Non-Clinical &amp; R&amp;D Notice (&ldquo;Teachers, Not Doctors&rdquo;):</strong> Biophilic Anchor Method™ (B.A.M., CIPO Reg. TMA 1,251,262; Zenodo DOI: 10.5281/zenodo.23674562) under Karma Strategic Intelligence Inc. provides non-clinical sensory education&mdash;not medical care, diagnosis, therapy, a medical device, an AODA Service Animal, or emotional support animal (ESA) certification. Bammies™ &amp; Freebies, bio-signal/heartbeat displays, and studio packs are early 2-year R&amp;D concepts, not guaranteed Day-1 commercial products. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
     </div>
 
     <div class="bammies-actions">
-      <a href="../questionnaire/" class="bam-btn-primary">Take the 9-Node Quiz &rarr;</a>
+      <a href="../questionnaire/" class="bam-btn-primary">🧭 9-Node Blueprint Quiz &rarr;</a>
+      <a href="../partners/" class="bam-btn-ghost">🤝 Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../" class="bam-btn-ghost">Return to Home</a>
     </div>
   </main>
 </div>
+
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="logo">
+          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
+        </a>
+        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="../about/">About BAM</a>
+        <a href="../products/">Products</a>
+        <a href="./" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+        <a href="../resources/">Resources</a>
+        <a href="../impact/">Community Impact</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Audiences</h5>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../evidence-base/">Evidence Base</a>
+        <a href="../investors/">Investors</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal &amp; Ethics</h5>
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+      </div>
+      <div class="footer-disclaimer">
+        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+      </div>
+      <div class="footer-copyright">
+        <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+          <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
+        </div>
+      </div>
+    </div>
+
+    <div id="google_translate_element"></div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,fr,es,zh-CN,ar,hi,pt,ru,ja,ko',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
 </body>
