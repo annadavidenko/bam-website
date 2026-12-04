@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinics, Offices, Makers &amp; Breeders | Biophilic Anchor Method™</title>
+  <title>Partners: Clinics, Offices, Makers &amp; Breeders | Biophilic Anchor Method™</title>
   <meta name="description" content="Partner with Biophilic Anchor Method™ (B.A.M.). Turnkey non-clinical sensory infrastructure for private Ontario OT clinics, hybrid offices, and our circular Ontario maker &amp; breeder motherboard.">
   <meta name="theme-color" content="#0a0d12">
-  <meta property="og:title" content="Clinics, Offices, Makers &amp; Breeders | Biophilic Anchor Method™">
+  <meta property="og:title" content="Partners: Clinics, Offices, Makers &amp; Breeders | Biophilic Anchor Method™">
   <meta property="og:description" content="Bio Primary, Techno Secondary. Turnkey sensory anchors for private Ontario OT clinics, offices, and circular Ontario makers &amp; breeders.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="../2bam.png">
@@ -116,6 +116,59 @@
       flex-grow: 1;
     }
 
+    /* ONTARIO CIRCULAR SUPPLY & ROLLOUT MATRIX */
+    .matrix-panel {
+      margin-top: 2rem;
+      background: linear-gradient(180deg, rgba(19, 26, 36, 0.92) 0%, rgba(10, 13, 18, 0.96) 100%);
+      border: 1px solid var(--border-bright, #374151);
+      border-radius: 16px;
+      padding: 1.75rem;
+      overflow-x: auto;
+    }
+    .matrix-panel h3 {
+      font-size: 1.15rem;
+      color: var(--text-main, #f3f4f6);
+      margin: 0 0 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .matrix-panel p.matrix-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted, #9ca3af);
+      margin: 0 0 1.25rem;
+    }
+    .partner-matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+    .partner-matrix-table th {
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      background: rgba(200, 118, 90, 0.14);
+      color: var(--text-main, #f3f4f6);
+      border-bottom: 1px solid var(--border-bright, #374151);
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .partner-matrix-table td {
+      padding: 0.9rem;
+      border-bottom: 1px solid var(--border-color, #1f2937);
+      color: var(--text-body, #d4d7dc);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .partner-matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+    .partner-matrix-table td:first-child {
+      font-weight: 700;
+      color: var(--accent-bio, #10b981);
+    }
+
     .doc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -214,6 +267,40 @@
       max-width: 650px;
     }
 
+    /* SCROLL TO TOP BUTTON */
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-bio, #10b981);
+      background: rgba(19, 26, 36, 0.95);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      transform: translateY(-2px);
+    }
+
     /* FOOTER FALLBACK STYLING */
     footer {
       margin-top: 4rem;
@@ -307,7 +394,7 @@
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION (LOCKED) -->
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -321,11 +408,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="./" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -334,19 +421,19 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">🤝 B2B &amp; Supply Motherboard &middot; Clinics, Offices, Makers &amp; Breeders</div>
+    <div class="page-label">🤝 Partners: Clinics, Offices, Makers &amp; Breeders &middot; Bio Primary, Techno Secondary</div>
     <h1>
       Partner with B.A.M.&trade;<br>
       <span class="gradient">Bio-First Infrastructure. Zero Admin Drag.</span>
     </h1>
     <p class="page-lead">
-      Acting as a <strong>Geoeconomic Motherboard (Bio &gt; Techno)</strong>, B.A.M.&trade; connects private Ontario Occupational Therapy clinics and hybrid workspaces across <strong>42 Bio-Domes / Biopods</strong> with Ontario ceramicists, makers, rock/mineral suppliers, and vetted Canadian plant, aquatic, reptile, and micro-fauna breeders&mdash;repurposing existing local expertise into non-clinical sensory infrastructure while avoiding unnecessary plastic and testing materials honestly.
+      Acting as a <strong>Geoeconomic Motherboard (Bio &gt; Techno)</strong> across our <strong>42 Bio-Domes / Biopods</strong> (Flora, Fauna, Insecta &amp; Micro-Fauna, Mineralia), <strong>33 Senses</strong>, and <strong>9-Node Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), B.A.M.&trade; connects private Ontario Occupational Therapy clinics and hybrid workspaces with Ontario ceramicists, makers, rock/mineral suppliers, and vetted Canadian plant, aquatic, reptile, and micro-fauna breeders&mdash;prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly across our <strong>2-year R&amp;D &amp; 4-book runway</strong> (with HELIX launch mentorship).
     </p>
     
     <!-- PROMINENT WHITE PAPER CTA -->
     <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(200,118,90,.12); border-left: 4px solid var(--accent-clay, #c8765a); border-radius: 0 8px 8px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <h4 style="margin: 0 0 0.25rem 0; color: var(--text-main, #f3f4f6); font-size: 1.1rem;"><span aria-hidden="true">📄</span> For Ontario OTs: Download the 10-Page White Paper</h4>
+        <h4 style="margin: 0 0 0.25rem 0; color: var(--text-main, #f3f4f6); font-size: 1.1rem;"><span aria-hidden="true">📖</span> For Ontario OTs: Download the 10-Page White Paper</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--text-body, #d4d7dc);">Includes the 3-Minute Playbook, a sample Environmental Blueprint, and the $99 Pilot sheet.</p>
       </div>
       <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%2010-Page%20OT%20White%20Paper" class="btn btn-primary" style="white-space: nowrap;">✉️ Request White Paper &rarr;</a>
@@ -354,20 +441,70 @@
 
     <div class="metrics-strip">
       <div class="metric"><div class="metric-value">🩺 $99 CAD</div><div class="metric-label">30-Day Clinic Pilot</div></div>
-      <div class="metric"><div class="metric-value">🔗 20%</div><div class="metric-label">Clinic Referral Code</div></div>
+      <div class="metric"><div class="metric-value">✨ 20%</div><div class="metric-label">Clinic Referral Code</div></div>
       <div class="metric"><div class="metric-value">🏢 $249/mo</div><div class="metric-label">Office Desk Lease</div></div>
       <div class="metric"><div class="metric-value">♻️ Bio &gt; Techno</div><div class="metric-label">Tested Ontario Supply</div></div>
     </div>
   </header>
 
-  <!-- BAMMIES R&D PROMO -->
+  <!-- BAMMIES R&D & FREEBIES PROMO -->
   <div class="bammies-promo fade-up">
     <div>
-      <h3><span aria-hidden="true">✨</span> Exploring light-powered R&amp;D concepts alongside our core ecosystem.</h3>
-      <p>Check out our <strong>2-Year R&amp;D Lab</strong>&mdash;<strong>Affirmation Bammies™</strong>&mdash;where moss-rock and living plant prototypes explore light-harvested power, optional soft sound or silent visual &ldquo;heartbeat&rdquo; pulses, kid-friendly nature/stone facts, and DIY studio freebies/packs.</p>
+      <h3><span aria-hidden="true">✨</span> Exploring Bammies™ &amp; Freebies alongside our core ecosystem.</h3>
+      <p>Check out our <strong>2-Year R&amp;D Lab &amp; Freebies</strong>&mdash;<strong>Affirmation Bammies™</strong>&mdash;where light-powered moss-rock and living plant prototypes explore optional soft sound or a silent visual &ldquo;heartbeat&rdquo; pulse, kid-friendly nature/stone facts, and a $0 starter freebie + creator/theme packs.</p>
     </div>
-    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">🌱 Visit the R&amp;D Lab &rarr;</a>
+    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">🌱 Visit Bammies™ &amp; Freebies &rarr;</a>
   </div>
+
+  <!-- ONTARIO CIRCULAR SUPPLY & ROLLOUT MATRIX -->
+  <section id="rollout-matrix" class="fade-up">
+    <div class="section-header">🧭 Ontario Circular Supply &amp; Partner Rollout Matrix</div>
+    <h2>How Clinics, Offices, Makers &amp; Breeders Plug Into B.A.M.&trade;</h2>
+    <p class="section-lead">
+      A single view of entry options, supply roles, and non-clinical operating boundaries across Midhurst / Barrie, Simcoe County, and the GTA.
+    </p>
+
+    <div class="matrix-panel">
+      <h3><span aria-hidden="true">♻️</span> Circular Ontario Partner &amp; Supply Matrix</h3>
+      <p class="matrix-sub">Zero cross-border soil or live organism shipping; international growth operates via Regional IP Licensing (CIPO Reg. TMA 1,251,262).</p>
+      <table class="partner-matrix-table">
+        <thead>
+          <tr>
+            <th>Partner Track</th>
+            <th>Core Offering / Role</th>
+            <th>Commercial Terms (CAD)</th>
+            <th>Safety &amp; Operating Boundary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🩺 Private Ontario OT &amp; Wellness Clinics</td>
+            <td>30-day desk Bio-Pod&trade; + 3-Minute Zero-Admin OT Playbook + waiting-room QR table tent</td>
+            <td>$99 Founding Pilot (100% prepaid) + 20% practitioner referral code</td>
+            <td>&ldquo;Teachers, not doctors&rdquo; non-clinical firewall; zero charting; Sterile Mode available</td>
+          </tr>
+          <tr>
+            <td>🏢 Hybrid Offices &amp; HR Teams</td>
+            <td>10 enclosed desk Bio-Pods&trade; (low-chore mineral/moss or bioactive) + quarterly refreshes</td>
+            <td>$2,190 Office 10-Pack (50% deposit) or $249/mo lease + $349 Live Workshop</td>
+            <td>Natural materials first, avoids unnecessary plastic, tested components; PIPEDA zero-biometric privacy</td>
+          </tr>
+          <tr>
+            <td>🪨 Ontario Makers &amp; Mineral Suppliers</td>
+            <td>Ceramic vessels, precision sensor/lid components, upcycled glass, and natural rocks/minerals</td>
+            <td>Standardized CAD assembly tolerances &amp; batch purchase orders</td>
+            <td>Tested materials honestly disclosed; child-safe locking lids; 5 Elements Fire = daylight/thermal only</td>
+          </tr>
+          <tr>
+            <td>🌱 Canadian Growers &amp; Specialty Breeders</td>
+            <td>CFIA-exempt Canadian moss, temperate springtails, and vetted aquatic/reptile/insect stewards</td>
+            <td>Multi-node domestic supplier onboarding &amp; seasonal refresh supply</td>
+            <td>Written species-origin &amp; husbandry standards; bylaw compliance; 48-hr local replacement guarantee</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <!-- SECTION 1: PRIVATE ONTARIO OT CLINICS -->
   <section id="clinics" class="fade-up">
@@ -380,7 +517,7 @@
       <div class="card">
         <div class="card-icon" aria-hidden="true">🪨</div>
         <h3>$99 Founding Pilot &amp; 3-Minute Playbook</h3>
-        <p>Test an enclosed mineral &amp; moss or low-chore Bio-Pod&trade; on your desk for 30 days with zero extra admin. Clients bring their printable 1-page <em>Environmental Sensory Blueprint</em> (generated via our 9-node quiz with one-click Sterile Mode), do a quick tactile or visual reset, and follow a low-guilt care cadence at home.</p>
+        <p>Test an enclosed mineral &amp; moss or low-chore Bio-Pod&trade; on your desk for 30 days with zero extra admin. Clients bring their printable 1-page <em>Environmental Sensory Blueprint</em> (generated via our 9-Node Blueprint Quiz with one-click Sterile Mode), do a quick tactile or visual reset, and follow a low-guilt care cadence at home.</p>
       </div>
       <div class="card bio">
         <div class="card-icon" aria-hidden="true">🌿</div>
@@ -389,7 +526,7 @@
       </div>
     </div>
     <div class="highlight-box bio" style="margin-top: 2rem;">
-      <strong>📍 GTA &amp; Simcoe Local Advantage:</strong> Pilot clinics within our Ontario service radius receive direct hand-delivery (bypassing winter courier risk), a 48-hour biological replacement guarantee, and our anonymous <em>90-Day Pilot Outcomes Report</em>.
+      <strong>🧭 GTA &amp; Simcoe Local Advantage:</strong> Pilot clinics within our Ontario service radius receive direct hand-delivery (bypassing winter courier risk), a 48-hour biological replacement guarantee, and our anonymous <em>90-Day Pilot Outcomes Report</em>.
     </div>
   </section>
 
@@ -402,21 +539,21 @@
     </p>
     <div class="grid-2">
       <div class="card">
-        <h3><span aria-hidden="true">📦</span> Office 10-Pack Bundle &mdash; $2,190 CAD</h3>
+        <h3><span aria-hidden="true">🏢</span> Office 10-Pack Bundle &mdash; $2,190 CAD</h3>
         <p>Equip 10 team desks or waiting areas with enclosed Ontario ceramic-and-glass Bio-Pods&trade; (low-chore mineral &amp; moss or bioactive options). 50% deposit secures local maker production.</p>
         <ul style="color: var(--text-body, #d4d7dc); font-size: .88rem; line-height: 1.8; margin-top: 1rem; padding-left: 1.2rem;">
-          <li>♻️ Prioritizes natural materials &amp; avoids unnecessary plastic</li>
+          <li>♻️ Prioritizes natural materials, avoids unnecessary plastic &amp; tests components honestly</li>
           <li>🌿 Calm, low-maintenance fit for shared &amp; hybrid desks</li>
-          <li>💧 Optional seasonal moss/mineral refreshes ($29&ndash;$59 CAD)</li>
+          <li>🌱 Optional seasonal moss/mineral refreshes ($29&ndash;$59 CAD)</li>
         </ul>
       </div>
       <div class="card bio">
-        <h3><span aria-hidden="true">📅</span> Desk-as-a-Service Lease &mdash; $249/mo</h3>
+        <h3><span aria-hidden="true">🧭</span> Desk-as-a-Service Lease &mdash; $249/mo</h3>
         <p>Prefer predictable monthly operating budgets over upfront capital? Lease 10 sealed Bio-Pods&trade; with quarterly biological and mineral refreshes included.</p>
         <ul style="color: var(--text-body, #d4d7dc); font-size: .88rem; line-height: 1.8; margin-top: 1rem; padding-left: 1.2rem;">
-          <li>💧 Turnkey quarterly refreshes &mdash; light weekly team care</li>
-          <li>🎓 Pair with a <strong>$349 CAD Live Prop Workshop</strong> for your team</li>
-          <li>🏛️ Custom waiting-room, lobby &amp; living-system installations ($500&ndash;$2,500+ CAD)</li>
+          <li>🌱 Turnkey quarterly refreshes &mdash; light weekly team care</li>
+          <li>📖 Pair with a <strong>$349 CAD Live Prop Workshop</strong> for your team</li>
+          <li>🪨 Custom waiting-room, lobby &amp; living-system installations ($500&ndash;$2,500+ CAD)</li>
         </ul>
       </div>
     </div>
@@ -431,11 +568,11 @@
     </p>
     <div class="grid-2">
       <div class="card">
-        <div class="card-icon" aria-hidden="true">🏺</div>
+        <div class="card-icon" aria-hidden="true">🪨</div>
         <h3>Ontario Ceramicists, Makers &amp; Mineral Suppliers</h3>
         <p>We partner with local Ontario ceramic studios, makers, upcycled glass recyclers, and local rock/mineral suppliers who meet standardized CAD tolerances and material-testing standards.</p>
         <div style="margin-top: 1.5rem;">
-          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Maker%20Application" class="btn btn-primary" style="width: 100%; text-align: center; justify-content: center;">🏺 Apply as a Local Maker &rarr;</a>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Maker%20Application" class="btn btn-primary" style="width: 100%; text-align: center; justify-content: center;">🪨 Apply as a Local Maker &rarr;</a>
         </div>
       </div>
       <div class="card bio">
@@ -451,28 +588,28 @@
 
   <!-- SECTION 4: B2B DOCUMENTS & INQUIRIES -->
   <section id="documents" class="fade-up">
-    <div class="section-header">📂 Partner Packs, Forms &amp; Inquiries</div>
+    <div class="section-header">📖 Partner Packs, Forms &amp; Inquiries</div>
     <h2>Clean documentation. Fast onboarding.</h2>
     <p class="section-lead">
       Download our vendor/commercial forms directly or request the partner pack you need below. We respond to all Ontario clinic, office, and supplier inquiries within 2 business days.
     </p>
     <div class="doc-grid">
       <div class="doc-card">
-        <h4><span aria-hidden="true">📘</span> 10-Page OT White Paper</h4>
+        <h4><span aria-hidden="true">📖</span> 10-Page OT White Paper</h4>
         <p><em>Nature-Assisted Regulation: Ecological Sensory Grounding Between Sessions</em> + 3-Minute Playbook, Environmental Blueprint sample &amp; $99 Pilot sheet.</p>
         <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%2010-Page%20OT%20White%20Paper" class="btn btn-ghost">✉️ Request White Paper &rarr;</a>
       </div>
       <div class="doc-card">
-        <h4><span aria-hidden="true">📋</span> Ontario Maker &amp; Breeder Application</h4>
+        <h4><span aria-hidden="true">🌱</span> Ontario Maker &amp; Breeder Application</h4>
         <p>For Ontario ceramicists, makers, glass/mineral suppliers, and CFIA-exempt Canadian moss, micro-fauna, or specialty breeders.</p>
-        <a href="../documents/bam-vendor-application.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📥 Download Vendor Form (PDF) &rarr;</a>
+        <a href="../documents/bam-vendor-application.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📖 Download Vendor Form (PDF) &rarr;</a>
         <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Maker%20or%20Breeder%20Application" class="btn btn-ghost">✉️ Submit Supplier Inquiry</a>
       </div>
       <div class="doc-card">
         <h4><span aria-hidden="true">🛡️</span> Commercial Bill of Sale &amp; Hold Harmless</h4>
         <p>Standardized B2B and custom-build documentation covering hardware, seasonal refills, and living-system stewardship terms.</p>
-        <a href="../documents/bam-bill-of-sale.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">📄 Bill of Sale (PDF) &rarr;</a>
-        <a href="../documents/bam-hold-harmless.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">📄 Hold Harmless (PDF) &rarr;</a>
+        <a href="../documents/bam-bill-of-sale.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">📖 Bill of Sale (PDF) &rarr;</a>
+        <a href="../documents/bam-hold-harmless.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">🛡️ Hold Harmless (PDF) &rarr;</a>
       </div>
       <div class="doc-card">
         <h4><span aria-hidden="true">🏢</span> Office 10-Pack, Lease &amp; IP Licensing</h4>
@@ -489,15 +626,17 @@
         Book a 15-minute discovery call or request a complimentary 5-minute in-person Bio-Pod&trade; drop-off anywhere in Barrie, Simcoe County, or the GTA.
       </p>
       <div class="cta-row">
-        <a href="mailto:info@biophilic-anchor-method.com?subject=B2B%20Partner%20Inquiry" class="btn btn-primary">📞 Book a 15-Min Call &rarr;</a>
-        <a href="../bammies/" class="btn btn-ghost">✨ Explore R&amp;D Lab (Bammies™)</a>
+        <a href="mailto:info@biophilic-anchor-method.com?subject=B2B%20Partner%20Inquiry" class="btn btn-primary">✉️ Book a 15-Min Call &rarr;</a>
+        <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="../evidence-base/" class="btn btn-ghost">🔬 View Biophysical Evidence Base</a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED) -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -513,7 +652,7 @@
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
@@ -521,10 +660,10 @@
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="./">Practitioners &amp; Offices</a>
+        <a href="./" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">5-Elements Quiz</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -558,6 +697,25 @@
     <div id="google_translate_element"></div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
 
 <script type="text/javascript">
 function googleTranslateElementInit() {
