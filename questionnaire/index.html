@@ -35,6 +35,10 @@
     .option-text{font-size:.94rem;color:var(--text-body);line-height:1.45;}
     .option-text strong{color:var(--text-main);display:block;margin-bottom:.2rem;}
 
+    .bam-quiz-extra{background:rgba(19,26,36,.85);border:1px solid var(--accent-clay);border-radius:12px;padding:1.5rem;margin-bottom:2rem;color:var(--text-body);}
+    .bam-quiz-extra legend{color:var(--accent-clay);font-weight:700;padding:0 .5rem;font-size:.95rem;}
+    .bam-quiz-note{font-size:.85rem;color:var(--text-muted);margin:.25rem 0 1rem;line-height:1.5;}
+
     .btn-submit{width:100%;padding:1.2rem;font-size:1.08rem;font-weight:700;background:linear-gradient(135deg,var(--accent-clay),var(--accent-bio));color:#fff;border:none;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit;}
     .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent-clay-glow);}
 
@@ -60,6 +64,11 @@
     .blueprint-table td{padding:9px 4px;vertical-align:top;color:var(--text-body);line-height:1.5;}
     .blueprint-table td:first-child{width:32%;color:var(--text-main);font-weight:700;}
 
+    .rnd-preview-box{margin-top:1.5rem;padding:1.35rem 1.5rem;background:rgba(200,118,90,.08);border:1px solid var(--accent-clay);border-radius:12px;}
+    .rnd-preview-box h4{color:var(--accent-clay);margin:0 0 .5rem;font-size:1.02rem;text-transform:uppercase;letter-spacing:.4px;}
+    .rnd-preview-box p{margin:.35rem 0;font-size:.9rem;color:var(--text-body);line-height:1.55;}
+    .rnd-preview-box a{color:var(--accent-bio);font-weight:700;text-decoration:underline;}
+
     .node-breakdown{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-bright);}
     .node-item{margin-bottom:1rem;font-size:.9rem;line-height:1.6;}
     .node-item strong{color:var(--accent-bio);display:block;margin-bottom:.2rem;}
@@ -76,7 +85,7 @@
       .nav,.nav-toggle,.back-link,.quiz-container,.result-actions,footer,#google_translate_element,.skip-link{display:none !important;}
       body{background:#fff !important;color:#111 !important;}
       #result{display:block !important;border:1px solid #333 !important;background:#fff !important;color:#111 !important;margin-top:0 !important;}
-      #result h2,#result p,.profile-meta-box span,.crisis-notice-box,.node-item,.blueprint-table td{color:#111 !important;}
+      #result h2,#result p,.profile-meta-box span,.crisis-notice-box,.node-item,.blueprint-table td,.rnd-preview-box,.rnd-preview-box p{color:#111 !important;}
     }
   </style>
 </head>
@@ -96,6 +105,7 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
+      <a href="../bammies/">Bammies™ &amp; 42 Bio-Domes</a>
       <a href="../partners/">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
@@ -111,14 +121,14 @@
     <div class="page-label">9-Node Ecosystem Blueprint &middot; Educational Diagnostic</div>
     <h1>Find Your Living Biome Pod</h1>
     <p class="page-lead">
-      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Gap</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
+      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Gap</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions (plus an optional Bammies™ R&amp;D &amp; 42 Bio-Domes preview) to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
     </p>
   </header>
 
   <div class="quiz-container">
     <div class="mode-toolbar">
       <div class="mode-toolbar-text">
-        <strong>Need a low-chore, enclosed setup?</strong> Switch to <strong>Sterile Environment Mode</strong> to pre-select a clean, zero-open-fauna desk profile for sensitive or clinical-adjacent spaces.
+        <strong>Need a low-chore, enclosed setup?</strong> Switch to <strong>Sterile Environment Mode</strong> to pre-select a clean, enclosed, zero-open-fauna desk profile for sensitive or clinical-adjacent spaces.
       </div>
       <button type="button" id="sterileModeBtn" class="btn-mode" onclick="toggleSterileMode()">Sterile Environment Mode</button>
     </div>
@@ -317,6 +327,27 @@
         </div>
       </div>
 
+      <!-- Q10: BAMMIES R&D & 42 BIO-DOMES PREFERENCE -->
+      <fieldset class="bam-quiz-extra">
+        <legend>Optional: Affirmation Bammies™ R&amp;D &amp; 42 Bio-Domes Preview</legend>
+        <p class="bam-quiz-note">
+          Processed locally in your browser with zero biometric data stored (PIPEDA-aligned). Living animals (such as reptiles, fish, or pets) are not recommended through the quiz for client setups.
+        </p>
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="optInBammiesRnd" name="optInBammiesRnd" value="yes" style="margin-top:4px;accent-color:var(--accent-bio);">
+          <span>Include Affirmation Bammies™ (moss-rock eyes / living plant quotes / silent visual &ldquo;heartbeat&rdquo; R&amp;D &amp; DIY studio freebies/packs) and 42 Bio-Domes notes on my summary.</span>
+        </label>
+        <div id="bammiesTrackWrap" style="display:none;margin-top:16px;">
+          <label for="bammiesTrackSelect" style="display:block;margin-bottom:8px;font-weight:600;color:var(--text-main);">Which Bammies™ R&amp;D style &amp; bio-dome path interests you most?</label>
+          <select id="bammiesTrackSelect" name="bammiesTrackSelect" style="width:100%;padding:12px;border-radius:8px;background:#0a0d12;border:1px solid var(--border-bright);color:#fff;font-family:inherit;">
+            <option value="moss-rock-eyes">Moss-Rock Bammie (Eyes Only · Light-Powered / Low-Fuss)</option>
+            <option value="plant-eyes-quotes">Living Plant Bammie (Eyes + Affirmation Quotes · Grow/Sun Light)</option>
+            <option value="heartbeat-studio">Silent &ldquo;Heartbeat&rdquo; + Custom Eyes/Quotes Studio ($0 Freebie / Creator Packs)</option>
+            <option value="biopods-42">Explore 42 Bio-Domes (Flora, Mineralia, Micro-Fauna, Nano-Aquatic)</option>
+          </select>
+        </div>
+      </fieldset>
+
       <button type="submit" class="btn-submit">Generate My Environmental Blueprint &rarr;</button>
     </form>
 
@@ -349,6 +380,9 @@
       <!-- ENVIRONMENTAL BLUEPRINT TABLE -->
       <div id="blueprintContainer"></div>
 
+      <!-- OPTIONAL BAMMIES R&D & 42 BIO-DOMES PREVIEW -->
+      <div id="bammiesResultContainer"></div>
+
       <!-- 5-NODE BREAKDOWN -->
       <div class="node-breakdown">
         <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 5-Node BAM You-Niverse Integration Plan</h4>
@@ -368,7 +402,6 @@
           <strong>Node 4: Living Companions &amp; Everyday Materials</strong>
           <span id="node4"></span>
         </div>
-        <!-- NEW NODE 5 ADDED HERE -->
         <div class="node-item" style="border-top:1px solid var(--border-bright); padding-top:1rem; margin-top:1rem;">
           <strong>Node 5: The Smart Economy (Bio &gt; Techno)</strong>
           <span id="node5"></span>
@@ -377,6 +410,7 @@
 
       <div class="result-actions">
         <a id="primaryTierLink" href="../products/" class="btn btn-primary">Explore Matched Option &rarr;</a>
+        <a href="../bammies/" class="btn btn-ghost">Explore 42 Bio-Domes &amp; Bammies™ (R&amp;D)</a>
         <button type="button" onclick="window.print()" class="btn btn-ghost">Print / Save Blueprint</button>
         <button type="button" onclick="resetQuiz()" class="btn btn-ghost">Start Over</button>
       </div>
@@ -404,6 +438,7 @@
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
+        <a href="../bammies/">Bammies™ &amp; 42 Bio-Domes</a>
         <a href="../resources/">Resources</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
@@ -464,6 +499,25 @@ function googleTranslateElementInit() {
 <script>
   let sterileModeActive = false;
 
+  const bammiesTrackCopy = {
+    'moss-rock-eyes': {
+      title: 'Moss-Rock Bammie (Eyes Only · Light-Powered)',
+      detail: 'Pairs smooth natural stone and moss with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (zero disposable batteries), plus kid-friendly geology & moss facts.'
+    },
+    'plant-eyes-quotes': {
+      title: 'Living Plant Bammie (Eyes + Affirmation Quotes)',
+      detail: 'Combines a compact living plant/moss vessel with a low-power screen displaying eyes, gentle affirmations, water/light nudges, and botany/ecosystem facts under grow or window light.'
+    },
+    'heartbeat-studio': {
+      title: 'Silent "Heartbeat" + Custom Eyes/Quotes Studio',
+      detail: 'Explores a calm silent visual "heartbeat"/pulse when audio is off or in still stretches, plus customizable eyes and messages via a $0 Starter Freebie and optional themed/creator packs.'
+    },
+    'biopods-42': {
+      title: '42 Bio-Domes Taxonomy (Flora, Mineralia, Micro-Fauna, Nano-Aquatic)',
+      detail: 'Maps your space and care bandwidth across all four 42-biopod groups while keeping non-clinical boundaries and zero-bug/mineral alternatives clear.'
+    }
+  };
+
   function selectOption(label) {
     const name = label.querySelector('input').name;
     document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
@@ -493,14 +547,32 @@ function googleTranslateElementInit() {
     }
   }
 
+  function initBammiesToggle() {
+    const optCheckbox = document.getElementById('optInBammiesRnd');
+    const trackWrap = document.getElementById('bammiesTrackWrap');
+    if (!optCheckbox || !trackWrap) return;
+
+    trackWrap.style.display = optCheckbox.checked ? 'block' : 'none';
+    optCheckbox.addEventListener('change', function() {
+      trackWrap.style.display = optCheckbox.checked ? 'block' : 'none';
+    });
+  }
+
   function resetQuiz() {
     document.getElementById('quizForm').reset();
     document.querySelectorAll('.option-label').forEach(el => el.classList.remove('selected'));
     sterileModeActive = false;
     document.getElementById('sterileModeBtn').classList.remove('active');
+    document.getElementById('bammiesTrackWrap').style.display = 'none';
+    document.getElementById('bammiesResultContainer').innerHTML = '';
     document.getElementById('result').style.display = 'none';
+    try {
+      sessionStorage.removeItem('bam_bammies_quiz_pref');
+    } catch (e) {}
     window.scrollTo({ top: document.querySelector('.quiz-container').offsetTop - 40, behavior: 'smooth' });
   }
+
+  initBammiesToggle();
 
   document.getElementById('quizForm').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -515,6 +587,20 @@ function googleTranslateElementInit() {
     const fatigue = document.querySelector('input[name="fatigue"]:checked').value;
     const processing = document.querySelector('input[name="processing"]:checked').value;
 
+    const optCheckbox = document.getElementById('optInBammiesRnd');
+    const trackSelect = document.getElementById('bammiesTrackSelect');
+    const bammiesEnabled = Boolean(optCheckbox && optCheckbox.checked);
+    const selectedTrack = bammiesEnabled && trackSelect ? trackSelect.value : null;
+
+    try {
+      sessionStorage.setItem('bam_bammies_quiz_pref', JSON.stringify({
+        enabled: bammiesEnabled,
+        track: selectedTrack,
+        rAndDCostRangeCAD: '$39-$65 CAD (parts est.)',
+        note: 'Non-clinical R&D & 42 Bio-Domes preview; no biometric data collected.'
+      }));
+    } catch (err) {}
+
     const resultDiv = document.getElementById('result');
     const stateHeading = document.getElementById('profileStateHeading');
     const resultType = document.getElementById('resultType');
@@ -524,12 +610,13 @@ function googleTranslateElementInit() {
     const elementsFocus = document.getElementById('elementsFocus');
     const senseFocus = document.getElementById('senseFocus');
     const blueprintContainer = document.getElementById('blueprintContainer');
+    const bammiesResultContainer = document.getElementById('bammiesResultContainer');
 
     const node1 = document.getElementById('node1');
     const node2 = document.getElementById('node2');
     const node3 = document.getElementById('node3');
     const node4 = document.getElementById('node4');
-    const node5 = document.getElementById('node5'); // NEW
+    const node5 = document.getElementById('node5');
     const primaryTierLink = document.getElementById('primaryTierLink');
 
     // 1. LIFESTYLE PACE
@@ -678,7 +765,23 @@ function googleTranslateElementInit() {
       </div>
     `;
 
-    // 5. 5-NODE INTEGRATION PLAN
+    // 5. OPTIONAL BAMMIES R&D & 42 BIO-DOMES PREVIEW CARD
+    if (bammiesEnabled && selectedTrack && bammiesTrackCopy[selectedTrack]) {
+      const trackInfo = bammiesTrackCopy[selectedTrack];
+      bammiesResultContainer.innerHTML = `
+        <div class="rnd-preview-box">
+          <h4>Affirmation Bammies™ R&amp;D &amp; 42 Bio-Domes Preview</h4>
+          <p><strong>Selected R&amp;D Path:</strong> ${trackInfo.title}</p>
+          <p>${trackInfo.detail}</p>
+          <p><strong>Est. Bench Prototype Parts (2-Year R&amp;D):</strong> $39–$65 CAD (ceramic/stone $12–$18, moss/plant $5–$8, mini eyes/e-ink $14–$27, solar/moisture $8–$12; excludes labour &amp; commercial scaling). <a href="../bammies/">View Full Bammies™ &amp; 42 Bio-Domes Page &rarr;</a></p>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Zero biometric data stored locally; living animals are not recommended through the quiz for client setups; non-clinical educational R&amp;D only.</p>
+        </div>
+      `;
+    } else {
+      bammiesResultContainer.innerHTML = '';
+    }
+
+    // 6. 5-NODE INTEGRATION PLAN
     node1.innerText = env === "sterile"
       ? "Optimized for clean, contained spaces where low maintenance and minimal environmental variables matter most."
       : env === "clinic"
@@ -701,7 +804,6 @@ function googleTranslateElementInit() {
       ? "Uses hardy moss and plant life as grounded reminders of growth and natural cycles without clinical claims."
       : "Frames aquatic, reptile, or insect observation as a thoughtful study of living systems, care boundaries, and sensory awareness.";
 
-    // NODE 5: THE SMART ECONOMY (NEW)
     if (kingdom === "fauna") {
       node5.innerText = "By exploring an aquatic or reptile setup, you connect with responsible Ontario breeders and specialty shops—repurposing traditional hobbyist expertise into structured, educational living-system design.";
     } else if (kingdom === "insecta") {
