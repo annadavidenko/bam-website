@@ -52,6 +52,8 @@
 
     .blueprint-box{margin-top:1.5rem;padding:1.5rem;background:rgba(16,185,129,.06);border:1px dashed var(--accent-bio);border-radius:12px;}
     .blueprint-box h4{color:var(--accent-bio);margin-bottom:.5rem;font-size:1.05rem;letter-spacing:.4px;text-transform:uppercase;}
+    .sdi-bar-container{margin:10px 0 12px 0;background:rgba(255,255,255,.1);border-radius:99px;height:8px;overflow:hidden;}
+    .sdi-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-bio),var(--accent-clay));border-radius:99px;transition:width .35s ease;}
     .blueprint-table{width:100%;font-size:.9rem;border-collapse:collapse;margin-top:.75rem;}
     .blueprint-table tr{border-bottom:1px solid var(--border-bright);}
     .blueprint-table tr:last-child{border-bottom:none;}
@@ -109,7 +111,7 @@
     <div class="page-label">9-Node Ecosystem Blueprint &middot; Educational Diagnostic</div>
     <h1>Find Your Living Biome Pod</h1>
     <p class="page-lead">
-      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Deficit</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
+      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Gap</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
     </p>
   </header>
 
@@ -174,7 +176,7 @@
       <!-- Q3: SENSORY CHANNEL (33 Senses) -->
       <div class="question-block">
         <div class="question-title">3. Which everyday sensory cue feels most missing in your room?</div>
-        <span class="question-sub">Screens engage only 6 of 33 sensory sub-modalities; pick the physical cue you miss most.</span>
+        <span class="question-sub">Screens lean heavily on flat glass; pick the physical cue you miss most.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="visual" required>
@@ -195,9 +197,9 @@
         </div>
       </div>
 
-      <!-- Q4: SEASON & TEMPERATURE RHYTHM (5 Elements) -->
+      <!-- Q4: SEASON & ELEMENT RHYTHM (5 Elements) -->
       <div class="question-block">
-        <div class="question-title">4. Which seasonal &amp; temperature rhythm fits you best right now?</div>
+        <div class="question-title">4. Which seasonal &amp; elemental rhythm fits you best right now?</div>
         <span class="question-sub">Pairs your seasonal/climate preference with our 5-Elements cues (Water, Fire/Light, Soil, Minerals, Air).</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
@@ -344,7 +346,7 @@
         </div>
       </div>
 
-      <!-- ENVIRONMENTAL BLUEPRINT TABLE (NODE 8) -->
+      <!-- ENVIRONMENTAL BLUEPRINT TABLE -->
       <div id="blueprintContainer"></div>
 
       <!-- 4-NODE BREAKDOWN -->
@@ -524,7 +526,7 @@ function googleTranslateElementInit() {
     const node4 = document.getElementById('node4');
     const primaryTierLink = document.getElementById('primaryTierLink');
 
-    // 1. LIFESTYLE PACE (Cross-referencing Care Bandwidth & Environment)
+    // 1. LIFESTYLE PACE
     let lifestylePace = "";
     if (care === "zero" || env === "sterile") {
       lifestylePace = "The Frictionless Minimalist — You need a zero-chore, zero-guilt anchor that stays steady even when your schedule goes into overdrive.";
@@ -534,7 +536,7 @@ function googleTranslateElementInit() {
       lifestylePace = "The Active Steward — You enjoy a hands-on daily ritual that pulls focus away from screens and into tangible observation.";
     }
 
-    // 2. WHAT YOU ARE MISSING & WHY IT WORKS (Primary Sense)
+    // 2. WHAT YOU ARE MISSING & WHY IT WORKS
     let missingFocus = "";
     let whyItWorks = "";
     if (sense === "tactile") {
@@ -552,10 +554,10 @@ function googleTranslateElementInit() {
     }
 
     const seasonMap = {
-      spring: "Spring Rhythm (Air & Renewal)",
-      summer: "Summer Rhythm (Fire / Daylight & Warmth)",
-      autumn: "Autumn Rhythm (Minerals & Grounding)",
-      winter: "Winter Rhythm (Water & Stillness)"
+      spring: "Spring Rhythm (Air & Renewal · Cool-to-Mild Cues)",
+      summer: "Summer Rhythm (Fire / Daylight & Warmth · Active Cues)",
+      autumn: "Autumn Rhythm (Minerals & Grounding · Crisp Structure)",
+      winter: "Winter Rhythm (Water & Stillness · Low-Chore Calm)"
     };
 
     const senseMap = {
@@ -566,44 +568,49 @@ function googleTranslateElementInit() {
     };
 
     // 3. MATCHED BIOPOD & COMMERCIAL TIER
-    let podName = "Anchored Biome Pod™ Setup";
+    let podName = "The Anchored Biome Pod™ (Mossarium)";
     let tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
     let summary = "";
     let link = "../products/";
 
     if (economy === "diy") {
-      podName = "$0 Forager Window Jar™ Starter Path";
+      podName = "The $0 Forager Window Jar™";
       tierText = "Free Guide · DIY Entry ($0 CAD)";
       summary = "You prefer starting free and hands-on. Our <strong>$0 Forager Window Jar&trade; Guide</strong> shows how to assemble a simple jar setup with household and local natural materials while keeping expectations realistic and low-pressure.";
       link = "../resources/";
     } else if (env === "sterile" || care === "zero") {
-      podName = "Sterile / Low-Chore Mineral & Moss Anchor";
+      podName = "The Sterile Mineral & Moss Anchor";
       tierText = "Tier 1 · Founding Pilot / Zero-Bug Option ($99 CAD)";
       summary = "Because you selected a sterile or low-chore setup, active fauna is filtered out in favour of clean containment, minimal maintenance, and tactile mineral/stone or enclosed moss cues.";
       link = "../products/";
     } else if (env === "office") {
-      podName = "Workspace Desk Anchor Path";
-      tierText = "B2B Workspace · Office 10-Pack ($2,190 CAD) or $249/mo Lease";
+      podName = "The Desk-as-a-Service Office 10-Pack";
+      tierText = "B2B Workspace · $2,190 CAD or $249/mo Lease";
       summary = "For shared or boutique office desks, a tidy, sealed, 0%-plastic anchor creates calm physical cues at work without adding clutter, open-habitat upkeep, or screen noise.";
       link = "../partners/#offices";
-    } else if (kingdom === "fauna" || kingdom === "insecta") {
-      podName = "Living-System Observation & 42-Biopod Track";
-      tierText = "Exploration & Mentorship Track + Core Pod Tiers";
-      summary = "Your interest in aquatics, reptiles, or micro-fauna connects to our broader <strong>42-biopod</strong> and <strong>33-sense</strong> observational framework. Because living animals and insects involve housing, care, and safety responsibilities, we pair core desk hardware with structured mentorship and responsible husbandry planning.";
-      link = "../about/";
+    } else if (kingdom === "fauna") {
+      podName = "The Hydro-Dynamic Flow Anchor™ (Nano-Aquatic)";
+      tierText = "Tier 3 · Advanced Living System ($249+)";
+      summary = "Your interest in aquatics connects to our <strong>Hydro-Dynamic Flow Anchor&trade;</strong> within the 42-biopod framework, pairing gentle water motion and sensory observation with clear care and space responsibilities.";
+      link = "../products/";
+    } else if (kingdom === "insecta") {
+      podName = "The Chronoception Focus Module™ (Micro-Habitat)";
+      tierText = "Tier 2 · Bioactive Observation ($249 CAD)";
+      summary = "Drawn to micro-fauna, this setup highlights small-scale ecological cycles and unhurried observation across our 42-biopod library.";
+      link = "../products/";
     } else if (kingdom === "mineralia") {
-      podName = "LithoPod™ Mineral & Cool-Stone Anchor";
+      podName = "The LithoPod™ Mineral & Cool-Stone Anchor";
       tierText = "Tier 1 · Zero-Bug Mineral Focus ($99 CAD)";
       summary = "Drawn to non-living earth materials, your setup emphasizes tactile thermoreception—the coolness of stone, balanced weight, and clean geometric form with zero biological upkeep.";
       link = "../products/";
     } else {
-      podName = "Anchored Biome Pod™ — Flora & Sensory Path";
+      podName = "The Anchored Biome Pod™ (Mossarium)";
       tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
-      summary = "This path combines hardy Canadian moss or low-chore botanicals with simple weekly care (supported by our sealed self-cleaning <em>Bouncy Bobby</em> bio-loop or a 100% zero-bug option).";
+      summary = "This path combines hardy Canadian moss with simple weekly care, supported by our sealed self-cleaning <em>Bouncy Bobby</em> bio-loop (or a 100% zero-bug option) to target sensory grounding.";
       link = env === "clinic" ? "../evidence-base/" : "../products/";
     }
 
-    // 4. ENVIRONMENTAL SENSORY GAP INDEX & HABIT BLUEPRINT (Nodes 5–8)
+    // 4. DESK SENSORY GAP SCORE & HABIT BLUEPRINT
     let gapScore = 40;
     if (env === "sterile" || env === "office") gapScore += 15;
     if (care === "zero") gapScore += 10;
@@ -633,14 +640,17 @@ function googleTranslateElementInit() {
     blueprintContainer.innerHTML = `
       <div class="blueprint-box">
         <h4>B.A.M.&trade; Environmental Sensory Blueprint</h4>
-        <p style="font-size:0.9rem;margin-bottom:0.5rem;">
+        <div style="font-size:0.9rem;margin-bottom:0.5rem;">
           <strong>Desk Sensory Gap Score:</strong> ${gapScore}/100
-          <span style="color:var(--text-muted);font-size:0.84rem;">(Higher scores reflect a wider gap between indoor screen demands and natural physical cues.)</span>
-        </p>
+          <div class="sdi-bar-container">
+            <div class="sdi-bar-fill" style="width:${gapScore}%;"></div>
+          </div>
+          <span style="color:var(--text-muted);font-size:0.8rem;">(Higher scores reflect a wider gap between indoor screen demands and natural physical cues.)</span>
+        </div>
         <table class="blueprint-table">
           <tr>
             <td>Sensory Threshold:</td>
-            <td>${processing === 'low_input' ? 'Low-Stimulus Preference (Calm, enclosed, predictable)' : 'High-Interest Observer (Engaged by living detail & movement)'}</td>
+            <td>${processing === 'low_input' ? 'Low-Stimulus Preference (Calm, enclosed)' : 'High-Interest Observer (Engaged by living detail)'}</td>
           </tr>
           <tr>
             <td>Suggested Reset Cadence:</td>
