@@ -16,8 +16,25 @@
   <!-- EXTERNAL STYLESHEET -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- PAGE-SPECIFIC STYLES -->
+  <!-- PAGE-SPECIFIC STYLES & CRITICAL FALLBACKS -->
   <style>
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 1rem;
+      background: #10b981;
+      color: #0a0d12;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 9999;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
     .hero-actions {
       display: flex;
       gap: 1rem;
@@ -25,10 +42,42 @@
       align-items: center;
       margin-top: 1.75rem;
     }
+    .hero-actions .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .hero-actions .btn-primary {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.45);
+    }
+    .hero-actions .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
+    }
+    .hero-actions .btn-ghost {
+      background: rgba(19, 26, 36, 0.92);
+      color: #f3f4f6;
+      border-color: #374151;
+    }
+    .hero-actions .btn-ghost:hover {
+      border-color: #10b981;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     .metric-icon {
       width: 20px;
       height: 20px;
-      color: var(--accent-bio);
+      color: var(--accent-bio, #10b981);
       margin-bottom: 0.25rem;
     }
     .card-title-row {
@@ -40,10 +89,10 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      color: var(--accent-clay);
+      color: var(--accent-clay, #c8765a);
     }
     .card.bio .card-title-icon {
-      color: var(--accent-bio);
+      color: var(--accent-bio, #10b981);
     }
     .blueprint-preview {
       display: grid;
@@ -53,7 +102,7 @@
     }
     .blueprint-node {
       background: rgba(19, 26, 36, 0.78);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-color, #1c2530);
       border-radius: 12px;
       padding: 1.25rem;
     }
@@ -62,17 +111,17 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--accent-bio);
+      color: var(--accent-bio, #10b981);
       margin-bottom: 0.35rem;
     }
     .blueprint-node h4 {
       font-size: 1rem;
-      color: var(--text-main);
+      color: var(--text-main, #f3f4f6);
       margin-bottom: 0.35rem;
     }
     .blueprint-node p {
       font-size: 0.85rem;
-      color: var(--text-body);
+      color: var(--text-body, #d4d7dc);
       margin: 0;
       line-height: 1.55;
     }
@@ -85,7 +134,7 @@
       justify-content: center;
       background: rgba(200, 118, 90, 0.12);
       border: 1px solid rgba(200, 118, 90, 0.28);
-      color: var(--accent-clay);
+      color: var(--accent-clay, #c8765a);
       margin-bottom: 0.85rem;
     }
     .persona-section-label {
@@ -99,16 +148,16 @@
       flex-shrink: 0;
     }
     .persona-section-label.pain svg {
-      color: var(--accent-clay);
+      color: var(--accent-clay, #c8765a);
     }
     .persona-section-label.fix svg {
-      color: var(--accent-bio);
+      color: var(--accent-bio, #10b981);
     }
     .sense-icon {
       width: 15px;
       height: 15px;
       flex-shrink: 0;
-      color: var(--accent-bio);
+      color: var(--accent-bio, #10b981);
       align-self: center;
     }
   </style>
@@ -135,7 +184,7 @@
       <a href="partners/">Clinics &amp; Offices</a>
       <a href="resources/">Resources</a>
       <a href="about/">About</a>
-      <a href="bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
+      <a href="bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
   </nav>
@@ -143,7 +192,7 @@
   <!-- HERO -->
   <header id="main-content">
     <div class="hero-visual"></div>
-    <div class="status-badge">Bio Primary &middot; Techno Secondary &middot; Made in Ontario &middot; 0% Plastic</div>
+    <div class="status-badge">Bio Primary &middot; Techno Secondary &middot; Made in Ontario &middot; Low-Plastic &amp; Tested</div>
 
     <h1>
       Screens Drain You.<br>
@@ -151,10 +200,10 @@
     </h1>
 
     <p class="hero-lead" style="margin-top: 1.5rem;">
-      <strong>B.A.M.&trade;</strong> puts biology first and technology second. Instead of manufacturing or regenerating more plastic, we exclusively repurpose natural materials&mdash;connecting local Ontario breeders, makers, and natural stone with clinics, offices, and everyday desks. Our 9-node quiz matches you across <strong>42 living and mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone) to build simple, non-clinical sensory routines that support everyday well-being and help people recognize their own natural rhythms&mdash;with no medical claims and no extra screen time.
+      <strong>B.A.M.&trade;</strong> puts biology first and technology second. Rather than building custom plastic factory tooling, we prioritize natural materials, avoid unnecessary plastic, and test components honestly&mdash;connecting local Ontario breeders, makers, and natural stone with clinics, offices, and everyday desks. Our 9-node quiz matches you across <strong>42 living and mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone) to build simple, non-clinical sensory routines that support everyday well-being and help people recognize their own natural rhythms&mdash;with no medical claims and no extra screen time.
     </p>
 
-    <p class="hero-lead" style="font-size: 1.05rem; color: var(--text-warm); margin-bottom: 2.25rem;">
+    <p class="hero-lead" style="font-size: 1.05rem; color: var(--text-warm, #e8e4d9); margin-bottom: 2.25rem;">
       <strong>Bio &gt; Techno</strong> &middot; <strong>42 Biopods</strong> &middot; <strong>33 Senses</strong> &middot; <strong>Sensory Educators &amp; Space Designers</strong> <span style="white-space: nowrap;">(Non-Clinical)</span>.
     </p>
 
@@ -176,7 +225,7 @@
       </div>
       <div class="metric">
         <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/></svg>
-        <div class="metric-value">0% Plastic</div>
+        <div class="metric-value">Bio &gt; Techno</div>
         <div class="metric-label">Circular Ontario Supply</div>
       </div>
       <div class="metric">
@@ -237,9 +286,9 @@
       </div>
       <div class="card bio">
         <div class="card-icon">&#9673;</div>
-        <h3>2. Sterile &amp; Zero-Bug Clinic Mode Always Available</h3>
+        <h3>2. Clean-Desk &amp; Low-Chore Option Always Available</h3>
         <p>
-          Need zero open soil or zero insects for a hospital, school, or private OT desk? Our <strong>Sterile / Zero-Bug Mineral &amp; Moss Tier ($99 CAD)</strong> filters out active fauna while delivering cool stone thermoreception and natural visual grounding.
+          Need minimal upkeep or no open soil/insects for a studio, classroom, or desk? Our <strong>Low-Chore Mineral &amp; Moss Option ($99 CAD)</strong> prioritizes natural stone and clean containment while testing materials before scaling.
         </p>
       </div>
     </div>
@@ -345,7 +394,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
           <span>B.A.M.&trade; Solution</span>
         </div>
-        <p class="persona-text after">Printable <strong>Environmental Blueprints</strong>, <strong>Sterile Mode</strong> for sensitive spaces, zero extra charting, and a <strong>20% referral code</strong>.</p>
+        <p class="persona-text after">Printable <strong>Environmental Blueprints</strong>, low-chore/clean-desk options for sensitive spaces, and zero extra charting.</p>
       </div>
 
       <div class="persona-card">
@@ -365,7 +414,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
           <span>B.A.M.&trade; Solution</span>
         </div>
-        <p class="persona-text after">Natural, 0%-plastic Ontario anchors via <strong>$2,190 10-packs</strong>, <strong>$249/mo leasing</strong>, or <strong>$349 workshops</strong>.</p>
+        <p class="persona-text after">Natural, low-plastic Ontario anchors designed to avoid unnecessary plastic and test materials via <strong>$2,190 10-packs</strong>, <strong>$249/mo leasing</strong>, or <strong>$349 workshops</strong>.</p>
       </div>
 
       <div class="persona-card">
@@ -414,7 +463,7 @@
       <a href="partners/" class="portal-card">
         <div class="portal-icon">&#9678;</div>
         <h3>Clinics, Offices &amp; Makers</h3>
-        <p>Ontario OT pilots, 20% referral codes, $2,190 Office 10-Packs, and circular Ontario maker/breeder onboarding.</p>
+        <p>Ontario OT pilots, $2,190 Office 10-Packs, and circular Ontario maker/breeder onboarding.</p>
         <span class="portal-cta">Partner Hub &rarr;</span>
       </a>
       <a href="investors/" class="portal-card clay">
