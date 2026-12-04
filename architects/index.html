@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certified Systems Architects &amp; Regional Licensing | Biophilic Anchor Method™</title>
-  <meta name="description" content="Become a Certified B.A.M.™ Systems Architect or Regional IP Licensee. Deploy non-clinical 42-biopod &amp; 33-sense environmental architecture under CIPO Reg. TMA 1,251,262.">
+  <title>For Architects &amp; Spatial Designers | Biophilic Anchor Method™ (B.A.M.)</title>
+  <meta name="description" content="Explore non-clinical biophilic spatial design, natural materials, daylight and acoustic considerations, and the 42 Bio-Domes / Biopods framework under Biophilic Anchor Method™ (B.A.M.).">
   <meta name="theme-color" content="#0a0d12">
-  <meta property="og:title" content="Certified Systems Architects &amp; Regional Licensing | Biophilic Anchor Method™">
-  <meta property="og:description" content="License the Bio-First Motherboard architecture. Deploy circular biological &amp; mineral sensory anchors in your region.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="../2bam.png">
 
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
@@ -17,43 +13,76 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="manifest" href="../site.webmanifest">
 
-  <!-- EXTERNAL STYLESHEET -->
   <link rel="stylesheet" href="../style.css">
 
-  <!-- PAGE-SPECIFIC STYLES -->
   <style>
-    .phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;}
-    .phase-card{background:linear-gradient(180deg,rgba(28,37,48,.7) 0%,rgba(19,26,36,.7) 100%);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;position:relative;}
-    .phase-card h4{font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--text-main);}
-    .phase-card p{color:var(--text-body);font-size:.85rem;line-height:1.6;margin-bottom:.9rem;}
-    .phase-num{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-clay);margin-bottom:.65rem;}
-    .phase-card.active{border-color:var(--accent-bio);background:linear-gradient(180deg,rgba(16,185,129,.06) 0%,rgba(28,37,48,.6) 100%);}
-    .phase-card.active .phase-num{color:var(--accent-bio);}
-    .cta-panel{background:linear-gradient(135deg,rgba(200,118,90,.08) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(200,118,90,.3);border-radius:16px;padding:3rem;text-align:center;position:relative;overflow:hidden;}
-    .cta-panel h2{margin-bottom:1rem;}
-    .cta-panel p{color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;}
-    .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .arch-wrap {
+      padding-bottom: 4rem;
+    }
+    .arch-hero {
+      margin-bottom: 2.5rem;
+    }
+    .arch-hero h1 {
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .arch-card {
+      background: linear-gradient(180deg, rgba(28, 37, 48, 0.88) 0%, rgba(19, 26, 36, 0.92) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+    .arch-card h2 {
+      font-size: 1.2rem;
+      color: var(--accent-sand);
+      margin-bottom: 0.65rem;
+    }
+    .arch-card p {
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .arch-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .arch-notice {
+      margin-top: 2.25rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--accent-clay);
+      background: rgba(200, 118, 90, 0.06);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<div class="container">
-
-  <!-- GLOBAL NAVIGATION (LOCKED) -->
+<div class="container arch-wrap">
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
+      <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
       <a href="../partners/">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
@@ -61,194 +90,55 @@
     </div>
   </nav>
 
-  <header class="page-header" id="main-content">
+  <main id="main-content">
     <a href="../" class="back-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">Systems Architects &amp; Regional IP Licensing</div>
-    <h1>
-      License the Motherboard.<br>
-      <span class="gradient">Become a B.A.M.&trade; Systems Architect.</span>
-    </h1>
-    <p class="page-lead">
-      <strong>B.A.M.&trade; scales through a border-proof distributed network.</strong> Rather than shipping physical soil across international borders, Karma Strategic Intelligence Inc. certifies and licenses independent Systems Architects and regional studio partners to deploy our CIPO-registered <strong>42-biopod</strong>, <strong>33-sense</strong>, and <strong>5-Elements</strong> sensory architecture using local circular suppliers.
-    </p>
-    <div class="metrics-strip">
-      <div class="metric"><div class="metric-value">4-Week</div><div class="metric-label">Technical Training</div></div>
-      <div class="metric"><div class="metric-value">0% Tariffs</div><div class="metric-label">Border-Proof IP Model</div></div>
-      <div class="metric"><div class="metric-value">42 Biopods</div><div class="metric-label">Standardized Blueprints</div></div>
-      <div class="metric"><div class="metric-value">CIPO</div><div class="metric-label">Reg. TMA 1,251,262</div></div>
-    </div>
-  </header>
 
-  <section id="opportunity" class="fade-up">
-    <div class="section-header clay">The Licensing Opportunity</div>
-    <h2>Build a local circular sensory design practice.</h2>
-    <p class="section-lead">
-      Certified Systems Architects and Regional IP Licensees bring non-clinical biophilic workshops, office desk rollouts, and custom living/mineral installations to their own region&mdash;backed by our 9-Node Environmental Blueprint engine and CIPO-protected brand standards.
-    </p>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-icon">&#9672;</div>
-        <h3>Regional IP &amp; Blueprint Licensing</h3>
-        <p>Operate as an independent regional builder or workshop facilitator using CIPO-registered B.A.M.&trade; blueprints, CAD tolerances, printable <em>Environmental Sensory Blueprints</em>, and standardized care cards&mdash;without cross-border customs friction.</p>
-      </div>
-      <div class="card bio">
-        <div class="card-icon">&#9673;</div>
-        <h3>Local Circular Supply Activation</h3>
-        <p>Instead of importing disposable plastic kits, you source locally in your own region&mdash;connecting local ceramicists, 3D makers, upcycled glass studios, mineral suppliers, and vetted plant/bio breeders into a circular supply chain.</p>
-      </div>
-    </div>
-    
-    <div class="highlight-box bio" style="margin-top: 2rem;">
-      <strong>Strict Non-Clinical Boundary (&ldquo;Teachers, Not Doctors&rdquo;):</strong> Certified Systems Architects deploy educational sensory hardware and environmental design&mdash;never medical, psychological, or veterinary treatment. All licensees uphold our non-ESA/non-medical-device firewall, PIPEDA zero-biometric privacy, responsible species husbandry rules, and local crisis-resource standards.
-    </div>
-  </section>
-
-  <section id="intensive" class="fade-up">
-    <div class="section-header">The 4-Week Technical Curriculum</div>
-    <h2>System Calibration &amp; Spatial Design.</h2>
-    <p class="section-lead">
-      Our 4-week technical onboarding prepares designers, educators, wellness facilitators, and vivarium/biophilic builders to deploy B.A.M.&trade; safely and consistently.
-    </p>
-    <div class="phase-grid">
-      <div class="phase-card active">
-        <div class="phase-num">Module 1 &middot; Week 1</div>
-        <h4>The Bio-First Sensory Architecture</h4>
-        <p>Mastering the indoor sensory gap, the <strong>33-Sense biophysical framework</strong> (<em>thermoreception</em>, <em>geosmin</em>, fractal visual rest, acoustic pacing, <em>chronoception</em>), 5-Elements calibration, and Lifestyle Pace matching.</p>
-      </div>
-      <div class="phase-card">
-        <div class="phase-num">Module 2 &middot; Week 2</div>
-        <h4>42-Biopod Engineering &amp; Sterile Mode</h4>
-        <p>Assembling zero-bug mineral &amp; moss pods (<strong>Sterile Mode</strong>), sealed self-cleaning <em>Bouncy Bobby</em> bio-loops, child-safe locking vessels, and responsible multi-species aquatic/terrarium setups.</p>
-      </div>
-      <div class="phase-card">
-        <div class="phase-num">Module 3 &middot; Week 3</div>
-        <h4>Zero-Admin Workflows &amp; Compliance</h4>
-        <p>Deploying the 9-Node Environmental Blueprint Quiz, 3-Minute OT Playbook, $2,190 Office 10-Packs, $349 Live Prop Workshops, vendor/hold-harmless agreements, and PIPEDA zero-biometric standards.</p>
-      </div>
-      <div class="phase-card">
-        <div class="phase-num">Module 4 &middot; Week 4</div>
-        <h4>Guided Capstone Build</h4>
-        <p>Complete one supervised desk, workspace, or workshop deployment under founder guidance&mdash;verifying hardware tolerances, care cards, and non-clinical safety compliance before receiving your regional license.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="coop" class="fade-up">
-    <div class="section-header clay">Network Integration</div>
-    <h2>The B.A.M.&trade; Architect &amp; Licensee Network.</h2>
-    <p class="section-lead">
-      Licensed operators plug directly into our digital routing engine, educational literature, and circular maker playbook.
-    </p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-icon">&#9673;</div>
-        <h3>Inbound Blueprint Routing</h3>
-        <p>Users completing our 9-Node Environmental Blueprint Quiz and readers of our upcoming 4-Volume Book Series (2027) connect directly with authorized regional builders and workshop hosts.</p>
-      </div>
-      <div class="card bio">
-        <div class="card-icon">&#9672;</div>
-        <h3>Standardized CAD &amp; Playbooks</h3>
-        <p>Receive turnkey STL/CAD specifications for locking lids and sensor clips, 10-page white papers, printable care cards, and standardized bill-of-sale / hold-harmless templates.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#9678;</div>
-        <h3>Protected Brand Authority</h3>
-        <p>Operate under a federally registered Canadian trademark (<strong>CIPO Reg. TMA 1,251,262</strong>) and peer-reviewed safety charter that sets your practice apart from unvetted hobby crafts.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="cta" style="border-bottom:none;" class="fade-up">
-    <div class="cta-panel">
-      <h2>Join the Systems Architect &amp; Licensing Waitlist</h2>
-      <p>
-        We are onboarding our initial Ontario cohort in 2026 before opening US &amp; international Regional IP Licensing in Year 3+. Reach out to request curriculum details or join the regional licensing waitlist.
+    <header class="arch-hero">
+      <div class="status-badge">Spatial &amp; Architectural Lens &middot; Bio Primary, Techno Secondary</div>
+      <h1>Biophilic Spatial Design for <span class="gradient">Architects &amp; Interiors</span></h1>
+      <p class="hero-lead">
+        Practical, non-clinical sensory framing for architects, interior designers, and workspace planners. B.A.M.&trade; pairs natural materials, daylight and acoustic awareness, and realistic care bandwidth with <strong>42 Bio-Domes / Biopods</strong> while avoiding unnecessary plastic and testing materials honestly.
       </p>
-      <div class="cta-row">
-        <a href="mailto:info@biophilic-anchor-method.com?subject=Systems%20Architect%20%26%20Licensing%20Inquiry" class="btn btn-primary">Request Architect &amp; Licensing Info &rarr;</a>
-        <a href="../ecosystem/" class="btn btn-ghost">Explore the B.A.M.&trade; Ecosystem</a>
-      </div>
+    </header>
+
+    <div class="arch-grid">
+      <article class="arch-card">
+        <h2>🏛️ Spatial &amp; Material Grounding</h2>
+        <p>
+          Integrate stone, ceramics, natural wood/mineral anchors, and calm focal zones into studios, offices, and residential layouts without adding maintenance burdens that go unused.
+        </p>
+      </article>
+
+      <article class="arch-card">
+        <h2>☀️ Light, Sound &amp; Room Rhythm</h2>
+        <p>
+          Pair natural daylight timing, low-glare transitions, and quiet or gentle acoustic pacing with how people actually work and unwind across the day.
+        </p>
+      </article>
+
+      <article class="arch-card">
+        <h2>🌱 42 Bio-Domes &amp; 2-Year R&amp;D</h2>
+        <p>
+          Explore flora, mineralia, micro-fauna, and nano-aquatic concepts alongside our <strong>2-Year R&amp;D Lab</strong> (including light-powered Affirmation Bammies™ and silent visual &ldquo;heartbeat&rdquo; explorations).
+        </p>
+      </article>
     </div>
-  </section>
+
+    <div class="arch-actions">
+      <a href="../bammies/" class="btn btn-primary">Explore 42 Bio-Domes &amp; Bammies™ (R&amp;D) &rarr;</a>
+      <a href="../questionnaire/" class="btn btn-ghost">Try the 9-Node Blueprint Quiz</a>
+      <a href="../partners/" class="btn btn-ghost">Clinics &amp; Offices</a>
+    </div>
+
+    <div class="arch-notice">
+      <strong>Non-Clinical &amp; Material Notice:</strong> Biophilic Anchor Method&trade; (B.A.M., CIPO Reg. TMA 1,251,262) under Karma Strategic Intelligence Inc. provides non-clinical sensory education (&ldquo;teachers, not doctors&rdquo;)&mdash;not medical care, diagnosis, therapy, or clinical/medical building certification. We prioritize natural materials, avoid unnecessary plastic, and test components honestly rather than making blanket plastic-free claims. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
+    </div>
+  </main>
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED) -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="../" class="logo">
-          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
-          <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
-        </a>
-        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
-      </div>
-
-      <div class="footer-col">
-        <h5>Company</h5>
-        <a href="../about/">About BAM</a>
-        <a href="../products/">Products</a>
-        <a href="../resources/">Resources</a>
-        <a href="../impact/">Community Impact</a>
-        <a href="../faq/">FAQ</a>
-      </div>
-
-      <div class="footer-col">
-        <h5>Audiences</h5>
-        <a href="../partners/">Practitioners &amp; Offices</a>
-        <a href="../evidence-base/">Evidence Base</a>
-        <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">5-Elements Quiz</a>
-      </div>
-
-      <div class="footer-col">
-        <h5>Legal &amp; Ethics</h5>
-        <a href="../ip-terms/">IP &amp; Terms</a>
-        <a href="../ethics/">Ethics Charter</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-legal-links">
-        <a href="../ip-terms/">IP &amp; Terms</a>
-        <a href="../ethics/">Ethics Charter</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
-      </div>
-      <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
-      </div>
-      <div class="footer-copyright">
-        <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted);">
-          <strong style="color: var(--text-main);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
-        </div>
-      </div>
-    </div>
-
-    <div id="google_translate_element"></div>
-  </div>
-</footer>
-
-<script type="text/javascript">
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: 'en',
-    includedLanguages: 'en,fr,es,zh-CN,ar,hi,pt,ru,ja,ko',
-    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-  }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-<!-- EXTERNAL JAVASCRIPT -->
 <script src="../script.js"></script>
-
 </body>
 </html>
