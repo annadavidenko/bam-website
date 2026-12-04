@@ -16,6 +16,41 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
+      color: #ffffff;
+    }
+    .btn-ghost {
+      background: rgba(19, 26, 36, 0.95);
+      color: #f3f4f6;
+      border-color: #34d399;
+    }
+    .btn-ghost:hover {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     .arch-wrap {
       padding-bottom: 4rem;
     }
@@ -28,7 +63,7 @@
     }
     .arch-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
       margin-bottom: 2rem;
     }
@@ -42,6 +77,9 @@
       font-size: 1.2rem;
       color: var(--accent-sand);
       margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
     .arch-card p {
       color: var(--text-body);
@@ -65,12 +103,52 @@
       color: var(--text-body);
       line-height: 1.6;
     }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-bio, #10b981);
+      background: rgba(19, 26, 36, 0.95);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="container arch-wrap">
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -82,11 +160,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -97,47 +175,141 @@
     </a>
 
     <header class="arch-hero">
-      <div class="status-badge">Spatial &amp; Architectural Lens &middot; Bio Primary, Techno Secondary</div>
+      <div class="status-badge">🧭 Spatial &amp; Architectural Lens &middot; Bio Primary, Techno Secondary</div>
       <h1>Biophilic Spatial Design for <span class="gradient">Architects &amp; Interiors</span></h1>
       <p class="hero-lead">
-        Practical, non-clinical sensory framing for architects, interior designers, and workspace planners. B.A.M.&trade; pairs natural materials, daylight and acoustic awareness, and realistic care bandwidth with <strong>42 Bio-Domes / Biopods</strong> while avoiding unnecessary plastic and testing materials honestly.
+        Practical, non-clinical sensory framing (&ldquo;teachers, not doctors&rdquo;) for architects, interior designers, and workspace planners under <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Reg. TMA 1,251,262; Zenodo DOI: 10.5281/zenodo.23674562). Across our <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target 4-Volume B.A.M. Book Series with HELIX launch mentorship), B.A.M.&trade; pairs natural materials, daylight, thermal/acoustic pacing across our <strong>33 Senses</strong> and <strong>5 Elements</strong> (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles), and realistic care bandwidth with <strong>42 Bio-Domes / Biopods</strong> (including Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score) while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.
       </p>
     </header>
 
     <div class="arch-grid">
       <article class="arch-card">
-        <h2>🏛️ Spatial &amp; Material Grounding</h2>
+        <h2><span aria-hidden="true">🏢</span> Spatial &amp; Material Grounding</h2>
         <p>
-          Integrate stone, ceramics, natural wood/mineral anchors, and calm focal zones into studios, offices, and residential layouts without adding maintenance burdens that go unused.
+          Integrate stone, ceramics, natural wood/mineral anchors, and calm focal zones into studios, offices, clinics, and residential layouts without adding maintenance burdens that go unused&mdash;supporting low-guilt care and PIPEDA zero-biometric privacy.
         </p>
       </article>
 
       <article class="arch-card">
-        <h2>☀️ Light, Sound &amp; Room Rhythm</h2>
+        <h2><span aria-hidden="true">✨</span> Light, Sound &amp; Room Rhythm</h2>
         <p>
-          Pair natural daylight timing, low-glare transitions, and quiet or gentle acoustic pacing with how people actually work and unwind across the day.
+          Pair natural daylight timing, low-glare transitions, and quiet or gentle acoustic pacing across our 33 Senses and 5 Elements with how kids, families, and teams actually work and unwind across the day.
         </p>
       </article>
 
       <article class="arch-card">
-        <h2>🌱 42 Bio-Domes &amp; 2-Year R&amp;D</h2>
+        <h2><span aria-hidden="true">🌱</span> 42 Bio-Domes &amp; 2-Year R&amp;D</h2>
         <p>
-          Explore flora, mineralia, micro-fauna, and nano-aquatic concepts alongside our <strong>2-Year R&amp;D Lab</strong> (including light-powered Affirmation Bammies™ and silent visual &ldquo;heartbeat&rdquo; explorations).
+          Explore flora, insecta &amp; micro-fauna, fauna, and mineralia across our 42 Bio-Domes / Biopods alongside our 2-year R&amp;D track (<a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>, including light-powered concepts, silent visual &ldquo;heartbeat&rdquo; rhythms, and $0 starter freebies).
         </p>
       </article>
     </div>
 
     <div class="arch-actions">
-      <a href="../bammies/" class="btn btn-primary">Explore 42 Bio-Domes &amp; Bammies™ (R&amp;D) &rarr;</a>
-      <a href="../questionnaire/" class="btn btn-ghost">Try the 9-Node Blueprint Quiz</a>
-      <a href="../partners/" class="btn btn-ghost">Clinics &amp; Offices</a>
+      <a href="../bammies/" class="btn btn-primary">✨ Bammies™ &amp; Freebies (2-Year R&amp;D) &rarr;</a>
+      <a href="../questionnaire/" class="btn btn-ghost">🧭 9-Node Blueprint Quiz</a>
+      <a href="../partners/" class="btn btn-ghost">🤝 Partners (Clinics, Offices &amp; Makers)</a>
     </div>
 
     <div class="arch-notice">
-      <strong>Non-Clinical &amp; Material Notice:</strong> Biophilic Anchor Method&trade; (B.A.M., CIPO Reg. TMA 1,251,262) under Karma Strategic Intelligence Inc. provides non-clinical sensory education (&ldquo;teachers, not doctors&rdquo;)&mdash;not medical care, diagnosis, therapy, or clinical/medical building certification. We prioritize natural materials, avoid unnecessary plastic, and test components honestly rather than making blanket plastic-free claims. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
+      <strong>🛡️ Non-Clinical &amp; Material Notice (&ldquo;Teachers, Not Doctors&rdquo;):</strong> Biophilic Anchor Method&trade; (B.A.M., CIPO Reg. TMA 1,251,262) under Karma Strategic Intelligence Inc. provides non-clinical sensory education&mdash;not medical care, diagnosis, therapy, a medical device, an AODA Service Animal, an Emotional Support Animal (ESA), or clinical/medical building certification. We prioritize natural materials, avoid unnecessary plastic, and test components honestly rather than making blanket plastic-free claims. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
     </div>
   </main>
 </div>
+
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="logo">
+          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
+        </a>
+        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="../about/">About BAM</a>
+        <a href="../products/">Products</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+        <a href="../resources/">Resources</a>
+        <a href="../impact/">Community Impact</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Audiences</h5>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../evidence-base/">Evidence Base</a>
+        <a href="../investors/">Investors</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal &amp; Ethics</h5>
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+      </div>
+      <div class="footer-disclaimer">
+        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+      </div>
+      <div class="footer-copyright">
+        <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+          <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
+        </div>
+      </div>
+    </div>
+
+    <div id="google_translate_element"></div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,fr,es,zh-CN,ar,hi,pt,ru,ja,ko',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
 </body>
