@@ -3,40 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BAM™ | Bio-First Motherboard &amp; Living Ecosystem Architecture</title>
-  <meta name="description" content="Biophilic Anchor Method™ (B.A.M.) — A Bio-First Geoeconomic Motherboard uniting 42 biopods, 33 senses, living plants, aquatics, reptiles, insects, and rocks/minerals in a circular Ontario supply chain.">
+  <title>Biophilic Anchor Method™ (B.A.M.) | Bio-First Geoeconomic Motherboard</title>
+  <meta name="description" content="Biophilic Anchor Method™ (B.A.M.) is a Bio-First Geoeconomic Motherboard (Bio > Techno) operated by Karma Strategic Intelligence Inc. (CIPO Reg. TMA 1,251,262), connecting 9-node environmental blueprints, 42 living & mineral biopods, and 33 senses with circular Ontario makers and breeders.">
   <meta name="theme-color" content="#0a0d12">
-  <meta property="og:title" content="BAM™ | Screens Drain You. Living Systems Reset You.">
-  <meta property="og:description" content="Bio Primary, Techno Secondary. Repurposing Ontario makers, breeders, and living ecosystems into non-clinical sensory infrastructure. CIPO Reg. TMA 1,251,262.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="2bam.png">
 
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="icon" href="favicon.ico">
   <link rel="manifest" href="site.webmanifest">
-  
+
+  <!-- EXTERNAL STYLESHEET -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="bam-blueprint.css">
-  
-  <noscript>
-    <style>.fade-up { opacity: 1 !important; transform: none !important; }</style>
-  </noscript>
+
+  <!-- PAGE-SPECIFIC STYLES -->
+  <style>
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1.75rem;
+    }
+    .blueprint-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .blueprint-node {
+      background: rgba(19, 26, 36, 0.78);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .blueprint-node .node-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-bio);
+      margin-bottom: 0.35rem;
+    }
+    .blueprint-node h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .blueprint-node p {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      margin: 0;
+      line-height: 1.55;
+    }
+  </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION (LOCKED FOR ALL PAGES) -->
+  <!-- GLOBAL NAVIGATION (LOCKED) -->
   <nav class="nav">
-    <a href="#" class="logo">
+    <a href="./" class="logo">
       <img src="2bam.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
     <div class="nav-links">
       <a href="#framework">The Method</a>
@@ -48,262 +84,250 @@
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <header id="main-content">
-    <div class="hero-visual" aria-hidden="true"></div>
+    <div class="hero-visual"></div>
     <div class="status-badge">Bio Primary &middot; Techno Secondary &middot; Made in Ontario &middot; 0% Plastic</div>
-    
+
     <h1>
-      Screens Drain You.<br>
-      <span class="gradient">Living Systems Reset You.</span>
+      More Stuff. Less Calm.<br>
+      <span class="gradient">Flip the Switch.</span>
     </h1>
-    
+
     <p class="hero-lead" style="margin-top: 1.5rem;">
       <strong>B.A.M.&trade;</strong> puts biology first and technology second. Instead of manufacturing or regenerating more plastic, we exclusively repurpose natural materials&mdash;connecting local Ontario breeders, makers, and natural stone with clinics, offices, and everyday desks. Our 9-node quiz matches you across <strong>42 living and mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone) to build simple, non-clinical sensory routines that support everyday well-being and help people recognize their own natural rhythms&mdash;with no medical claims and no extra screen time.
     </p>
-    <p class="hero-outcome">Bio &gt; Techno &middot; 42 Biopods &middot; 33 Senses &middot; 100% Non-Clinical (&ldquo;Teachers, Not Doctors&rdquo;).</p>
 
-    <div style="margin: 2rem 0 3rem 0; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-      <a href="questionnaire/" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">Launch the 9-Node Environmental Blueprint Quiz &rarr;</a>
-      <a href="evidence-base/" style="color: var(--accent-clay); font-weight: 600; text-decoration: none; padding: 0.5rem 0.25rem;">For Ontario OTs &amp; Offices: Biophysical Framework &amp; White Paper &rarr;</a>
+    <p class="hero-lead" style="font-size: 1.05rem; color: var(--text-warm); margin-bottom: 2.25rem;">
+      <strong>Bio &gt; Techno</strong> &middot; <strong>42 Biopods</strong> &middot; <strong>33 Senses</strong> &middot; <strong>100% Non-Clinical</strong> <span style="white-space: nowrap;">(&ldquo;Teachers, Not Doctors&rdquo;)</span>.
+    </p>
+
+    <div class="hero-actions">
+      <a href="questionnaire/" class="btn btn-primary">Launch the 9-Node Environmental Blueprint Quiz &rarr;</a>
+      <a href="evidence-base/" class="btn btn-ghost">For Ontario OTs &amp; Offices: Biophysical Framework &amp; White Paper &rarr;</a>
     </div>
 
     <div class="metrics-strip">
-      <div class="metric"><div class="metric-value">42 Biopods</div><div class="metric-label">Plants, Fauna &amp; Minerals</div></div>
-      <div class="metric"><div class="metric-value">33 Senses</div><div class="metric-label">Biophysical Calibration</div></div>
-      <div class="metric"><div class="metric-value">0% Plastic</div><div class="metric-label">Circular Ontario Supply</div></div>
-      <div class="metric"><div class="metric-value">CIPO</div><div class="metric-label">Reg. TMA 1,251,262</div></div>
+      <div class="metric">
+        <div class="metric-value">42 Biopods</div>
+        <div class="metric-label">Plants, Fauna &amp; Minerals</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">33 Senses</div>
+        <div class="metric-label">Biophysical Calibration</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">0% Plastic</div>
+        <div class="metric-label">Circular Ontario Supply</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">CIPO</div>
+        <div class="metric-label">Reg. TMA 1,251,262</div>
+      </div>
     </div>
   </header>
 
-  <!-- 4-VOLUME BOOK SERIES -->
-  <section id="books" class="fade-up" style="padding: 2rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); margin-bottom: 3rem; text-align: center;">
-    <div class="section-header clay">Foundational Literature</div>
+  <!-- FOUNDATIONAL LITERATURE -->
+  <section id="books" class="fade-up">
+    <div class="section-header">Foundational Literature</div>
     <h2>Publishing 2027: The 4-Volume B.A.M.&trade; Series</h2>
-    <p style="max-width: 800px; margin: 0 auto 1.5rem auto; color: var(--text-body); font-size: 1.05rem;">
+    <p class="section-lead">
       The Biophilic Anchor Method&trade; is a four-volume educational architecture bridging 33-sense psychophysics, everyday room calibration, multi-species ecological husbandry, and circular spatial design.
     </p>
-    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-      <span style="background: var(--bg-card); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);"><strong>Book 1:</strong> The Bio-First Core Method</span>
-      <span style="background: var(--bg-card); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);"><strong>Book 2:</strong> The Practical Sensory Playbook</span>
-      <span style="background: var(--bg-card); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);"><strong>Book 3:</strong> 42 Biopods &amp; Living Husbandry</span>
-      <span style="background: var(--bg-card); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);"><strong>Book 4:</strong> Geoeconomics, Ethics &amp; Legacy</span>
-    </div>
-  </section>
 
-  <!-- THE CORE PROBLEM & GEOECONOMIC MOTHERBOARD -->
-  <section id="thesis" class="fade-up">
-    <div class="section-header">The Geoeconomic Motherboard (Bio &gt; Techno)</div>
     <div class="grid-2">
-      <div>
-        <h2>We already have the stuff. Now we connect it to human biology.</h2>
-        <p style="color: var(--text-body); font-size: 1.05rem; line-height: 1.75;">
-          Modern society poured trillions into screens and gadgets while leaving human biology starved of physical sensory cues. Flat glass engages only <strong>6 of your 33</strong> sensory sub-modalities&mdash;leaving tactile, thermal, acoustic, and spatial channels under-stimulated.
-        </p>
-        <p style="color: var(--text-body); font-size: 1.05rem; line-height: 1.75; margin-top: 1rem;">
-          Instead of manufacturing more plastic clutter, <strong style="color: var(--text-main);">B.A.M.&trade; acts as a matching motherboard</strong>: we plug into existing Ontario ceramicists, 3D makers, rock/mineral suppliers, moss growers, and responsible aquatic, reptile, and micro-fauna breeders&mdash;repurposing dormant inventory into structured, non-clinical sensory setups that build self-awareness, creativity, and ecological literacy.
+      <div class="card">
+        <h3>Vol. 1 &amp; Vol. 2: Core Method &amp; Practical Playbook</h3>
+        <p>
+          <strong>Book 1: The Bio-First Core Method</strong> &mdash; Indoor sensory deficits, the 33-sense biophysical framework, and the 5 Elements.<br>
+          <strong>Book 2: The Practical Sensory Playbook</strong> &mdash; Everyday room calibration, Lifestyle Pace matching, and 90-day analog habit loops.
         </p>
       </div>
-      <div class="card bio" style="padding: 2rem;">
-        <div class="card-icon">&#9672;</div>
-        <h3 style="color: var(--accent-clay); font-size: 1.1rem;">Bridging Two Massive Markets</h3>
-        <p>By linking the <strong style="color: var(--text-main);">$1.4B hobbyist &amp; living-ecosystem supply chain</strong> (breeders, aquatic/reptile specialists, plant nurseries, and independent makers) with the <strong style="color: var(--text-main);">$1.8T biophilic design &amp; workplace wellness economy</strong>, Karma Strategic Intelligence Inc. establishes a new circular category&mdash;distinct from unregulated medical claims or Emotional Support Animals (ESAs), and backed by responsible husbandry &amp; mentorship standards.</p>
+      <div class="card bio">
+        <h3>Vol. 3 &amp; Vol. 4: 42 Biopods &amp; Spatial Legacy</h3>
+        <p>
+          <strong>Book 3: 42 Biopods &amp; Living Husbandry</strong> &mdash; Ecological architecture and cold-climate resilience across live plants, aquatics, reptiles, micro-fauna, and rocks/minerals.<br>
+          <strong>Book 4: Geoeconomics, Ethics &amp; Spatial Legacy</strong> &mdash; Circular maker/breeder supply and non-clinical sensory infrastructure for schools, clinics, and workplaces.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- THE FRAMEWORK -->
+  <!-- THE METHOD & 9-NODE BLUEPRINT -->
   <section id="framework" class="fade-up">
-    <div class="section-header">The Method &amp; 4-Node You-Niverse</div>
-    <h2>42 Biopods. 33 Senses. 5 Elements.</h2>
+    <div class="section-header clay">The Method &middot; Bio-First Geoeconomic Motherboard</div>
+    <h2>9-Node Environmental Blueprint across 42 Biopods &amp; 33 Senses.</h2>
     <p class="section-lead">
-      Every B.A.M.&trade; Environmental Blueprint balances the <strong>5 Elements</strong>&mdash;Water, Air, <strong>Fire (strictly daylight, thermal &amp; energy cues&mdash;never open flame)</strong>, Soil, and Minerals&mdash;across living plants, aquatics, reptiles, micro-fauna, and natural stone, organized into 4 accessible commercial &amp; exploratory tiers.
+      Rather than treating technology as the centerpiece, B.A.M.&trade; uses our 9-Node Environmental Blueprint as a lightweight routing tool&mdash;connecting personal biology, daily care bandwidth, and local natural materials with zero clinical overreach.
     </p>
 
-    <div class="grid-2" style="margin-bottom: 3rem;">
-      <div class="plain-callout">
-        <h4>1. Complete Living &amp; Mineral Taxonomy (42 Biopods)</h4>
-        <p>Spanning <strong>Flora</strong> (hardy Canadian moss &amp; botanicals), <strong>Fauna</strong> (nano-aquatics &amp; cold-hardy bioactive habitats), <strong>Insecta</strong> (self-cleaning <em>Bouncy Bobby</em> springtails &amp; formicariums), and <strong>Mineralia</strong> (cool stone, geodes &amp; vessels)&mdash;matched to your Lifestyle Pace and weekly care bandwidth.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">&#9672;</div>
+        <h3>1. Complete Living &amp; Mineral Taxonomy (42 Biopods)</h3>
+        <p>
+          Spanning <strong>Flora</strong> (hardy Canadian moss &amp; botanicals), <strong>Fauna</strong> (nano-aquatics &amp; cold-hardy bioactive habitats), <strong>Insecta</strong> (self-cleaning <em>Bouncy Bobby</em> springtails &amp; formicariums), and <strong>Mineralia</strong> (cool stone, geodes &amp; vessels)&mdash;matched to your Lifestyle Pace and weekly care bandwidth.
+        </p>
       </div>
-      <div class="plain-callout">
-        <h4>2. Sterile &amp; Zero-Bug Clinic Mode Always Available</h4>
-        <p>Need zero open soil or zero insects for a hospital, school, or private OT desk? Our <strong>Sterile / Zero-Bug Mineral &amp; Moss Tier ($99 CAD)</strong> filters out active fauna while delivering cool stone thermoreception and natural visual grounding.</p>
+      <div class="card bio">
+        <div class="card-icon">&#9673;</div>
+        <h3>2. Sterile &amp; Zero-Bug Clinic Mode Always Available</h3>
+        <p>
+          Need zero open soil or zero insects for a hospital, school, or private OT desk? Our <strong>Sterile / Zero-Bug Mineral &amp; Moss Tier ($99 CAD)</strong> filters out active fauna while delivering cool stone thermoreception and natural visual grounding.
+        </p>
       </div>
     </div>
 
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-num">Node 1 &middot; You-Niverse</div>
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-        <h3>You-Niverse &amp; Geoeconomy</h3>
+    <div class="blueprint-preview">
+      <div class="blueprint-node">
+        <div class="node-num">Node 1 &middot; You-Niverse</div>
+        <h4>You-Niverse &amp; Geoeconomy</h4>
         <p><strong>Bio Primary, Techno Secondary:</strong> Connects personal room biology with a circular geoeconomic model where local makers and breeders thrive.</p>
       </div>
-      <figure class="bam-pillars-visual" style="margin: 2.5rem 0; padding: 1.5rem; background: var(--bg-card, #131a24); border: 1px solid var(--border-color, #1f2937); border-radius: 16px; text-align: center;">
-      <img
-        src="bam-four-pillars.png"
-        alt="The Four Pillars of B.A.M. infographic showing Cultivating a Bio-First Society, Giving New Meaning to Companionship, Activating the Smart Circular Economy, Core Operating Principles: Curiosity & Letting Go, and the B.A.M. ecosystem diagram."
-        loading="lazy"
-        style="max-width: 100%; width: 680px; height: auto; border-radius: 12px; display: block; margin: 0 auto;"
-      >
-      <figcaption style="margin-top: 1rem; color: var(--text-muted, #9ca3af); font-size: 0.9rem; line-height: 1.6;">
-        <strong>The Four Pillars of B.A.M.&trade; &amp; Ecosystem Map:</strong> Connecting <em>You-Niverse &amp; Geoeconomy</em>, <em>Human &amp; Ecosystem</em>, <em>Things &amp; Economy</em>, and <em>Living Companions &amp; Objects</em> around playful curiosity and letting go without heavy guilt (non-clinical educational framework; CIPO Reg. TMA 1,251,262).
-      </figcaption>
-    </figure>
-      <div class="pillar-card">
-        <div class="pillar-num">Node 2 &middot; Human</div>
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 8l7-6 7 6"/><path d="M5 16l7 6 7-6"/></svg></div>
-        <h3>Human &amp; Ecosystem</h3>
+      <div class="blueprint-node">
+        <div class="node-num">Node 2 &middot; Human</div>
+        <h4>Human &amp; Ecosystem</h4>
         <p><strong>Self-Awareness Without Guilt:</strong> Calibrates internal biology (energy dips, sensory thresholds) with external ecosystems&mdash;normalizing play and letting go without guilt.</p>
       </div>
-      <div class="pillar-card">
-        <div class="pillar-num">Nodes 3 &amp; 4 &middot; Economy &amp; Life</div>
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22a7 7 0 0 0 7-7v-3a7 7 0 0 0-14 0v3a7 7 0 0 0 7 7z"/><path d="M9 12c1 1 2 1 3 0s2-1 3 0"/></svg></div>
-        <h3>Things, Makers &amp; Living Roles</h3>
-        <p><strong>Repurposing &amp; Stewardship:</strong> Moves upcycled vessels, minerals, plants, and responsibly kept companions into purposeful, educational roles.</p>
+      <div class="blueprint-node">
+        <div class="node-num">Nodes 3 &amp; 4 &middot; Economy &amp; Life</div>
+        <h4>Things, Makers &amp; Living Roles</h4>
+        <p><strong>Repurposing &amp; Stewardship:</strong> Moves natural materials, minerals, plants, and responsibly kept companions into purposeful, educational roles.</p>
       </div>
     </div>
 
-    <div class="plain-callout" style="margin-top: 3rem;">
-      <h4>THE 33-SENSE BIOPHYSICAL FRAMEWORK: WAKING UP DORMANT CHANNELS</h4>
-      <p style="margin-bottom: 1rem;">Modern psychophysics categorizes human perception into 33 distinct sensory sub-modalities. Flat screens engage only 6. B.A.M.&trade; re-engages biophysical, tactile, thermal, spatial, and olfactory channels right in your space:</p>
-      <div class="senses-grid">
-        <div class="sense group-header"><strong>BIOPHYSICAL &amp; ENVIRONMENTAL CUES</strong><span></span></div>
-        <div class="sense"><strong>Sight &amp; Fractal Geometry</strong><span>Soft fascination, natural daylight &amp; organic form</span></div>
-        <div class="sense"><strong>Acoustic Pacing</strong><span>Low-entropy water flow &amp; quiet room rhythm</span></div>
-        <div class="sense"><strong>Olfactory Geosmin</strong><span>The innate calming scent of damp living earth</span></div>
-        <div class="sense"><strong>Mechanoreception</strong><span>Cool stone mass, soft moss &amp; textured ceramic</span></div>
-        <div class="sense"><strong>Thermoreception</strong><span>Ambient warmth &amp; cool glass/mineral contrast</span></div>
-        <div class="sense group-header"><strong>SPATIAL &amp; TEMPORAL CHANNELS</strong><span></span></div>
-        <div class="sense"><strong>Equilibrioception</strong><span>Visual depth, balance &amp; spatial grounding</span></div>
-        <div class="sense"><strong>Proprioception</strong><span>Hand &amp; body awareness during tending rituals</span></div>
-        <div class="sense"><strong>Chronoception</strong><span>Biological ecosystem pace vs. rapid screen scrolling</span></div>
-        <div class="sense"><strong>Interoceptive Awareness</strong><span>Noticing breath, posture &amp; hydration cues</span></div>
-        <div class="sense"><strong>Analog Agency</strong><span>Hands-on creation and stewardship with zero notifications</span></div>
-      </div>
-    </div>
+    <figure class="bam-pillars-visual" style="grid-column: 1 / -1; margin: 2rem 0 0; padding: 1.75rem; background: var(--bg-panel, #131a24); border: 1px solid var(--border-color, #1c2530); border-radius: 16px; text-align: center;">
+      <button
+        type="button"
+        id="openPillarsModal"
+        aria-label="Expand The Four Pillars of B.A.M. infographic to full screen"
+        style="display: block; width: 100%; max-width: 960px; margin: 0 auto; padding: 0; border: 1px solid var(--border-bright, #374151); border-radius: 12px; background: transparent; cursor: zoom-in; overflow: hidden;"
+      >
+        <img
+          src="bam-four-pillars.png"
+          alt="The Four Pillars of B.A.M. infographic showing Cultivating a Bio-First Society, Giving New Meaning to Companionship, Activating the Smart Circular Economy, Core Operating Principles: Curiosity & Letting Go, and the B.A.M. ecosystem diagram."
+          loading="lazy"
+          style="width: 100%; height: auto; display: block;"
+        >
+      </button>
+      <figcaption style="margin-top: 1rem; color: var(--text-muted, #9ca3af); font-size: 0.92rem; line-height: 1.6;">
+        <strong>Click image to enlarge &middot; The Four Pillars of B.A.M.&trade; &amp; Ecosystem Map:</strong> Connecting <em>You-Niverse &amp; Geoeconomy</em>, <em>Human &amp; Ecosystem</em>, <em>Things &amp; Economy</em>, and <em>Living Companions &amp; Objects</em> around playful curiosity and letting go without heavy guilt (non-clinical educational framework; CIPO Reg. TMA 1,251,262).
+      </figcaption>
+    </figure>
   </section>
 
-  <!-- INTERACTIVE QUIZ SECTION -->
-  <section id="bam-quiz-section" class="fade-up" style="padding: 3rem 0; border-top: 1px solid var(--border-color);">
-    <div class="section-header clay">9-Node Environmental Blueprint</div>
-    <h2>Discover Your Desk Sensory Gap &amp; Matched BioPod</h2>
-    <p class="section-lead" style="max-width: 800px; margin: 0 auto 2rem auto;">
-      Try a quick preview below or launch the full <strong>9-Node Environmental Blueprint</strong> (with <strong>Sterile Mode</strong>, <strong>Lifestyle Pace</strong>, <strong>Desk Sensory Gap Score</strong>, and <strong>4-Node You-Niverse Integration</strong>).
-    </p>
-    
-    <!-- QUIZ APP CONTAINER -->
-    <div id="bam-blueprint-app">
-      <div style="text-align: center; padding: 4rem 2rem; color: #526156; background: #fcfaf6; border-radius: 16px; border: 1px solid #ddd5c7;">
-        <h3 style="color: #263d2e; margin-bottom: 0.5rem;">Loading Environmental Blueprint Preview...</h3>
-        <p>If this message does not disappear, please ensure JavaScript is enabled, or <a href="questionnaire/">open the full 9-node questionnaire page</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO IT IS BUILT FOR -->
-  <section id="profiles" class="fade-up">
-    <div class="section-header clay">Built for Real Spaces</div>
-    <h2>Who Uses the Biophilic Anchor Method&trade;</h2>
+  <!-- 33 SENSES & 5 ELEMENTS -->
+  <section id="senses" class="fade-up">
+    <div class="section-header">Sensory &amp; Elemental Lens</div>
+    <h2>33 Senses &amp; 5 Elements (Fire = Daylight &amp; Thermal Cues Only).</h2>
     <p class="section-lead">
-      Every tier is engineered around real-world friction&mdash;zero extra charting for practitioners, sterile/zero-allergy compliance for offices, and zero plant guilt for homes.
+      Indoor workspaces starve tactile, thermal, olfactory, and circadian channels. B.A.M.&trade; maps 33 sensory sub-modalities and five elemental inputs (Water, Air, Fire, Soil, Minerals) to real-world rooms.
     </p>
-    <div class="persona-grid">
-      <div class="persona-card">
-        <div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><circle cx="12" cy="12" r="8"/></svg></div>
-        <span class="persona-tag">Year 1 Primary Wedge</span>
-        <h3>Private Ontario OTs &amp; Clinics</h3>
-        <div class="persona-life">Busy private practices seeking a tangible between-session anchor with zero extra admin.</div>
-        <div class="persona-section-label">The Challenge</div>
-        <p class="persona-text">Clients abandon wellness apps by Week 2 and sit in sterile rooms, while practitioners have zero time for extra charting.</p>
-        <div class="persona-divider"></div>
-        <div class="persona-section-label">The B.A.M.&trade; Fit</div>
-        <p class="persona-text after">3-Minute Zero-Admin Playbook + printable Environmental Blueprint + <strong>$99 Sterile/Zero-Bug Pilot &amp; 20% Referral Code</strong>.</p>
-      </div>
-      <div class="persona-card">
-        <div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M2 13h20"/></svg></div>
-        <span class="persona-tag">B2B Workspace Scale</span>
-        <h3>Boutique Offices &amp; HR Leads</h3>
-        <div class="persona-life">Hybrid teams navigating return-to-office screen burnout in pet-free buildings.</div>
-        <div class="persona-section-label">The Challenge</div>
-        <p class="persona-text">Traditional office pets face lease and allergy bans, while digital wellness subscriptions go unused.</p>
-        <div class="persona-divider"></div>
-        <div class="persona-section-label">The B.A.M.&trade; Fit</div>
-        <p class="persona-text after"><strong>$2,190 Office 10-Pack</strong> (or $249/mo Desk-as-a-Service lease). Zero allergies, 0% plastic Ontario ESG, 5 min/week care.</p>
-      </div>
-      <div class="persona-card">
-        <div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
-        <span class="persona-tag">D2C, Makers &amp; Stewards</span>
-        <h3>Individuals, Breeders &amp; Makers</h3>
-        <div class="persona-life">Remote workers, students, and local Ontario artisans/breeders building a bio-first lifestyle.</div>
-        <div class="persona-section-label">The Challenge</div>
-        <p class="persona-text">Digital overstimulation at home, plus disconnected makers and ethical breeders needing structured educational demand.</p>
-        <div class="persona-divider"></div>
-        <div class="persona-section-label">The B.A.M.&trade; Fit</div>
-        <p class="persona-text after">Start free with the <strong>$0 Forager Window Jar&trade; Guide</strong>, or match into moss, mineral, aquatic, reptile, or insect biopods.</p>
-      </div>
+
+    <div class="plain-callout">
+      <h4>5-Elements Safety &amp; Biophysical Standard</h4>
+      <p>
+        Both human biology and living ecosystems share foundational elements (<strong>C, H, O, N, P</strong>). In B.A.M.&trade;, <strong>&ldquo;Fire&rdquo; refers strictly to natural daylight timing and gentle thermal contrast&mdash;never open flame, candles, or heat hazards</strong>.
+      </p>
+      <p>
+        Every digital check-in runs locally or under <strong>PIPEDA zero-biometric privacy</strong>, with <strong>Ontario 988</strong> and <strong>ConnexOntario (1-866-531-2600)</strong> always visible.
+      </p>
+    </div>
+
+    <div class="senses-grid">
+      <div class="sense group-header"><strong>Tactile, Thermal &amp; Proprioceptive Channels</strong></div>
+      <div class="sense"><strong>Thermoreception</strong><span>Cool natural stone vs. warm palm or room air</span></div>
+      <div class="sense"><strong>Mechanoreception</strong><span>Moss cushion, mineral grain, ceramic texture</span></div>
+      <div class="sense"><strong>Proprioception</strong><span>Posture &amp; physical desk boundary cues</span></div>
+      <div class="sense"><strong>Chronoception</strong><span>Slow living rhythms vs. rapid screen scrolling</span></div>
+
+      <div class="sense group-header"><strong>Visual, Olfactory &amp; Acoustic Channels</strong></div>
+      <div class="sense"><strong>Fractal Visual Rest</strong><span>Organic foliage &amp; natural mineral patterns</span></div>
+      <div class="sense"><strong>Olfactory Geosmin</strong><span>Subtle earth &amp; damp moss cues in sealed setups</span></div>
+      <div class="sense"><strong>Acoustic Pacing</strong><span>Quiet rooms or gentle natural soundscapes</span></div>
+      <div class="sense"><strong>Circadian Daylight</strong><span>Natural light shifts across the workday</span></div>
+    </div>
+
+    <div class="senses-footnote">
+      Educational &amp; Non-Clinical Notice: Biophilic Anchor Method&trade; (&ldquo;Teachers, Not Doctors&rdquo;) provides non-clinical environmental education&mdash;not medical diagnosis, treatment, or therapy.
     </div>
   </section>
 
-  <!-- OPERATING PATHS -->
-  <section id="portals" class="fade-up">
-    <div class="section-header">Choose Your Path</div>
-    <h2>Start Where You Are</h2>
-    <p class="section-lead">Whether you are an Ontario Occupational Therapist, an office operations lead, an individual desk worker, a maker/breeder, or an investor, choose your dedicated hub below.</p>
+  <!-- PATHWAYS -->
+  <section id="pathways" class="fade-up" style="border-bottom: none;">
+    <div class="section-header clay">Explore B.A.M.&trade;</div>
+    <h2>Choose your starting point.</h2>
+    <p class="section-lead">
+      Start with your personal Environmental Blueprint, explore hardware and refills, or review partner, maker, and investor details.
+    </p>
+
     <div class="portal-grid">
-      <a href="partners/" class="portal-card">
-        <div class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><circle cx="12" cy="12" r="8"/></svg></div>
-        <h3>For Ontario OTs &amp; Clinics</h3><p>Free 10-page white paper, 3-minute zero-admin playbook, $99 pilot &amp; 20% referral code.</p><span class="portal-cta">Explore Clinic Hub &rarr;</span>
-      </a>
-      <a href="partners/#offices" class="portal-card">
-        <div class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
-        <h3>For Offices, Makers &amp; Breeders</h3><p>$2,190 Office 10-Packs, $249/mo leasing, workshops, and circular Ontario supplier intake.</p><span class="portal-cta">View B2B &amp; Supply Options &rarr;</span>
+      <a href="questionnaire/" class="portal-card">
+        <div class="portal-icon">&#9672;</div>
+        <h3>9-Node Blueprint Quiz</h3>
+        <p>Generate your printable 1-page Environmental Blueprint with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score.</p>
+        <span class="portal-cta">Start Quiz &rarr;</span>
       </a>
       <a href="products/" class="portal-card clay">
-        <div class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>Products &amp; 42-Biopod Tiers</h3><p>Compare the $0 Forager Guide, $99 Zero-Bug/Mineral Kit, $249 Pro Bio-Pod&trade; &amp; living systems.</p><span class="portal-cta">View Hardware Tiers &rarr;</span>
+        <div class="portal-icon">&#9673;</div>
+        <h3>Products &amp; Refills</h3>
+        <p>From the $0 Forager Window Jar&trade; Guide and $99 Zero-Bug Pilot to the $249 Pro Bio-Pod&trade; and seasonal refills.</p>
+        <span class="portal-cta">View Tiers &rarr;</span>
+      </a>
+      <a href="partners/" class="portal-card">
+        <div class="portal-icon">&#9678;</div>
+        <h3>Clinics, Offices &amp; Makers</h3>
+        <p>Ontario OT pilots, 20% referral codes, $2,190 Office 10-Packs, and circular Ontario maker/breeder onboarding.</p>
+        <span class="portal-cta">Partner Hub &rarr;</span>
       </a>
       <a href="investors/" class="portal-card clay">
-        <div class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-5"/></svg></div>
-        <h3>For Investors</h3><p>Bio-first motherboard thesis, unit economics, circular Ontario moat &amp; CIPO IP.</p><span class="portal-cta">Access Investor Brief &rarr;</span>
+        <div class="portal-icon">&#10022;</div>
+        <h3>For Investors</h3>
+        <p>58% hardware / ~62% refill margins, $8,115 break-even, 3-year pro forma, Q3 Kill Gate, and CIPO Reg. TMA 1,251,262.</p>
+        <span class="portal-cta">Investor Briefing &rarr;</span>
       </a>
-    </div>
-  </section>
-
-  <!-- FOUNDER SECTION -->
-  <section id="founder" class="fade-up">
-    <div class="section-header">Founder &amp; Systems Architecture</div>
-    <h2>Anna Davidenko</h2>
-    <div class="founder-card">
-      <div class="founder-avatar"><img src="annaD.jpg" alt="Anna Davidenko, Founder &amp; CEO of Biophilic Anchor Method"></div>
-      <div class="founder-info">
-        <h3>Founder &amp; CEO &middot; Forensic Systems Architect</h3>
-        <div class="founder-role">Karma Strategic Intelligence Inc. (Federal Corp. #1001472307)</div>
-        <p class="founder-bio">&ldquo;I spent 224 days in a hospital bed watching sterile rooms fail to support the human spirit. B.A.M. is my life&rsquo;s legacy to ensure no one has to live or work inside an empty, disconnected box.&rdquo;</p>
-        <p class="founder-bio">A Forensic Systems Architect building a bio-first economic category, Anna combines <strong>4 years of physical glass-retail operations</strong> (Co-Founder, Boroheads Glass Gallery Boutique, Toronto) with <strong>dual 4.0 GPAs at Seneca Polytechnic</strong> in Interactive Media Design and Honours Crime &amp; Intelligence Analysis. Refined across 11 live Ontario bio-labs spanning plants, aquatics, reptiles, insects, and minerals, the <strong>Biophilic Anchor Method&trade;</strong> is registered with CIPO (TMA 1,251,262).</p>
-        <div class="credential-list">
-          <span class="credential">4 Yrs Glass Retail Ops (Boroheads, Toronto)</span>
-          <span class="credential">Dual 4.0 GPA — Seneca Polytechnic (IMD &amp; BCIA)</span>
-          <span class="credential">Addictions &amp; Community Services (Honours)</span>
-          <span class="credential">224 Hospital Days &middot; 11 Live Bio-Labs</span>
-          <span class="credential">CIPO Registered IP (TMA 1,251,262)</span>
-        </div>
-      </div>
     </div>
   </section>
 
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED FOR ALL PAGES) -->
+<!-- LIGHTBOX MODAL FOR FOUR PILLARS INFOGRAPHIC -->
+<div
+  id="pillarsLightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="The Four Pillars of B.A.M. enlarged diagram"
+  style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(6, 9, 14, 0.92); padding: 1.5rem; align-items: center; justify-content: center;"
+>
+  <div style="position: relative; max-width: 1100px; width: 100%; max-height: 92vh; overflow: auto; background: #131a24; border: 1px solid #374151; border-radius: 16px; padding: 1.25rem; text-align: center;">
+    <button
+      type="button"
+      id="closePillarsModal"
+      aria-label="Close enlarged diagram"
+      style="position: sticky; top: 0; float: right; z-index: 2; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid #4b5563; background: #0a0d12; color: #f3f4f6; font-weight: 700; cursor: pointer;"
+    >
+      Close &times;
+    </button>
+    <img
+      src="bam-four-pillars.png"
+      alt="Enlarged view of The Four Pillars of B.A.M. and ecosystem diagram"
+      style="max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
+    >
+  </div>
+</div>
+
+<!-- GLOBAL FOOTER (LOCKED) -->
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="logo">
+        <a href="./" class="logo">
           <img src="2bam.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
         <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
       </div>
+
       <div class="footer-col">
         <h5>Company</h5>
         <a href="about/">About BAM</a>
@@ -312,6 +336,7 @@
         <a href="impact/">Community Impact</a>
         <a href="faq/">FAQ</a>
       </div>
+
       <div class="footer-col">
         <h5>Audiences</h5>
         <a href="partners/">Practitioners &amp; Offices</a>
@@ -319,6 +344,7 @@
         <a href="investors/">Investors</a>
         <a href="questionnaire/">5-Elements Quiz</a>
       </div>
+
       <div class="footer-col">
         <h5>Legal &amp; Ethics</h5>
         <a href="ip-terms/">IP &amp; Terms</a>
@@ -327,6 +353,7 @@
         <a href="terms/">Terms of Use</a>
       </div>
     </div>
+
     <div class="footer-bottom">
       <div class="footer-legal-links">
         <a href="ip-terms/">IP &amp; Terms</a>
@@ -345,9 +372,39 @@
         </div>
       </div>
     </div>
+
     <div id="google_translate_element"></div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById('openPillarsModal');
+    const modal = document.getElementById('pillarsLightbox');
+    const closeBtn = document.getElementById('closePillarsModal');
+    if (!openBtn || !modal || !closeBtn) return;
+
+    const closeModal = () => {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+    });
+  })();
+</script>
 
 <script type="text/javascript">
 function googleTranslateElementInit() {
@@ -358,170 +415,9 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
+<!-- EXTERNAL JAVASCRIPT -->
 <script src="script.js"></script>
-
-<!-- EMBEDDED ENVIRONMENTAL BLUEPRINT PREVIEW QUIZ (NON-CLINICAL) -->
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const container = document.getElementById('bam-blueprint-app');
-  if (!container) return;
-
-  const questions = [
-    {
-      id: "q1",
-      title: "Which living or mineral kingdom draws your focus most?",
-      options: [
-        { text: "Plants & Moss (Hardy greenery & damp-earth geosmin)", value: "flora" },
-        { text: "Minerals & Cool Stone (Zero-bug tactile grounding)", value: "mineralia" },
-        { text: "Aquatics, Reptiles & Micro-Fauna (Living ecosystem motion)", value: "fauna" },
-        { text: "Start Free First ($0 Forager Window Jar™ DIY Guide)", value: "forager" }
-      ]
-    },
-    {
-      id: "q2",
-      title: "What is your realistic weekly care bandwidth (Lifestyle Pace)?",
-      options: [
-        { text: "Frictionless Minimalist (Zero-chore / Sterile clinic safe)", value: "zero" },
-        { text: "Rhythmic Observer (~5 minutes a week reset)", value: "weekly" },
-        { text: "Active Steward (Daily hands-on ritual & observation)", value: "daily" }
-      ]
-    },
-    {
-      id: "q3",
-      title: "Where will your anchor live?",
-      options: [
-        { text: "My home or remote-work desk", value: "desk" },
-        { text: "A private Ontario OT or wellness clinic", value: "clinic" },
-        { text: "A boutique office or shared team workspace", value: "office" }
-      ]
-    }
-  ];
-
-  let quizHTML = `
-    <div class="bam-bp-grid">
-      <div class="bam-questions-col">
-        <h2 class="bam-heading">Quick Environmental Blueprint Preview</h2>
-        <p class="bam-sub">33-Sense &amp; 42-Biopod Quick Match &middot; Want all 9 nodes &amp; Sterile Mode? <a href="questionnaire/" style="color:var(--accent-clay);font-weight:700;">Open Full Blueprint &rarr;</a></p>
-  `;
-
-  questions.forEach((q, index) => {
-    quizHTML += `
-      <fieldset class="bam-q-group">
-        <legend class="bam-q-title">${index + 1}. ${q.title}</legend>
-        <div class="bam-opt-list">
-          ${q.options.map(opt => `
-            <button type="button" class="bam-opt-btn" data-q="${q.id}" data-val="${opt.value}">
-              ${opt.text}
-            </button>
-          `).join('')}
-        </div>
-      </fieldset>
-    `;
-  });
-
-  quizHTML += `</div>`;
-
-  quizHTML += `
-      <div class="bam-result-col" id="bam-results-panel">
-        <span class="bam-tag">Your Environmental Blueprint</span>
-        <h3 class="bam-pod-title">Awaiting Selections...</h3>
-        <p class="bam-pod-meta">Select 3 options to preview your matched BioPod &amp; Lifestyle Pace.</p>
-        <p class="bam-pod-summary">Runs 100% locally in your browser under PIPEDA zero-biometric privacy standards, or launch the full 9-node diagnostic for your Desk Sensory Gap Score.</p>
-      </div>
-    </div>
-  `;
-
-  container.innerHTML = quizHTML;
-
-  const buttons = container.querySelectorAll('.bam-opt-btn');
-  const userSelections = {};
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const qId = e.target.getAttribute('data-q');
-      const val = e.target.getAttribute('data-val');
-      const siblings = e.target.parentElement.querySelectorAll('.bam-opt-btn');
-      siblings.forEach(sib => sib.classList.remove('is-selected'));
-      e.target.classList.add('is-selected');
-      userSelections[qId] = val;
-
-      if (Object.keys(userSelections).length === questions.length) {
-        showResult(userSelections);
-      }
-    });
-  });
-
-  function showResult(sel) {
-    const panel = document.getElementById('bam-results-panel');
-    let tag = "Tier 2 · Core Flagship";
-    let title = "Anchored Biome Pod™ (Mossarium)";
-    let meta = "$249 CAD · Self-Cleaning Bio-Loop · Rhythmic Observer";
-    let summary = "Combines Ontario ceramic, upcycled glass, hardy moss, and sealed Bouncy Bobby micro-fauna to target tactile and olfactory geosmin cues with 5 minutes of weekly care.";
-    let ctaHref = "products/";
-    let ctaText = "Explore the $249 Pro Bio-Pod™ →";
-
-    if (sel.q1 === "forager") {
-      tag = "Tier 0 · Universal Access";
-      title = "The $0 Forager Window Jar™";
-      meta = "$0 CAD · Free Digital Guide · Circular DIY";
-      summary = "Start free with a repurposed jar, local moss, and cool stone—learning daily observation and letting go without guilt.";
-      ctaHref = "resources/";
-      ctaText = "Download the $0 Forager Guide →";
-    } else if (sel.q1 === "mineralia" || sel.q2 === "zero" || sel.q3 === "clinic") {
-      tag = "Tier 1 · Sterile & Zero-Bug Option";
-      title = "LithoPod™ / Sterile Mineral & Moss Anchor";
-      meta = "$99 CAD · Frictionless Minimalist · Clinic & Desk Safe";
-      summary = "Delivers cool mineral thermoreception and natural visual grounding in a 100% bug-free, low-chore locking vessel ideal for Ontario OT desks and sensitive spaces.";
-      ctaHref = "products/";
-      ctaText = "Explore the $99 Zero-Bug Pilot →";
-    } else if (sel.q1 === "fauna") {
-      tag = "Tier 3 · Living-System Track";
-      title = "Hydro-Dynamic Flow Anchor™ / Living Habitat";
-      meta = "$249+ CAD · Active Steward · 42-Biopod Taxonomy";
-      summary = "Connects responsible aquatic, reptile, or micro-fauna observation with acoustic water pacing, visual tracking, and structured husbandry guidance.";
-      ctaHref = "products/";
-      ctaText = "Explore Living-System Configurations →";
-    } else if (sel.q3 === "office") {
-      tag = "B2B Workspace Scale";
-      title = "Office 10-Pack / Desk-as-a-Service";
-      meta = "$2,190 CAD (or $249/mo Lease) · 0% Plastic ESG";
-      summary = "Turnkey, pet-free, zero-allergy anchors for hybrid teams—crafted through Ontario makers with optional seasonal refreshes.";
-      ctaHref = "partners/#offices";
-      ctaText = "View Office 10-Pack & Leasing →";
-    }
-
-    panel.innerHTML = `
-      <span class="bam-tag">${tag}</span>
-      <h3 class="bam-pod-title">${title}</h3>
-      <p class="bam-pod-meta">${meta}</p>
-      <p class="bam-pod-summary">${summary}</p>
-      
-      <div class="bam-bars">
-        <div class="bam-bars-title">Environmental Blueprint Snapshot</div>
-        <div class="bam-bar-row">
-          <div class="bam-bar-meta"><span>Biophysical &amp; Sensory Calibration</span> <span>90%</span></div>
-          <div class="bam-bar-track"><div class="bam-bar-fill" style="width: 90%;"></div></div>
-        </div>
-        <div class="bam-bar-row">
-          <div class="bam-bar-meta"><span>Circular Ontario Maker Alignment</span> <span>85%</span></div>
-          <div class="bam-bar-track"><div class="bam-bar-fill" style="width: 85%;"></div></div>
-        </div>
-      </div>
-
-      <p class="bam-next">
-        <a href="${ctaHref}" style="color: var(--accent-clay); font-weight: 700; text-decoration: none; display:block; margin-bottom:0.5rem;">${ctaText}</a>
-        <a href="questionnaire/" style="color: var(--accent-bio); font-weight: 700; text-decoration: none; font-size:0.9rem;">Run Full 9-Node Diagnostic &amp; Print Blueprint &rarr;</a>
-      </p>
-      
-      <div class="bam-support-box">
-        <strong>Non-Clinical Notice:</strong> B.A.M. is an educational sensory framework (&ldquo;teachers, not doctors&rdquo;). If you are experiencing severe distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or <strong>ConnexOntario (1-866-531-2600)</strong>.
-      </div>
-    `;
-  }
-});
-</script>
-
 </body>
 </html>
