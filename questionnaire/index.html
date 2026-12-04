@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B.A.M. Ecosystem Blueprint | 33-Sense & 5-Element Quiz</title>
-  <meta name="description" content="Discover your 33-sense sensory profile and 5-element calibration. Educational, non-clinical, and designed for your unique space.">
+  <title>B.A.M. Ecosystem Blueprint | 33-Sense &amp; 5-Element Quiz</title>
+  <meta name="description" content="Discover your sensory focus, seasonal rhythm, and living-system match with the Biophilic Anchor Method™ (B.A.M.). Non-clinical, educational, and printable.">
   <meta name="theme-color" content="#0a0d12">
   
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="icon" href="../favicon.ico">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../style.css">
 
   <style>
-    /* Keeping your existing scoped styles but adding a bit more breathing room for the longer quiz */
     .quiz-container{background:linear-gradient(180deg,rgba(28,37,48,.8) 0%,rgba(19,26,36,.8) 100%);border:1px solid var(--border-color);border-radius:16px;padding:3rem;margin-bottom:3rem;backdrop-filter:blur(12px);}
+    .mode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;margin-bottom:2.25rem;background:rgba(10,13,18,.5);border:1px solid var(--border-bright);border-radius:12px;}
+    .mode-toolbar-text{font-size:.86rem;color:var(--text-body);line-height:1.5;}
+    .mode-toolbar-text strong{color:var(--text-main);}
+    .btn-mode{padding:.6rem 1rem;border-radius:8px;border:1px solid var(--accent-bio);background:rgba(16,185,129,.1);color:var(--accent-bio);font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s ease;}
+    .btn-mode:hover,.btn-mode.active{background:var(--accent-bio);color:#0a0d12;}
+
     .question-block{margin-bottom:2.75rem;border-bottom:1px solid var(--border-color);padding-bottom:2rem;}
     .question-block:last-of-type{border-bottom:none;margin-bottom:2rem;}
     .question-title{font-size:1.2rem;font-weight:700;margin-bottom:.65rem;color:var(--text-main);}
@@ -28,28 +34,29 @@
     .option-label.selected{border-color:var(--accent-clay);background:rgba(200,118,90,.08);}
     .option-text{font-size:.94rem;color:var(--text-body);line-height:1.45;}
     .option-text strong{color:var(--text-main);display:block;margin-bottom:.2rem;}
+
     .btn-submit{width:100%;padding:1.2rem;font-size:1.08rem;font-weight:700;background:linear-gradient(135deg,var(--accent-clay),var(--accent-bio));color:#fff;border:none;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit;}
     .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent-clay-glow);}
-    
+
     #result{display:none;margin-top:3rem;padding:2.5rem;background:linear-gradient(135deg,rgba(16,185,129,.1) 0%,rgba(200,118,90,.08) 100%);border:2px solid var(--accent-bio);border-radius:16px;text-align:left;animation:fadeIn .45s ease;}
     @keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
     #result .result-kicker{font-size:.72rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent-bio);margin-bottom:.4rem;}
     #result h2{font-size:1.95rem;margin-bottom:.5rem;color:var(--text-main);}
-    #result .result-type{font-size:1.2rem;font-weight:800;color:var(--accent-clay);margin-bottom:1.25rem;letter-spacing:.4px;}
+    #result .result-type{font-size:1.15rem;font-weight:800;color:var(--accent-clay);margin-bottom:1.25rem;letter-spacing:.3px;}
     #result p{font-size:1rem;color:var(--text-body);line-height:1.7;margin-bottom:1.1rem;}
     #result p strong{color:var(--text-main);}
-    
+
     .profile-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;padding:1.25rem;background:rgba(10,13,18,.55);border:1px solid var(--border-bright);border-radius:12px;}
     .profile-meta-box strong{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent-clay);margin-bottom:.3rem;}
     .profile-meta-box span{font-size:.92rem;color:var(--text-main);line-height:1.5;}
-    
-    .node-breakdown{margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-bright);}
-    .node-item{margin-bottom:1rem; font-size:.9rem;}
-    .node-item strong{color:var(--accent-bio); display:block; margin-bottom:0.2rem;}
+
+    .node-breakdown{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-bright);}
+    .node-item{margin-bottom:1rem;font-size:.9rem;line-height:1.6;}
+    .node-item strong{color:var(--accent-bio);display:block;margin-bottom:.2rem;}
 
     .result-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.75rem;}
     .crisis-notice-box{margin-top:1.75rem;padding:1rem 1.25rem;background:rgba(255,255,255,.03);border-left:3px solid var(--accent-clay);border-radius:0 8px 8px 0;font-size:.86rem;color:var(--text-body);line-height:1.6;}
-    
+
     @media(max-width:900px){
       .options-grid,.profile-meta-grid{grid-template-columns:1fr;}
       .quiz-container{padding:1.5rem;}
@@ -66,7 +73,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="container">
-  <!-- NAV -->
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -93,141 +100,152 @@
     <div class="page-label">3-Minute Ecosystem Blueprint &middot; Educational Tool</div>
     <h1>Find Your Living Biome Pod</h1>
     <p class="page-lead">
-      Our 33-Sense framework spans five distinct kingdoms: Flora (Plants), Fauna (Reptiles/Aquatics), Insecta (Insects), and Mineralia (Crystals/Metals). Answer these questions to map your natural rhythms, sensory deficits, and physical environment to one of our 42 core BioPods.
+      Our 33-sense observational lens spans living micro-ecosystems, aquatics, reptiles, insects, and mineral/stone anchors across a 42-biopod framework and 5-Elements cues. Answer six quick questions to generate a printable blueprint for your space—<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
     </p>
   </header>
 
   <div class="quiz-container">
+    <div class="mode-toolbar">
+      <div class="mode-toolbar-text">
+        <strong>Need a low-chore, enclosed setup?</strong> Switch to <strong>Sterile Environment Mode</strong> to pre-select a clean, zero-open-fauna desk profile for sensitive or clinical-adjacent spaces.
+      </div>
+      <button type="button" id="sterileModeBtn" class="btn-mode" onclick="toggleSterileMode()">Sterile Environment Mode</button>
+    </div>
+
     <form id="quizForm">
 
       <!-- Q1: ENVIRONMENT (Node 1) -->
       <div class="question-block">
-        <div class="question-title">1. Where will this ecosystem live? (Node 1: You-niverse)</div>
-        <span class="question-sub">We tailor the biology and hardware to your specific geoeconomy and spatial constraints.</span>
+        <div class="question-title">1. Where will this setup live? (Node 1: You-niverse &amp; Geoeconomy)</div>
+        <span class="question-sub">Tailors hardware format and care expectations to your physical space and routine.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="sterile" required>
-            <div class="option-text"><strong>Sterile Clinic / Hospital</strong>Needs 100% sealed, zero-bug, medical-grade aesthetic.</div>
+            <div class="option-text"><strong>Sterile / Sensitive Space</strong>Needs a clean, enclosed, low-maintenance setup with zero open soil or active fauna.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="office">
-            <div class="option-text"><strong>Boutique Office Desk</strong>Shared space, needs to look highly professional and require zero daily care.</div>
+            <div class="option-text"><strong>Office or Shared Desk</strong>Needs to look calm, tidy, and practical for workdays without distracting others.</div>
+          </label>
+          <label class="option-label" onclick="selectOption(this)">
+            <input type="radio" name="env" value="clinic">
+            <div class="option-text"><strong>Private OT / Wellness Practice</strong>Supports calm desk or room presence with zero extra charting.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="home">
-            <div class="option-text"><strong>Home / Personal Room</strong>A cozy, quiet space where you can engage deeply.</div>
+            <div class="option-text"><strong>Home or Personal Room</strong>A quiet personal space where you can explore sensory cues or living rhythms.</div>
           </label>
         </div>
       </div>
 
-      <!-- Q2: THE 5 KINGDOMS (Node 4) -->
+      <!-- Q2: LIVING & NON-LIVING FOCUS (Node 4) -->
       <div class="question-block">
-        <div class="question-title">2. Which "Living or Non-Living" kingdom draws you in? (Node 4)</div>
-        <span class="question-sub">We integrate 42 different biopods across these 5 categories. Which one fits your meaning-making?</span>
+        <div class="question-title">2. Which living or non-living focus draws your curiosity? (Node 4)</div>
+        <span class="question-sub">Explores how you connect with plants, water/reptiles, insects, or stone across our 42-biopod library.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="flora" required>
-            <div class="option-text"><strong>Flora (Plants &amp; Moss)</strong>I want to watch things grow. (Terrariums, Mossariums, Ripariums).</div>
+            <div class="option-text"><strong>Plants &amp; Moss</strong>Hardy moss, terrarium greenery, and quiet botanical growth.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="fauna">
-            <div class="option-text"><strong>Fauna (Aquatics &amp; Reptiles)</strong>I want to watch animal behavior and flow. (Nano-Aquariums, Bioactive Herpetariums).</div>
+            <div class="option-text"><strong>Aquatics &amp; Reptiles</strong>Observing water flow, aquatic life, or deliberate reptile movement.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="insecta">
-            <div class="option-text"><strong>Insecta (Micro-Fauna)</strong>I want to watch tiny ecosystems and complex societies. (Formicariums, Springtail pods).</div>
+            <div class="option-text"><strong>Insects &amp; Micro-Fauna</strong>Observing springtails, micro-habitats, or tiny ecological cycles.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="mineralia">
-            <div class="option-text"><strong>Mineralia (Crystals &amp; Stone)</strong>I want the grounding weight of earth. (Geodes, LithoPods, Air Plants).</div>
+            <div class="option-text"><strong>Minerals &amp; Stone</strong>Tactile weight, cool stone, and grounded earth textures.</div>
           </label>
         </div>
       </div>
 
-      <!-- Q3: SENSORY PULL (33 Senses) -->
+      <!-- Q3: SENSORY CHANNEL (33 Senses) -->
       <div class="question-block">
-        <div class="question-title">3. Which dormant sense needs waking up most?</div>
-        <span class="question-sub">Screens only wake 6 of our 33 senses. Choose the sensory channel you miss the most.</span>
+        <div class="question-title">3. Which everyday sensory cue feels most refreshing to you?</div>
+        <span class="question-sub">Screens lean heavily on flat glass; pick the physical cue you want more of in your space.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="visual" required>
-            <div class="option-text"><strong>Sight &amp; Motion</strong>I need to rest my eyes from straight lines by watching organic shapes or movement.</div>
+            <div class="option-text"><strong>Sight &amp; Natural Motion</strong>Organic shapes, greenery, or gentle visual movement away from screens.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="tactile">
-            <div class="option-text"><strong>Touch &amp; Temperature</strong>I need to feel cool glass, rough bark, smooth stone, or damp moss.</div>
+            <div class="option-text"><strong>Touch &amp; Temperature</strong>Cool stone, smooth glass, or textured natural surfaces.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="olfactory">
-            <div class="option-text"><strong>Smell &amp; Memory</strong>I need the calming <em>geosmin</em> scent of wet earth, rain, or fresh greenery.</div>
+            <div class="option-text"><strong>Scent &amp; Earthiness</strong>The familiar, grounding scent of damp moss and rain (<em>geosmin</em>).</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="auditory">
-            <div class="option-text"><strong>Sound &amp; Rhythm</strong>I need the gentle white-noise of water flow or rustling leaves.</div>
+            <div class="option-text"><strong>Sound &amp; Pacing</strong>Soft background water cues or quiet, unhurried room atmosphere.</div>
           </label>
         </div>
       </div>
 
-      <!-- Q4: ELEMENT & ARCHETYPE (5 Elements + Zodiac/Season) -->
+      <!-- Q4: SEASON & TEMPERATURE RHYTHM (5 Elements) -->
       <div class="question-block">
-        <div class="question-title">4. Which natural rhythm reflects your current season?</div>
-        <span class="question-sub">We map these philosophical archetypes to the 5 Elements (Water, Fire/Light, Soil, Metal, Air).</span>
+        <div class="question-title">4. Which seasonal &amp; temperature rhythm fits you best right now?</div>
+        <span class="question-sub">Pairs your seasonal/climate preference with our 5-Elements cues (Water, Fire/Light, Soil, Minerals, Air).</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="spring" required>
-            <div class="option-text"><strong>Spring (Wood / Air)</strong>Growth, new ideas, expansion, and high mental energy.</div>
+            <div class="option-text"><strong>Spring (Cool-to-Mild &amp; Fresh)</strong>New growth, light airiness, and starting fresh habits.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="summer">
-            <div class="option-text"><strong>Summer (Fire / Light)</strong>Action, warmth, high output, and seeking the sun.</div>
+            <div class="option-text"><strong>Summer (Warm &amp; Sunlit)</strong>Bright daylight cues, warmth, and active daytime energy.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="autumn">
-            <div class="option-text"><strong>Autumn (Metal / Minerals)</strong>Structure, focus, boundaries, and deep grounding.</div>
+            <div class="option-text"><strong>Autumn (Crisp &amp; Grounded)</strong>Cooler air, earthy tones, and steady focus.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="winter">
-            <div class="option-text"><strong>Winter (Water / Soil)</strong>Rest, reflection, hibernation, and deep emotional calm.</div>
+            <div class="option-text"><strong>Winter (Cold-Season &amp; Quiet)</strong>Low-key stillness, indoor warmth, and simple low-chore routines.</div>
           </label>
         </div>
       </div>
 
       <!-- Q5: CARE BANDWIDTH -->
       <div class="question-block">
-        <div class="question-title">5. What is your realistic care bandwidth?</div>
-        <span class="question-sub">We design for zero-guilt. Choose your honest capacity.</span>
+        <div class="question-title">5. What is your realistic weekly care bandwidth?</div>
+        <span class="question-sub">Designed for zero guilt—and letting go easily when a setup or space isn&rsquo;t a match.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="zero" required>
-            <div class="option-text"><strong>Zero Chore</strong>I want self-cleaning biology or sealed systems that survive if I forget them for a month.</div>
+            <div class="option-text"><strong>Minimal / Low-Chore</strong>Prefer sealed or low-maintenance setups with minimal ongoing tasks.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="weekly">
-            <div class="option-text"><strong>5 Minutes / Week</strong>I can handle a weekly misting and a quick visual check.</div>
+            <div class="option-text"><strong>~5 Minutes / Week</strong>Happy with a brief weekly mist or quick visual check-in.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="daily">
-            <div class="option-text"><strong>Daily Engagement</strong>I want a daily hands-on ritual (feeding, pruning, observing).</div>
+            <div class="option-text"><strong>Hands-On Routine</strong>Enjoy regular observation, care steps, and learning living-system rhythms.</div>
           </label>
         </div>
       </div>
 
       <!-- Q6: MAKER ECONOMY (Node 3) -->
       <div class="question-block">
-        <div class="question-title">6. How should we build your ecosystem? (Node 3: Maker Economy)</div>
-        <span class="question-sub">We prioritize circular economies and local Ontario artisans.</span>
+        <div class="question-title">6. How would you like to source or build your setup? (Node 3: Maker Economy)</div>
+        <span class="question-sub">Supports circular materials, Ontario makers/creators, or a free DIY starting point.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="economy" value="circular" required>
-            <div class="option-text"><strong>Upcycled &amp; Thrifted</strong>Build it using upcycled glass, local ceramics, and repurposed materials.</div>
+            <div class="option-text"><strong>Upcycled &amp; Maker-Crafted</strong>Repurposed glass, Ontario ceramics, and local maker craft.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
-            <input type="radio" name="economy" value="tech">
-            <div class="option-text"><strong>Modern &amp; High-Tech</strong>I want precision 3D-printed parts, sensors, and clean lines.</div>
+            <input type="radio" name="economy" value="structured">
+            <div class="option-text"><strong>Ready-to-Deploy Kit / Pack</strong>Turnkey hardware for a desk, clinic, or office rollout.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="economy" value="diy">
-            <div class="option-text"><strong>Foraged &amp; DIY</strong>Give me the $0 guide so I can build my own from a jar and local park moss.</div>
+            <div class="option-text"><strong>$0 Forager Guide (DIY)</strong>Start free with a guide and household jar at your own pace.</div>
           </label>
         </div>
       </div>
@@ -235,7 +253,7 @@
       <button type="submit" class="btn-submit">Generate My Ecosystem Blueprint &rarr;</button>
     </form>
 
-    <!-- OUTPUT -->
+    <!-- PRINTABLE OUTPUT -->
     <div id="result" aria-live="polite">
       <div class="result-kicker">Your Personalized Blueprint &middot; B.A.M.&trade;</div>
       <h2 id="profileStateHeading"></h2>
@@ -244,18 +262,18 @@
 
       <div class="profile-meta-grid">
         <div class="profile-meta-box">
-          <strong>5-Elements Calibration</strong>
+          <strong>5-Elements &amp; Seasonal Pairing</strong>
           <span id="elementsFocus"></span>
         </div>
         <div class="profile-meta-box">
-          <strong>Primary Sensory Target (33)</strong>
+          <strong>Sensory Cue Focus (33-Sense Lens)</strong>
           <span id="senseFocus"></span>
         </div>
       </div>
 
-      <!-- MIND MAP INTEGRATION -->
+      <!-- 4-NODE BREAKDOWN -->
       <div class="node-breakdown">
-        <h4 style="margin-bottom:1rem; color:var(--text-main); font-size:1.1rem;">Your 4-Node Integration Plan</h4>
+        <h4 style="margin-bottom:1rem;color:var(--text-main);font-size:1.1rem;">Your 4-Node BAM You-Niverse Summary</h4>
         <div class="node-item">
           <strong>Node 1: You-niverse &amp; Geoeconomy</strong>
           <span id="node1"></span>
@@ -269,35 +287,100 @@
           <span id="node3"></span>
         </div>
         <div class="node-item">
-          <strong>Node 4: Living &amp; Non-Living Meaning</strong>
+          <strong>Node 4: Living Companions &amp; Everyday Materials</strong>
           <span id="node4"></span>
         </div>
       </div>
 
       <div class="result-actions">
-        <a id="primaryTierLink" href="../products/" class="btn btn-primary">Explore Matched Tier &rarr;</a>
+        <a id="primaryTierLink" href="../products/" class="btn btn-primary">Explore Matched Option &rarr;</a>
         <button type="button" onclick="window.print()" class="btn btn-ghost">Print / Save Blueprint</button>
+        <button type="button" onclick="resetQuiz()" class="btn btn-ghost">Start Over</button>
       </div>
 
       <div class="crisis-notice-box">
-        <strong>Non-Clinical Notice &amp; Ontario Crisis Support:</strong> B.A.M. is educational sensory hardware (&ldquo;teachers, not doctors&rdquo;) and does not diagnose or treat. If you are in distress, call or text <strong>988</strong> or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong>Non-Clinical Notice &amp; Ontario Crisis Support:</strong> Biophilic Anchor Method&trade; (B.A.M.) is non-clinical educational sensory hardware (&ldquo;teachers, not doctors&rdquo;) and does not diagnose, treat, or cure any condition. If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
     </div>
   </div>
 </div>
 
-<!-- FOOTER -->
+<!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
-    <div class="footer-bottom" style="text-align:center; padding-top: 2rem;">
-      <p style="color:var(--text-muted); font-size:0.85rem;">
-        &copy; 2026 Karma Strategic Intelligence Inc. &middot; Educational &amp; Non-Clinical Disclaimer: B.A.M. is not a medical device, AODA Service Animal, or ESA.
-      </p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="logo">
+          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
+        </a>
+        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="../about/">About BAM</a>
+        <a href="../products/">Products</a>
+        <a href="../resources/">Resources</a>
+        <a href="../impact/">Community Impact</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Audiences</h5>
+        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../evidence-base/">Evidence Base</a>
+        <a href="../investors/">Investors</a>
+        <a href="./">5-Elements Quiz</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal &amp; Ethics</h5>
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../ip-terms/">IP &amp; Terms</a>
+        <a href="../ethics/">Ethics Charter</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+      </div>
+      <div class="footer-disclaimer">
+        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Wash hands after handling soil or living moss. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+      </div>
+      <div class="footer-copyright">
+        <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted);">
+          <strong style="color: var(--text-main);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
+        </div>
+      </div>
+    </div>
+
+    <div id="google_translate_element"></div>
   </div>
 </footer>
 
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,fr,es,zh-CN,ar,hi,pt,ru,ja,ko',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="../script.js"></script>
+
 <script>
+  let sterileModeActive = false;
+
   function selectOption(label) {
     const name = label.querySelector('input').name;
     document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
@@ -306,10 +389,38 @@
     label.classList.add('selected');
   }
 
+  function preselectValue(name, value) {
+    const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (input) {
+      input.checked = true;
+      selectOption(input.closest('.option-label'));
+    }
+  }
+
+  function toggleSterileMode() {
+    const btn = document.getElementById('sterileModeBtn');
+    sterileModeActive = !sterileModeActive;
+    btn.classList.toggle('active', sterileModeActive);
+
+    if (sterileModeActive) {
+      preselectValue('env', 'sterile');
+      preselectValue('kingdom', 'mineralia');
+      preselectValue('care', 'zero');
+    }
+  }
+
+  function resetQuiz() {
+    document.getElementById('quizForm').reset();
+    document.querySelectorAll('.option-label').forEach(el => el.classList.remove('selected'));
+    sterileModeActive = false;
+    document.getElementById('sterileModeBtn').classList.remove('active');
+    document.getElementById('result').style.display = 'none';
+    window.scrollTo({ top: document.querySelector('.quiz-container').offsetTop - 40, behavior: 'smooth' });
+  }
+
   document.getElementById('quizForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
-    // Get values
     const env = document.querySelector('input[name="env"]:checked').value;
     const kingdom = document.querySelector('input[name="kingdom"]:checked').value;
     const sense = document.querySelector('input[name="sense"]:checked').value;
@@ -317,104 +428,91 @@
     const care = document.querySelector('input[name="care"]:checked').value;
     const economy = document.querySelector('input[name="economy"]:checked').value;
 
-    // DOM elements
     const resultDiv = document.getElementById('result');
     const stateHeading = document.getElementById('profileStateHeading');
     const resultType = document.getElementById('resultType');
     const resultText = document.getElementById('resultText');
     const elementsFocus = document.getElementById('elementsFocus');
     const senseFocus = document.getElementById('senseFocus');
-    
-    // Nodes
+
     const node1 = document.getElementById('node1');
     const node2 = document.getElementById('node2');
     const node3 = document.getElementById('node3');
     const node4 = document.getElementById('node4');
     const primaryTierLink = document.getElementById('primaryTierLink');
 
-    // Default state
-    let podName = "Custom Ecosystem";
-    let tierText = "Tier 2 · Pro Bio-Pod";
-    let summary = "";
-    let elementMap = "";
-    let link = "../products/";
-
-    // LOGIC ENGINE
-    // 1. Sterile Environment Routing (Safety First)
-    if (env === "sterile" || care === "zero") {
-      podName = "The Sterile Mineral & Moss Pod";
-      tierText = "Tier 1 · Zero-Bug / Zero-Chore Option";
-      summary = `Because you selected a sterile environment or zero-chore bandwidth, we have filtered out all active fauna (reptiles, aquatics, insects) and high-maintenance flora. Your ideal pod is a sealed, dormant-moss and cool-stone arrangement. It requires zero watering, fits perfectly on a clinic desk, and offers pure visual grounding.`;
-      elementMap = "Autumn (Metal/Minerals) + Winter (Sealed Soil)";
-      link = "../products/#zero-bug";
-    } 
-    // 2. Kingdom Routing
-    else if (kingdom === "fauna") {
-      if (care === "daily") {
-        podName = "Bioactive Herpetarium / Nano-Aquarium";
-        tierText = "Tier 3 · The Living Habitat";
-        summary = `You possess the bandwidth for deep daily engagement and want the calming presence of animal behavior. We recommend a sealed Nano-Aquarium or a cold-hardy Bioactive Herpetarium (Ontario winter-tested). You will experience visual flow and auditory white noise.`;
-      } else {
-        podName = "The Hydro-Dynamic Flow Anchor";
-        tierText = "Tier 2 · Self-Cleaning Aquatic";
-        summary = `You want the visual motion of an aquatic ecosystem but without the daily filter checks. We recommend a sealed, self-sustaining nano-riparium featuring hardy snails or shrimp that clean the glass for you.`;
-      }
-      link = "../products/#aquatics";
-    } 
-    else if (kingdom === "insecta") {
-      podName = "The Chronoception Focus Module";
-      tierText = "Tier 2 · Formicarium / Bioactive";
-      summary = `You selected Insecta. Watching complex micro-societies is one of the fastest ways to rewire time-perception (Chronoception) away from the high-speed dopamine of screens. Your pod features a self-cleaning springtail colony or a structured ant farm.`;
-      elementMap = "Spring (Air) + Summer (Fire/Action)";
-      link = "../products/#insects";
-    }
-    else if (kingdom === "mineralia") {
-      podName = "The Geode / LithoPod";
-      tierText = "Tier 1 · Zero-Bug Mineral Focus";
-      summary = `You are drawn to the non-living kingdom. Your pod focuses entirely on tactile thermoreception—the coolness of quartz, the weight of basalt, and the geometric perfection of crystals. Zero biology to manage, just pure grounding earth elements.`;
-      elementMap = "Autumn (Metal/Minerals)";
-      link = "../products/#minerals";
-    }
-    // 3. Flora Routing (Default)
-    else {
-      podName = "The Anchored Biome Pod™";
-      tierText = "Tier 2 · Mossarium / Paludarium";
-      summary = `You are a Flora soul. Your ideal ecosystem features hardy Canadian mosses, ferns, or a small paludarium. If you selected daily care, we recommend an open terrarium for hands-on misting. If you selected weekly care, our self-cleaning springtail bio-loop (Bouncy Bobby) will keep the mold away automatically.`;
-      elementMap = "Winter (Water/Soil) + Spring (Growth)";
-      link = "../products/#flora";
-    }
-
-    // SENSORY MAPPING
-    const senseMap = {
-      visual: "Visual Fascination & Depth Perception (Resting the eyes from flat glass)",
-      tactile: "Mechanoreception & Thermoreception (Cool glass, rough bark, damp moss)",
-      olfactory: "Olfactory Geosmin (The scent of wet earth that instantly lowers heart rate)",
-      auditory: "Auditory White Noise (Water flow, rustling leaves, dampening harsh office frequencies)"
+    const seasonMap = {
+      spring: "Spring Rhythm (Air & Renewal)",
+      summer: "Summer Rhythm (Daylight & Warmth)",
+      autumn: "Autumn Rhythm (Minerals & Grounding)",
+      winter: "Winter Rhythm (Water & Stillness)"
     };
 
-    // NODE GENERATION
-    // Node 1: Env
-    node1.innerText = env === "sterile" ? "We are optimizing for a sterile, zero-cross-contamination environment. The pod acts as a sterile visual anchor without introducing loose soil or airborne spores." : 
-                     env === "office" ? "We are optimizing for a professional workspace. The pod is silent, sealed, and acts as a premium biophilic aesthetic that won't distract colleagues." :
-                     "We are optimizing for a cozy, personal space. Your pod can be slightly more expressive and interactive.";
+    const senseMap = {
+      visual: "Sight & Natural Motion (Resting eyes from flat screens with organic visual cues)",
+      tactile: "Touch & Temperature (Cool stone, smooth glass, or textured natural surfaces)",
+      olfactory: "Scent & Earthiness (Subtle damp-moss / geosmin cues in appropriate setups)",
+      auditory: "Sound & Pacing (Calm water cues or quiet, low-noise desk rhythms)"
+    };
 
-    // Node 2: Human & Ecosystem
-    node2.innerText = `A calmer, more self-aware you. By targeting your ${sense} senses with ${season} rhythm, this ecosystem bypasses cognitive fatigue and signals safety directly to your nervous system.`;
+    let podName = "Anchored Biome Pod™ Setup";
+    let tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
+    let summary = "";
+    let link = "../products/";
 
-    // Node 3: Maker
-    node3.innerText = economy === "circular" ? "Your pod will be sourced using circular economy principles—upcycled glass, Ontario pottery, and locally foraged minerals." :
-                     economy === "tech" ? "Your pod will feature high-precision 3D-printed components, modern sensor clips, and clean, minimalist acrylics." :
-                     "You will receive our $0 Forager Guide to build your own using a repurposed jar and local park materials, keeping the supply chain entirely in your hands.";
+    if (economy === "diy") {
+      podName = "$0 Forager Window Jar™ Starter Path";
+      tierText = "Free Guide · DIY Entry ($0 CAD)";
+      summary = "You prefer starting free and hands-on. Our $0 Forager Window Jar™ guide walks through putting together a simple jar setup with household and local natural materials while keeping expectations realistic and low-pressure.";
+      link = "../resources/";
+    } else if (env === "sterile" || care === "zero") {
+      podName = "Sterile / Low-Chore Mineral & Stone Anchor";
+      tierText = "Tier 1 · Founding Pilot / Zero-Bug Option ($99 CAD)";
+      summary = "Because you selected a sterile or low-chore setup, this path prioritizes clean containment, low maintenance, and tactile mineral/stone or enclosed cues without open-soil or high-upkeep animal tasks.";
+      link = "../products/";
+    } else if (env === "office") {
+      podName = "Workspace Desk Anchor Path";
+      tierText = "B2B Workspace · Office 10-Pack ($2,190 CAD) or $249/mo Lease";
+      summary = "For shared or boutique office desks, a tidy, low-distraction setup helps teams create calm physical cues at work without adding clutter, open-habitat upkeep, or screen noise.";
+      link = "../partners/#offices";
+    } else if (kingdom === "fauna" || kingdom === "insecta") {
+      podName = "Living-System Observation & 42-Biopod Track";
+      tierText = "Exploration & Mentorship Track + Core Pod Tiers";
+      summary = "Your interest in aquatics, reptiles, or insects connects to the broader 42-biopod and 33-sense study track. Because living animals and micro-fauna involve care, space, and safety considerations, we pair core desk hardware with structured mentorship and responsible husbandry planning.";
+      link = "../about/";
+    } else {
+      podName = "Anchored Biome Pod™ — Flora & Sensory Path";
+      tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
+      summary = "This path centers on living botanical and sensory cues—combining hardy moss or low-chore greenery with simple weekly routines that fit naturally into a desk or clinic space.";
+      link = env === "clinic" ? "../evidence-base/" : "../products/";
+    }
 
-    // Node 4: Meaning
-    node4.innerText = `By selecting ${kingdom}, you are redefining your relationship with living things. You are moving from passive observation to active caretaking and stewardship.`;
+    node1.innerText = env === "sterile"
+      ? "Designed for clean, contained spaces where low maintenance and minimal environmental variables matter most."
+      : env === "clinic"
+      ? "Suited for private Ontario OT or wellness spaces looking for a practical, non-clinical sensory anchor with zero extra charting."
+      : env === "office"
+      ? "Connects desk-level sensory calm with scalable workspace rollouts and circular Ontario supply."
+      : "Connects your personal desk or room with calm, screen-free routines and a broader geoeconomic perspective.";
 
+    node2.innerText = `Pairs ${seasonMap[season]} with ${senseMap[sense]} to support unhurried attention, playful curiosity, and letting go without heavy guilt when conditions shift.`;
 
-    // INJECT INTO DOM
-    stateHeading.innerText = `Your Matched Ecosystem: ${podName}`;
+    node3.innerText = economy === "diy"
+      ? "Starts with free educational guidance and everyday materials before investing in maker-built hardware."
+      : economy === "structured"
+      ? "Uses clear, repeatable tiers ($99 pilot, $249 pro pod, $2,190 office 10-pack / $249/mo lease, plus $29–$59 seasonal refills) built through local Ontario supply."
+      : "Supports circular reuse, upcycled materials, and independent makers/creators moving practical goods into real spaces.";
+
+    node4.innerText = kingdom === "mineralia"
+      ? "Highlights the quiet weight and texture of stones and vessels as steady physical anchors."
+      : kingdom === "flora"
+      ? "Uses plant life and moss as everyday reminders of growth, care, and natural cycles without clinical claims."
+      : "Frames aquatic, reptile, or insect observation as a thoughtful study of living systems, care boundaries, and sensory awareness.";
+
+    stateHeading.innerText = `Blueprint Match: ${podName}`;
     resultType.innerText = tierText;
     resultText.innerHTML = summary;
-    elementsFocus.innerText = elementMap;
+    elementsFocus.innerText = seasonMap[season];
     senseFocus.innerText = senseMap[sense];
     primaryTierLink.href = link;
 
