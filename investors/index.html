@@ -25,13 +25,15 @@
     .summary-panel{background:linear-gradient(135deg,rgba(19,26,36,.95) 0%,rgba(10,13,18,.95) 100%);border:1px solid var(--border-bright);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden;}
     .summary-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent-clay),var(--accent-bio));}
     .summary-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:start;}
-    .summary-text h3{font-size:1.25rem;margin-bottom:1rem;}
+    .summary-text h3{font-size:1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
     .summary-text p{color:var(--text-body);font-size:.95rem;line-height:1.75;margin-bottom:1rem;}
     .summary-facts{display:grid;gap:.7rem;margin-top:1.5rem;}
     .summary-fact{display:flex;align-items:baseline;gap:1rem;padding:.8rem 1rem;background:rgba(255,255,255,.02);border:1px solid var(--border-color);border-radius:10px;}
-    .summary-fact .label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);font-weight:600;min-width:140px;flex-shrink:0;}
+    .summary-fact .fact-ico{font-size:1rem;flex-shrink:0;}
+    .summary-fact .label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);font-weight:600;min-width:130px;flex-shrink:0;}
     .summary-fact .value{font-size:.9rem;color:var(--text-main);font-weight:600;}
     .deck-card{background:linear-gradient(180deg,rgba(28,37,48,.6) 0%,rgba(19,26,36,.4) 100%);border:1px solid var(--border-bright);border-radius:14px;padding:2rem;text-align:center;position:relative;}
+    .deck-ico{font-size:2rem;margin-bottom:.65rem;display:block;}
     .deck-card h4{font-size:1.05rem;margin-bottom:.65rem;color:var(--text-main);}
     .deck-card p{color:var(--text-body);font-size:.88rem;line-height:1.65;margin-bottom:1.5rem;}
     .btn-block{width:100%;justify-content:center;}
@@ -62,17 +64,11 @@
     .phase.active{border-color:var(--accent-bio);background:linear-gradient(180deg,rgba(16,185,129,.06) 0%,rgba(28,37,48,.6) 100%);}
     .phase-num{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-clay);margin-bottom:.65rem;}
     .phase.active .phase-num{color:var(--accent-bio);}
-    .phase h4{font-size:.95rem;font-weight:700;margin-bottom:.65rem;}
+    .phase h4{font-size:.95rem;font-weight:700;margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem;}
     .phase p{font-size:.82rem;color:var(--text-body);line-height:1.55;}
-    .traction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;}
-    .traction-item{background:rgba(28,37,48,.5);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;position:relative;}
-    .traction-item .tag{position:absolute;top:.85rem;right:.85rem;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.22rem .55rem;border-radius:999px;background:rgba(16,185,129,.1);color:var(--accent-bio);border:1px solid rgba(16,185,129,.2);}
-    .traction-item .tag.amber{background:rgba(245,158,11,.1);color:var(--accent-gold);border-color:rgba(245,158,11,.2);}
-    .traction-item h4{font-size:.9rem;font-weight:700;margin-bottom:.45rem;color:var(--text-main);padding-right:4.5rem;}
-    .traction-item p{font-size:.82rem;color:var(--text-body);line-height:1.55;}
     .faq-item{border-bottom:1px solid var(--border-color);padding:1.35rem 0;}
     .faq-item:last-child{border-bottom:none;}
-    .faq-item h4{font-size:.95rem;font-weight:700;margin-bottom:.55rem;color:var(--text-main);}
+    .faq-item h4{font-size:.95rem;font-weight:700;margin-bottom:.55rem;color:var(--text-main);display:flex;align-items:center;gap:.5rem;}
     .faq-item p{font-size:.88rem;color:var(--text-body);line-height:1.65;}
     .founder-card{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;align-items:start;padding:2.5rem;background:linear-gradient(135deg,rgba(28,37,48,.6) 0%,rgba(19,26,36,.4) 100%);border:1px solid var(--border-color);border-radius:16px;backdrop-filter:blur(12px);}
     .founder-avatar{width:100%;aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent-clay),var(--accent-bio));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px -20px var(--accent-clay-glow);}
@@ -124,7 +120,6 @@
       <a href="../partners/">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <!-- ADDED BAMMIES LINK HERE -->
       <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
@@ -136,51 +131,52 @@
       Back to Home
     </a>
 
-    <div class="page-label">Investor Briefing &middot; Karma Strategic Intelligence Inc.</div>
+    <div class="page-label">📈 Investor Briefing &middot; Karma Strategic Intelligence Inc.</div>
     <h1>
       The Bio-First Motherboard.<br>
       <span class="gradient">Disciplined Margins. Tariff-Proof Moat.</span>
     </h1>
     <p class="page-lead">
-      <strong>Karma Strategic Intelligence Inc.</strong> operates <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong>&mdash;a Bio-First Geoeconomic Motherboard (<em>Bio &gt; Techno</em>) bridging the $1.4B hobbyist &amp; living-ecosystem supply chain with the $1.8T wellness &amp; biophilic design economy, backed by 58% hardware margins, ~62% recurring refills, and a hard Q3 capital kill gate.
+      <strong>Karma Strategic Intelligence Inc.</strong> operates <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong>&mdash;a Bio-First Geoeconomic Motherboard (<em>Bio &gt; Techno</em>) bridging the $1.4B hobbyist &amp; living-ecosystem supply chain with the $1.8T wellness &amp; biophilic design economy, backed by 58% hardware margins, ~62% recurring refills, a 2-year R&amp;D lab, minimal/tested plastic discipline, and a hard Q3 capital kill gate.
     </p>
 
     <div class="metrics-strip">
-      <div class="metric"><div class="metric-value">$144</div><div class="metric-label">Gross Profit / $249 Kit</div></div>
-      <div class="metric"><div class="metric-value">58% / 62%</div><div class="metric-label">Hardware / Refill Margin</div></div>
-      <div class="metric"><div class="metric-value">$8,115</div><div class="metric-label">Cash-Positive Break-Even</div></div>
-      <div class="metric"><div class="metric-value">$4,000</div><div class="metric-label">HELIX Micro-Grant Ask</div></div>
+      <div class="metric"><div class="metric-value">💵 $144</div><div class="metric-label">Gross Profit / $249 Kit</div></div>
+      <div class="metric"><div class="metric-value">📊 58% / 62%</div><div class="metric-label">Hardware / Refill Margin</div></div>
+      <div class="metric"><div class="metric-value">🎯 $8,115</div><div class="metric-label">Cash-Positive Break-Even</div></div>
+      <div class="metric"><div class="metric-value">🌱 $4,000</div><div class="metric-label">HELIX Micro-Grant Ask</div></div>
     </div>
   </header>
 
   <!-- EXECUTIVE SUMMARY -->
   <section id="summary" class="fade-up">
-    <div class="section-header clay">Executive Summary</div>
+    <div class="section-header clay">📋 Executive Summary</div>
     <h2>The Bio-First Geoeconomic Thesis</h2>
 
     <div class="summary-panel">
       <div class="summary-grid">
         <div class="summary-text">
-          <h3>The 30-Second Thesis (Bio Primary, Techno Secondary)</h3>
-          <p>Modern populations spend ~90% of daily life indoors on flat screens that engage only 6 of 33 biological sensory sub-modalities. Instead of manufacturing new plastic clutter, <strong style="color: var(--text-main);">B.A.M.&trade; acts as a matching motherboard</strong>: our 9-Node Environmental Blueprint routes human sensory and lifestyle needs to <strong style="color: var(--text-main);">42 living &amp; mineral biopods</strong> across plants, aquatics, reptiles, micro-fauna, and natural stone&mdash;repurposing existing Ontario makers, mineral suppliers, and vetted breeders into the <strong style="color: var(--text-main);">$1.8T wellness &amp; biophilic design economy</strong>.</p>
+          <h3><span aria-hidden="true">🌿</span> The 30-Second Thesis (Bio Primary, Techno Secondary)</h3>
+          <p>Modern populations spend ~90% of daily life indoors on flat screens that engage only a fraction of our 33 biological sensory sub-modalities. Instead of building custom plastic factory tooling, <strong style="color: var(--text-main);">B.A.M.&trade; acts as a matching motherboard</strong>: our 9-Node Environmental Blueprint routes human sensory and lifestyle needs across <strong style="color: var(--text-main);">42 living &amp; mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone)&mdash;repurposing existing Ontario makers, mineral suppliers, and vetted breeders into the <strong style="color: var(--text-main);">$1.8T wellness &amp; biophilic design economy</strong> while avoiding unnecessary plastic and testing materials honestly.</p>
           <p>Our Year 1 commercial wedge targets <strong style="color: var(--text-main);">private-practice Ontario Occupational Therapists (OTs)</strong> who hold immediate discretionary spend&mdash;bypassing 6-month hospital procurement cycles. Every clinic receives a 20% referral code, turning a single $249 desk pod into a <strong style="color: var(--text-main);">$2,500+ annual channel</strong>.</p>
-          <p>We enforce 100% prepayment on pilot kits and 50% deposits on $2,190 office 10-packs, hitting cash-positive break-even at just <strong style="color: var(--text-main);">15 Core Kits + 2 Office 10-Packs ($8,115 rev)</strong>&mdash;protected by a strict Q3 Kill Gate.</p>
+          <p>We enforce 100% prepayment on pilot kits and 50% deposits on $2,190 office 10-packs, hitting cash-positive break-even at just <strong style="color: var(--text-main);">15 Core Kits + 2 Office 10-Packs ($8,115 rev)</strong>&mdash;protected by a strict Q3 Kill Gate and supported by an exploratory 2-year R&amp;D lab (<a href="../bammies/" style="color: var(--accent-bio);">Affirmation Bammies™</a>).</p>
 
           <div class="summary-facts">
-            <div class="summary-fact"><span class="label">Legal Entity</span><span class="value">Karma Strategic Intelligence Inc. (Federal Corp. #1001472307)</span></div>
-            <div class="summary-fact"><span class="label">IP Protection</span><span class="value">CIPO Trademark (TMA 1,251,262) &middot; Copyright &middot; Trade Secrets</span></div>
-            <div class="summary-fact"><span class="label">Unit Margins</span><span class="value">$144 GP on $249 Kit (57.8%) &middot; ~62.0% Recurring Refills</span></div>
-            <div class="summary-fact"><span class="label">Break-Even</span><span class="value">$8,115 Revenue / $4,700 GP (15 Kits + 2 Office 10-Packs)</span></div>
-            <div class="summary-fact"><span class="label">Immediate Ask</span><span class="value">$4,000 CAD Milestone Micro-Grant + 3 Ontario Clinic Intros</span></div>
-            <div class="summary-fact"><span class="label">Year 2 Horizon</span><span class="value">$250,000 CAD Seed Round (Opened Strictly Post-Q3 Proof)</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">🏛️</span><span class="label">Legal Entity</span><span class="value">Karma Strategic Intelligence Inc. (Federal Corp. #1001472307)</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">🛡️</span><span class="label">IP Protection</span><span class="value">CIPO Trademark (Reg. TMA 1,251,262) &middot; Copyright &middot; Trade Secrets</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">📊</span><span class="label">Unit Margins</span><span class="value">$144 GP on $249 Kit (57.8%) &middot; ~62.0% Recurring Refills</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">🎯</span><span class="label">Break-Even</span><span class="value">$8,115 Revenue / $4,700 GP (15 Kits + 2 Office 10-Packs)</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">🌱</span><span class="label">Immediate Ask</span><span class="value">$4,000 CAD Milestone Micro-Grant + 3 Ontario Clinic Intros</span></div>
+            <div class="summary-fact"><span class="fact-ico" aria-hidden="true">🚀</span><span class="label">Year 2 Horizon</span><span class="value">$250,000 CAD Seed Round (Opened Strictly Post-Q3 Proof)</span></div>
           </div>
         </div>
 
         <div class="deck-card">
+          <span class="deck-ico" aria-hidden="true">📂</span>
           <h4>Request the Investor Pack</h4>
           <p>Includes our 5-Minute HELIX Pitch Deck, Investor One-Pager, Executive Business Plan Booklet, and Unit Economics Sheet.</p>
-          <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary btn-block">Request the Investor Pack &rarr;</a>
-          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Clinic%20Introduction" class="btn btn-ghost btn-block" style="margin-top: 0.75rem;">Offer a Warm Clinic Intro &rarr;</a>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary btn-block">✉️ Request the Investor Pack &rarr;</a>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Clinic%20Introduction" class="btn btn-ghost btn-block" style="margin-top: 0.75rem;">🤝 Offer a Warm Clinic Intro &rarr;</a>
           <p style="margin-top: 1.25rem; font-size: .78rem; color: var(--text-dim); line-height: 1.55;">We respond to all investor, grant, and strategic inquiries within 2 business days.</p>
         </div>
       </div>
@@ -189,7 +185,7 @@
 
   <!-- MARKET OPPORTUNITY & TRADE MOAT -->
   <section class="fade-up">
-    <div class="section-header">Market &amp; Geoeconomic Moat</div>
+    <div class="section-header">🌐 Market &amp; Geoeconomic Moat</div>
     <h2>$7.5T Macro Tailwind. 100% Tariff-Proof Ontario Supply.</h2>
     <p class="section-lead">
       Cross-border customs friction and strict CFIA/USDA biological border rules penalize import-dependent hardware startups. B.A.M.&trade; turns circular Ontario sourcing and domestic biology into a defensible moat.
@@ -197,16 +193,19 @@
 
     <div class="grid-3" style="margin-top: 2rem;">
       <div class="card">
+        <div class="card-icon" aria-hidden="true">🌿</div>
         <div class="metric-value" style="font-size: 1.65rem;">$1.8T TAM</div>
         <div class="metric-label" style="margin-top: 0.5rem;">Wellness &amp; Biophilic Design</div>
         <p style="margin-top: 1rem;">Global wellness reached $7.5T and is projected to surpass $10.9T by 2030&mdash;while B.A.M.&trade; repurposes the $1.4B hobbyist &amp; living-ecosystem supply chain into non-clinical sensory infrastructure.</p>
       </div>
       <div class="card">
+        <div class="card-icon" aria-hidden="true">🩺</div>
         <div class="metric-value" style="font-size: 1.65rem;">~7,350 OTs</div>
         <div class="metric-label" style="margin-top: 0.5rem;">Ontario SAM + Boutique Offices</div>
         <p style="margin-top: 1rem;">37% of Ontario Occupational Therapists practice in ambulatory/community care outside hospitals. Q1 beachhead: 50 GTA/Simcoe private clinics within a 90-minute drive.</p>
       </div>
       <div class="card bio">
+        <div class="card-icon" aria-hidden="true">🛡️</div>
         <div class="metric-value" style="font-size: 1.65rem;">0% Tariffs</div>
         <div class="metric-label" style="margin-top: 0.5rem;">100% Ontario Supply Chain</div>
         <p style="margin-top: 1rem;">100% domestic Ontario sourcing insulates Year 1&ndash;2 COGS. US expansion runs strictly via <strong>Regional IP Licensing</strong> to vetted US builders at ~90%+ margin&mdash;zero cross-border dirt.</p>
@@ -216,31 +215,31 @@
 
   <!-- REVENUE ENGINES -->
   <section id="model" class="fade-up">
-    <div class="section-header">Business Model</div>
+    <div class="section-header">⚙️ Business Model</div>
     <h2>Razor-and-Blades Hardware + Recurring Biology + IP.</h2>
-    <p class="section-lead">Zero factory rent. Distributed Ontario ceramicists, 3D makers, mineral suppliers, and Canadian breeders fulfill on demand, protecting working capital and net contribution margins (~54.8% after ~3% Stripe fees).</p>
+    <p class="section-lead">Zero factory rent. Distributed Ontario ceramicists, makers, mineral suppliers, and Canadian breeders fulfill on demand, protecting working capital and net contribution margins (~54.8% after ~3% Stripe fees).</p>
 
     <div class="engine-grid">
       <div class="engine-card">
-        <div class="card-icon">&#9672;</div>
-        <h4>Tier 0 &amp; Tier 1 (Sterile / Zero-Bug)</h4>
-        <p>$0 Forager Window Jar&trade; Guide (top-of-funnel trust + $9.99 workbook) &amp; $99 Founding Pilot Kit (100% Zero-Bug Mineral &amp; Moss 30-day trial).</p>
+        <div class="card-icon" aria-hidden="true">🪨</div>
+        <h4>Tier 0 &amp; Tier 1 (Low-Chore &amp; Mineral)</h4>
+        <p>$0 Forager Window Jar&trade; Guide (top-of-funnel trust + $9.99 workbook) &amp; $99 Founding Pilot Kit (low-chore Mineral &amp; Moss 30-day trial).</p>
         <div class="engine-revenue"><strong>Pilot BOM:</strong> $72 CAD &middot; <strong>GP:</strong> $27 (27.3%)</div>
       </div>
       <div class="engine-card" style="border-color:rgba(16,185,129,.3);">
-        <div class="card-icon" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:var(--accent-bio);">&#10022;</div>
+        <div class="card-icon" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:var(--accent-bio);" aria-hidden="true">🌿</div>
         <h4>Tier 2: Pro Bio-Pod&trade;</h4>
         <p>Core profit engine for private OTs and D2C desks. Upcycled glass, Ontario ceramic, hardy moss, sensor clip &amp; self-cleaning bio-loop.</p>
         <div class="engine-revenue"><strong>Retail:</strong> $249 CAD &middot; <strong>BOM:</strong> $105 &middot; <strong>GP:</strong> $144 (57.8%)</div>
       </div>
       <div class="engine-card">
-        <div class="card-icon">&#9673;</div>
+        <div class="card-icon" aria-hidden="true">♻️</div>
         <h4>Recurring Bio &amp; Mineral Refills</h4>
         <p>Seasonal dormant moss discs, mineral refreshes, and bio-crew replenishment every 3&ndash;6 months, triggered by optional Day-45/90 QR nudges (45&ndash;50% retention modeled).</p>
         <div class="engine-revenue"><strong>Retail:</strong> $29&ndash;$59 &middot; <strong>Margin:</strong> ~62.0% Gross</div>
       </div>
       <div class="engine-card">
-        <div class="card-icon">&#9671;</div>
+        <div class="card-icon" aria-hidden="true">🏢</div>
         <h4>B2B Offices, Leasing &amp; Living Tracks</h4>
         <p>$2,190 Office 10-Packs (50% deposit), $249/mo Desk-as-a-Service leasing, $349 Live Prop Workshops, and custom/multi-species builds.</p>
         <div class="engine-revenue"><strong>10-Pack BOM:</strong> $920 &middot; <strong>GP:</strong> $1,270 (58.0%)</div>
@@ -250,7 +249,7 @@
 
   <!-- 3-YEAR CONSERVATIVE PRO FORMA -->
   <section id="financials" class="fade-up">
-    <div class="section-header">Financial Projections</div>
+    <div class="section-header">📊 Financial Projections</div>
     <h2>3-Year Conservative Pro Forma (CAD)</h2>
     <p class="section-lead">Intentionally conservative, cash-neutral incubation model accounting for ~3% Stripe fees, 45&ndash;50% refill retention, and a 3% winter DOA biological replacement reserve.</p>
 
@@ -264,11 +263,11 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Core &amp; Pilot Kits</td><td>40 units (~$8,460)</td><td>180 units (~$41,820)</td><td>450 units (~$108,000)</td></tr>
-        <tr><td>B2B 10-Packs &amp; Workshops</td><td>3 bundles (~$6,570)</td><td>15 bundles (~$32,850)</td><td>40 bundles (~$87,600)</td></tr>
-        <tr><td>Refills, Books &amp; Digital IP</td><td>~$2,500</td><td>~$18,500</td><td>~$65,000</td></tr>
-        <tr class="total-row"><td>Total Projected Revenue</td><td>~$17,530</td><td>~$93,170</td><td>~$260,600</td></tr>
-        <tr class="total-row"><td>Net Contribution (~55% after fees)</td><td>~$9,640</td><td>~$51,240</td><td>~$143,330</td></tr>
+        <tr><td>🌱 Core &amp; Pilot Kits</td><td>40 units (~$8,460)</td><td>180 units (~$41,820)</td><td>450 units (~$108,000)</td></tr>
+        <tr><td>🏢 B2B 10-Packs &amp; Workshops</td><td>3 bundles (~$6,570)</td><td>15 bundles (~$32,850)</td><td>40 bundles (~$87,600)</td></tr>
+        <tr><td>♻️ Refills, Books &amp; Digital IP</td><td>~$2,500</td><td>~$18,500</td><td>~$65,000</td></tr>
+        <tr class="total-row"><td>💰 Total Projected Revenue</td><td>~$17,530</td><td>~$93,170</td><td>~$260,600</td></tr>
+        <tr class="total-row"><td>📈 Net Contribution (~55% after fees)</td><td>~$9,640</td><td>~$51,240</td><td>~$143,330</td></tr>
       </tbody>
     </table>
 
@@ -287,7 +286,7 @@
     </div>
 
     <div class="highlight-box clay" style="margin-top: 2rem;">
-      <strong>Immediate $4,000 CAD HELIX Micro-Grant Allocation:</strong><br>
+      <strong>💡 Immediate $4,000 CAD HELIX Micro-Grant Allocation:</strong><br>
       &bull; <strong>$1,400 (35%)</strong> first micro-batch of 10 pilot kits<br>
       &bull; <strong>$1,200 (30%)</strong> $2M CGL &amp; Product Liability Insurance<br>
       &bull; <strong>$800 (20%)</strong> winter thermal packaging &amp; Ontario pilot logistics<br>
@@ -297,41 +296,41 @@
 
   <!-- 12-MONTH ROADMAP & STRICT Q3 KILL GATE -->
   <section id="roadmap" class="fade-up">
-    <div class="section-header">Execution &amp; Capital Discipline</div>
+    <div class="section-header">🗺️ Execution &amp; Capital Discipline</div>
     <h2>12-Month Roadmap &amp; Strict Q3 Kill Gate</h2>
     <p class="section-lead">Zero fixed Year-1 payroll. Local makers and Canadian breeders fulfill on demand, backed by hard validation gates.</p>
 
     <div class="roadmap">
       <div class="phase active">
         <div class="phase-num">Q1 &middot; Validation</div>
-        <h4>Foundation &amp; $50 Test</h4>
+        <h4><span aria-hidden="true">🧪</span> Foundation &amp; $50 Test</h4>
         <p>Bind $2M CGL insurance; run $50 Bouncy Bobby card test (10 OTs); build 10 pilot kits; launch 10-page white paper to 50 Ontario clinics.</p>
       </div>
       <div class="phase">
         <div class="phase-num">Q2 &middot; Pilot Proof</div>
-        <h4>Break-Even Milestone</h4>
+        <h4><span aria-hidden="true">🎯</span> Break-Even Milestone</h4>
         <p>Close &ge;5 paid clinic pre-sales; hit cash-positive break-even (15 Kits + 2 Office 10-Packs = $8,115 rev); onboard 2 backup breeders.</p>
       </div>
       <div class="phase">
         <div class="phase-num">Q3 &middot; Kill Gate &amp; IP</div>
-        <h4>Refills &amp; Book 1</h4>
+        <h4><span aria-hidden="true">🛑</span> Refills &amp; Book 1</h4>
         <p>Launch automated refills, Book 1 (<em>Bio-First Core Method</em>), and anonymous <em>90-Day Pilot Outcomes Report</em>; onboard subsidized Ontario co-op (SWPP).</p>
       </div>
       <div class="phase">
         <div class="phase-num">Q4 &middot; B2B Scale</div>
-        <h4>Offices &amp; Seed Room</h4>
+        <h4><span aria-hidden="true">🚀</span> Offices &amp; Seed Room</h4>
         <p>Scale $2,190 Office 10-Packs &amp; 20% clinic affiliates; handoff fulfillment to local Ontario 3PL; open $250K Seed data room.</p>
       </div>
     </div>
 
     <div class="highlight-box bio" style="margin-top: 2rem;">
-      <strong>Strict Q3 Capital Kill Gate:</strong> If fewer than <strong>5 Ontario clinics pre-buy by Q3</strong>, Karma Strategic Intelligence Inc. immediately halts physical hardware inventory and pivots capital to ~90%-margin digital books, white papers, and Regional IP Licensing.
+      <strong>🛑 Strict Q3 Capital Kill Gate:</strong> If fewer than <strong>5 Ontario clinics pre-buy by Q3</strong>, Karma Strategic Intelligence Inc. immediately halts physical hardware inventory and pivots capital to ~90%-margin digital books, white papers, and Regional IP Licensing.
     </div>
   </section>
 
   <!-- FOUNDER -->
   <section class="fade-up">
-    <div class="section-header">Founder &amp; Execution Proof</div>
+    <div class="section-header">👤 Founder &amp; Execution Proof</div>
     <h2>Anna Davidenko</h2>
 
     <div class="founder-card">
@@ -357,25 +356,25 @@
 
   <!-- INVESTOR Q&A -->
   <section id="qa" class="fade-up">
-    <div class="section-header">Investor Q&amp;A</div>
+    <div class="section-header">❓ Investor Q&amp;A</div>
     <h2>Key Due-Diligence Questions</h2>
     <p class="section-lead">Direct answers to the operational, regulatory, and financial questions investors ask most.</p>
 
     <div style="max-width: 840px;">
       <div class="faq-item">
-        <h4>How do you ship living moss in Canadian winters or into the US?</h4>
+        <h4><span aria-hidden="true">❄️</span> How do you ship living moss in Canadian winters or into the US?</h4>
         <p>From November to March, courier orders use dormant Canadian moss discs that rehydrate cleanly upon unboxing, paired with thermal liners and 72-hour heat packs (fully loaded into our $105 BOM), plus direct local hand-delivery across GTA/Simcoe clinics. For the US, we never ship physical soil or organisms across the border&mdash;we scale strictly via <strong>Regional IP Licensing</strong> to vetted US builders at ~90%+ margin, bypassing cross-border tariffs and CFIA/USDA border rules completely.</p>
       </div>
       <div class="faq-item">
-        <h4>Could Health Canada or AODA flag this as a medical device or ESA?</h4>
+        <h4><span aria-hidden="true">🛡️</span> Could Health Canada or AODA flag this as a medical device or ESA?</h4>
         <p>No. We enforce a strict <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong> non-clinical firewall: zero diagnostic, treatment, or cure claims; explicit disclosure that B.A.M. is not an AODA Service Animal or Emotional Support Animal (ESA); PIPEDA zero-biometric privacy on all browser quizzes and QR check-ins; CFIA-exempt domestic species; and $2,000,000 CGL &amp; Product Liability Insurance bound prior to commercial delivery.</p>
       </div>
       <div class="faq-item">
-        <h4>What if adult OTs, hospitals, or office managers want a sterile / bug-free option?</h4>
-        <p>Our 9-Node Environmental Blueprint includes a one-click <strong>Sterile Environment Mode</strong> that routes sensitive spaces straight to our <strong>100% Zero-Bug Tier 1 Mineral &amp; Moss Anchor ($99 CAD)</strong>, and we validate micro-fauna acceptance upfront via our $50 Bouncy Bobby card test with 10 Ontario OTs before committing print capital.</p>
+        <h4><span aria-hidden="true">🪨</span> How do you handle materials, low-chore setups, and 2-year R&amp;D?</h4>
+        <p>Our 9-Node Environmental Blueprint includes a one-click <strong>Sterile Environment Mode</strong> for low-chore/clean-desk setups, while our material standard prioritizes natural materials, avoids unnecessary plastic, and tests components honestly rather than making blanket plastic-free claims. Exploratory concepts like <a href="../bammies/" style="color: var(--accent-bio);">Affirmation Bammies™</a> stay inside a 2-year R&amp;D track separate from Day-1 commercial commitments.</p>
       </div>
       <div class="faq-item">
-        <h4>How do you protect working capital as a solo founder?</h4>
+        <h4><span aria-hidden="true">💰</span> How do you protect working capital as a solo founder?</h4>
         <p>Zero factory rent and zero Year-1 fixed payroll. We enforce 100% prepayment on pilot kits and 50% upfront deposits on $2,190 Office 10-Packs so customer cash funds local maker and breeder fulfillment. In Q3, we onboard a government-subsidized Ontario co-op student (SWPP) before transitioning to a local 3PL in Q4.</p>
       </div>
     </div>
@@ -383,12 +382,12 @@
 
   <section style="border-bottom:none;" class="fade-up">
     <div class="cta-panel">
-      <h2>Ready to Review the Full Data Room?</h2>
+      <h2>📊 Ready to Review the Full Data Room?</h2>
       <p>Request our 5-Minute HELIX Pitch Deck, Investor One-Pager, and Executive Business Plan Booklet&mdash;or introduce us to a private Ontario OT clinic.</p>
 
       <div class="cta-row">
-        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary">Request the Investor Pack &rarr;</a>
-        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Question" class="btn btn-ghost">Ask a Question</a>
+        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Pack%20Request" class="btn btn-primary">✉️ Request the Investor Pack &rarr;</a>
+        <a href="mailto:info@biophilic-anchor-method.com?subject=Investor%20Question" class="btn btn-ghost">💬 Ask a Question</a>
       </div>
 
       <p style="margin-top:1.5rem;font-size:.8rem;color:var(--text-dim);">We respond to all serious inquiries within 2 business days.</p>
@@ -414,8 +413,7 @@
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
         <a href="../resources/">Resources</a>
-        <!-- ADDED BAMMIES LINK HERE -->
-        <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
+        <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
@@ -473,6 +471,5 @@ function googleTranslateElementInit() {
 
 <!-- EXTERNAL JAVASCRIPT -->
 <script src="../script.js"></script>
-
 </body>
 </html>
