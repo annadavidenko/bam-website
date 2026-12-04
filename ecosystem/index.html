@@ -32,6 +32,20 @@
     .flow-item{background:rgba(28,37,48,.5);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;border-left:3px solid var(--accent-clay);}
     .flow-item h4{font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--text-main);}
     .flow-item p{color:var(--text-body);font-size:.85rem;line-height:1.6;margin:0;}
+    
+    /* 9-Node Grid Styles */
+    .node-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2rem;}
+    .node-card{background:rgba(19,26,36,.7);border:1px solid var(--border-color);border-radius:12px;padding:1.25rem;}
+    .node-num{font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-bio);margin-bottom:.35rem;}
+    .node-card h4{font-size:.95rem;color:var(--text-main);margin-bottom:.35rem;}
+    .node-card p{font-size:.82rem;color:var(--text-body);line-height:1.5;margin:0;}
+
+    /* 5 Elements Grid Styles */
+    .element-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem;}
+    .element-card{background:rgba(28,37,48,.5);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;border-top:3px solid var(--accent-sand);}
+    .element-card h4{font-size:1.05rem;color:var(--accent-sand);margin-bottom:.5rem;}
+    .element-card p{font-size:.85rem;color:var(--text-body);line-height:1.6;margin:0;}
+
     @media(max-width:900px){
       .summary-grid{grid-template-columns:1fr !important;}
     }
@@ -59,6 +73,8 @@
       <a href="../partners/">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
+      <!-- ADDED BAMMIES LINK HERE -->
+      <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
   </nav>
@@ -78,8 +94,119 @@
     </p>
   </header>
 
+  <!-- WHY BIO > TECHNO -->
   <section class="fade-up">
-    <div class="section-header clay">The Operational Structure</div>
+    <div class="section-header clay">The Core Philosophy</div>
+    <h2>Why Bio &gt; Techno?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">&#9672;</div>
+        <h3>Technology is the Matchmaker.</h3>
+        <p>We use technology strictly as a lightweight routing tool. Our 9-Node Environmental Blueprint identifies your sensory gaps, chronobiology, and care bandwidth. It is the software that tells us which biological hardware you need.</p>
+      </div>
+      <div class="card bio">
+        <div class="card-icon">&#9673;</div>
+        <h3>Biology is the Infrastructure.</h3>
+        <p>We do not manufacture fake plastic ecosystems. We orchestrate real ones&mdash;hardy moss, natural stone, self-cleaning micro-fauna, and responsibly kept aquatic or reptile companions. Biology is the primary infrastructure that resets the human nervous system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE 9-NODE ENVIRONMENTAL BLUEPRINT -->
+  <section class="fade-up">
+    <div class="section-header">The Routing Engine</div>
+    <h2>The 9-Node Environmental Blueprint.</h2>
+    <p class="section-lead">
+      Every recommendation is cross-referenced across nine distinct nodes, ensuring that the biology you bring into your space fits your real-world environment, sensory needs, and lifestyle pace.
+    </p>
+
+    <div class="node-grid">
+      <div class="node-card">
+        <div class="node-num">Node 1</div>
+        <h4>You-Niverse &amp; Environment</h4>
+        <p>Sterile clinic, boutique office, or home desk? We match the containment vessel to your physical space constraints.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 2</div>
+        <h4>Human &amp; Sensory Gap</h4>
+        <p>Which of the 33 senses is starved? We target tactile, visual, auditory, or olfactory deficits.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 3</div>
+        <h4>Things &amp; Maker Economy</h4>
+        <p>Circular upcycled glass, Ontario ceramics, or DIY? We plug into the local circular supply chain.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 4</div>
+        <h4>Living &amp; Non-Living Kingdoms</h4>
+        <p>Flora, Fauna, Insecta, or Mineralia? We match your curiosity to the right biological taxonomy.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 5</div>
+        <h4>Chronobiology</h4>
+        <p>Morning fog or afternoon slump? We align your pod with your daylight and energy rhythms.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 6</div>
+        <h4>Attentional Restoration</h4>
+        <p>Decision fatigue vs. task fatigue. We prescribe either minimalist visual clarity or organic soft fascination.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 7</div>
+        <h4>Sensory Threshold</h4>
+        <p>Highly sensitive or sensory seeker? We calibrate the ecological density (low-stimulus vs. high-interest).</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 8</div>
+        <h4>Care Bandwidth</h4>
+        <p>Zero-chore, weekly mist, or daily ritual? We ensure your ecosystem never becomes a source of guilt.</p>
+      </div>
+      <div class="node-card">
+        <div class="node-num">Node 9</div>
+        <h4>Geoeconomic Impact</h4>
+        <p>Every match supports local breeders, ceramicists, and makers, building a Bio-First society.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ELEMENTS & 33 SENSES -->
+  <section class="fade-up">
+    <div class="section-header clay">The Biophysical Calibration</div>
+    <h2>Routing the 5 Elements to the 33 Senses.</h2>
+    <p class="section-lead">
+      Flat screens engage only 6 of our 33 biological sensory channels. B.A.M.&trade; uses the 5 foundational Elements to re-engage the dormant channels.
+    </p>
+
+    <div class="element-grid">
+      <div class="element-card">
+        <h4>Water (Flow)</h4>
+        <p><strong>Targets:</strong> Acoustic pacing, visual depth, and chronoception.<br><br><em>Found in: Nano-aquatics, Ripariums, Hydro-Dynamic Flow Anchors.</em></p>
+      </div>
+      <div class="element-card">
+        <h4>Air (Breath)</h4>
+        <p><strong>Targets:</strong> Ventilation, fresh-air cues, and olfactory resets.<br><br><em>Found in: Open terrariums, breathable mesh habitats, window-adjacent setups.</em></p>
+      </div>
+      <div class="element-card">
+        <h4>Fire (Light &amp; Thermal)</h4>
+        <p><strong>Targets:</strong> Thermoreception, circadian rhythm, and daylight anchoring.<br><br><em>Strict Definition: Never open flame. Only natural sunlight, UVB, or gentle heat lamps.</em></p>
+      </div>
+      <div class="element-card">
+        <h4>Soil (Grounding)</h4>
+        <p><strong>Targets:</strong> Olfactory geosmin (the smell of rain), mechanoreception, and interoception.<br><br><em>Found in: Mossariums, bioactive substrates, living plant vessels.</em></p>
+      </div>
+      <div class="element-card">
+        <h4>Minerals (Structure)</h4>
+        <p><strong>Targets:</strong> Proprioception (weight), thermoreception (cool stone), and visual fractal rest.<br><br><em>Found in: LithoPods, geodes, river stones, ceramic vessels.</em></p>
+      </div>
+    </div>
+    <div class="highlight-box clay" style="margin-top: 2rem;">
+      <strong>Safety &amp; Privacy Standard:</strong> All digital check-ins run locally under <strong>PIPEDA zero-biometric privacy</strong>. We never store names, faces, or medical records. If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
+    </div>
+  </section>
+
+  <!-- THE OPERATIONAL STRUCTURE -->
+  <section class="fade-up">
+    <div class="section-header">The Operational Structure</div>
     <h2>Three connected pillars of the B.A.M.&trade; Motherboard.</h2>
     <p class="section-lead">
       Instead of building expensive factories or manufacturing disposable plastic clutter, B.A.M.&trade; orchestrates three interlocking layers&mdash;keeping biology primary and technology strictly secondary.
@@ -181,7 +308,7 @@
 
   <section class="fade-up">
     <div class="section-header">System Mechanics</div>
-    <h2>How the 4-Node You-Niverse Loop Moves Value.</h2>
+    <h2>How the 9-Node Loop Moves Value.</h2>
     <p class="section-lead">
       Every node feeds the next&mdash;linking human self-awareness and sensory literacy directly to circular Ontario makers, mineral suppliers, and breeders.
     </p>
@@ -241,6 +368,8 @@
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
         <a href="../resources/">Resources</a>
+        <!-- ADDED BAMMIES LINK HERE -->
+        <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
