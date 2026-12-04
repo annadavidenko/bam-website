@@ -25,6 +25,26 @@
       align-items: center;
       margin-top: 1.75rem;
     }
+    .metric-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-bio);
+      margin-bottom: 0.25rem;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .card-title-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--accent-clay);
+    }
+    .card.bio .card-title-icon {
+      color: var(--accent-bio);
+    }
     .blueprint-preview {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -32,7 +52,7 @@
       margin-top: 2rem;
     }
     .blueprint-node {
-      background: rgba(19, 26, 36, 0.85);
+      background: rgba(19, 26, 36, 0.78);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 1.25rem;
@@ -56,104 +76,40 @@
       margin: 0;
       line-height: 1.55;
     }
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-    .portal-card {
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, rgba(28, 37, 48, 0.9) 0%, rgba(19, 26, 36, 0.92) 100%);
-      border: 1px solid var(--border-bright);
-      border-radius: 14px;
-      padding: 1.75rem;
-      text-decoration: none;
-      color: var(--text-main);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .portal-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-bio);
-      box-shadow: 0 18px 36px -18px rgba(16, 185, 129, 0.35);
-    }
-    .portal-card.clay:hover {
-      border-color: var(--accent-clay);
-      box-shadow: 0 18px 36px -18px var(--accent-clay-glow);
-    }
-    .portal-icon {
-      width: 42px;
-      height: 42px;
+    .persona-top-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--accent-bio);
-    }
-    .portal-card.clay .portal-icon {
       background: rgba(200, 118, 90, 0.12);
-      border-color: rgba(200, 118, 90, 0.3);
+      border: 1px solid rgba(200, 118, 90, 0.28);
+      color: var(--accent-clay);
+      margin-bottom: 0.85rem;
+    }
+    .persona-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .persona-section-label svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .persona-section-label.pain svg {
       color: var(--accent-clay);
     }
-    .portal-card h3 {
-      font-size: 1.15rem;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
-    }
-    .portal-card p {
-      font-size: 0.9rem;
-      color: var(--text-body);
-      line-height: 1.55;
-      margin: 0 0 1.25rem;
-      flex: 1 1 auto;
-    }
-    .portal-cta {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .persona-section-label.fix svg {
       color: var(--accent-bio);
     }
-    .portal-card.clay .portal-cta {
-      color: var(--accent-sand);
-    }
-    .bam-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(6, 9, 14, 0.92);
-      padding: 1.5rem;
-      align-items: center;
-      justify-content: center;
-    }
-    .bam-lightbox-card {
-      position: relative;
-      max-width: 1100px;
-      width: 100%;
-      max-height: 92vh;
-      overflow: auto;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-bright);
-      border-radius: 16px;
-      padding: 1.25rem;
-      text-align: center;
-    }
-    .bam-lightbox-close {
-      position: sticky;
-      top: 0;
-      float: right;
-      z-index: 2;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-bright);
-      background: var(--bg-dark);
-      color: var(--text-main);
-      font-weight: 700;
-      cursor: pointer;
+    .sense-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--accent-bio);
+      align-self: center;
     }
   </style>
 </head>
@@ -162,7 +118,7 @@
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION -->
+  <!-- GLOBAL NAVIGATION (LOCKED) -->
   <nav class="nav">
     <a href="./" class="logo">
       <img src="2bam.png" alt="BAM Logo" class="logo-img">
@@ -176,10 +132,10 @@
     <div class="nav-links">
       <a href="#framework">The Method</a>
       <a href="products/">Products</a>
-      <a href="bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="partners/">Clinics &amp; Offices</a>
       <a href="resources/">Resources</a>
       <a href="about/">About</a>
+      <a href="bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
   </nav>
@@ -195,7 +151,7 @@
     </h1>
 
     <p class="hero-lead" style="margin-top: 1.5rem;">
-      <strong>B.A.M.&trade;</strong> puts biology first and technology second. Instead of manufacturing or regenerating more plastic, we focus on natural materials&mdash;connecting local Ontario breeders, makers, and natural stone with clinics, offices, and everyday desks. Our 9-node quiz matches you across <strong>42 living and mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone) to build simple, non-clinical sensory routines that support everyday well-being and help people recognize their own natural rhythms&mdash;with no medical claims and no extra screen time.
+      <strong>B.A.M.&trade;</strong> puts biology first and technology second. Instead of manufacturing or regenerating more plastic, we exclusively repurpose natural materials&mdash;connecting local Ontario breeders, makers, and natural stone with clinics, offices, and everyday desks. Our 9-node quiz matches you across <strong>42 living and mineral biopods</strong> (plants, moss, aquatics, reptiles, micro-fauna, and stone) to build simple, non-clinical sensory routines that support everyday well-being and help people recognize their own natural rhythms&mdash;with no medical claims and no extra screen time.
     </p>
 
     <p class="hero-lead" style="font-size: 1.05rem; color: var(--text-warm); margin-bottom: 2.25rem;">
@@ -204,24 +160,27 @@
 
     <div class="hero-actions">
       <a href="questionnaire/" class="btn btn-primary">Launch the 9-Node Environmental Blueprint Quiz &rarr;</a>
-      <a href="bammies/" class="btn btn-ghost">Explore 2-Year R&amp;D: Affirmation Bammies™ &amp; 42 Bio-Domes &rarr;</a>
       <a href="evidence-base/" class="btn btn-ghost">For Ontario OTs &amp; Offices: Biophysical Framework &amp; White Paper &rarr;</a>
     </div>
 
     <div class="metrics-strip">
       <div class="metric">
+        <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 8a4 4 0 0 1 4-4c2.2 0 4 1.8 4 4"/><path d="M12 8a4 4 0 0 0-4-4c-2.2 0-4 1.8-4 4"/></svg>
         <div class="metric-value">42 Biopods</div>
         <div class="metric-label">Plants, Fauna &amp; Minerals</div>
       </div>
       <div class="metric">
+        <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
         <div class="metric-value">33 Senses</div>
         <div class="metric-label">Biophysical Calibration</div>
       </div>
       <div class="metric">
+        <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/></svg>
         <div class="metric-value">0% Plastic</div>
         <div class="metric-label">Circular Ontario Supply</div>
       </div>
       <div class="metric">
+        <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <div class="metric-value">CIPO</div>
         <div class="metric-label">Reg. TMA 1,251,262</div>
       </div>
@@ -238,14 +197,20 @@
 
     <div class="grid-2">
       <div class="card">
-        <h3>Vol. 1 &amp; Vol. 2: Core Method &amp; Practical Playbook</h3>
+        <div class="card-title-row">
+          <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <h3>Vol. 1 &amp; Vol. 2: Core Method &amp; Practical Playbook</h3>
+        </div>
         <p>
           <strong>Book 1: The Bio-First Core Method</strong> &mdash; Indoor sensory deficits, the 33-sense biophysical framework, and the 5 Elements.<br>
           <strong>Book 2: The Practical Sensory Playbook</strong> &mdash; Everyday room calibration, Lifestyle Pace matching, and 90-day analog habit loops.
         </p>
       </div>
       <div class="card bio">
-        <h3>Vol. 3 &amp; Vol. 4: 42 Biopods &amp; Spatial Legacy</h3>
+        <div class="card-title-row">
+          <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <h3>Vol. 3 &amp; Vol. 4: 42 Biopods &amp; Spatial Legacy</h3>
+        </div>
         <p>
           <strong>Book 3: 42 Biopods &amp; Living Husbandry</strong> &mdash; Ecological architecture and cold-climate resilience across live plants, aquatics, reptiles, micro-fauna, and rocks/minerals.<br>
           <strong>Book 4: Geoeconomics, Ethics &amp; Spatial Legacy</strong> &mdash; Circular maker/breeder supply and non-clinical sensory infrastructure for schools, clinics, and workplaces.
@@ -297,12 +262,12 @@
       </div>
     </div>
 
-    <figure class="bam-pillars-visual" style="grid-column: 1 / -1; margin: 2rem 0 0; padding: 1.75rem; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; text-align: center;">
+    <figure class="bam-pillars-visual" style="grid-column: 1 / -1; margin: 2rem 0 0; padding: 1.75rem; background: var(--bg-panel, #131a24); border: 1px solid var(--border-color, #1c2530); border-radius: 16px; text-align: center;">
       <button
         type="button"
         id="openPillarsModal"
         aria-label="Expand The Four Pillars of B.A.M. infographic to full screen"
-        style="display: block; width: 100%; max-width: 960px; margin: 0 auto; padding: 0; border: 1px solid var(--border-bright); border-radius: 12px; background: transparent; cursor: zoom-in; overflow: hidden;"
+        style="display: block; width: 100%; max-width: 960px; margin: 0 auto; padding: 0; border: 1px solid var(--border-bright, #374151); border-radius: 12px; background: transparent; cursor: zoom-in; overflow: hidden;"
       >
         <img
           src="bam-four-pillars.png"
@@ -311,7 +276,7 @@
           style="width: 100%; height: auto; display: block;"
         >
       </button>
-      <figcaption style="margin-top: 1rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+      <figcaption style="margin-top: 1rem; color: var(--text-muted, #9ca3af); font-size: 0.92rem; line-height: 1.6;">
         <strong>Click image to enlarge &middot; The Four Pillars of B.A.M.&trade; &amp; Ecosystem Map:</strong> Connecting <em>You-Niverse &amp; Geoeconomy</em>, <em>Human &amp; Ecosystem</em>, <em>Things &amp; Economy</em>, and <em>Living Companions &amp; Objects</em> around playful curiosity and letting go without heavy guilt (non-clinical educational framework; CIPO Reg. TMA 1,251,262).
       </figcaption>
     </figure>
@@ -337,16 +302,16 @@
 
     <div class="senses-grid">
       <div class="sense group-header"><strong>Tactile, Thermal &amp; Proprioceptive Channels</strong></div>
-      <div class="sense"><strong>Thermoreception</strong><span>Cool natural stone vs. warm palm or room air</span></div>
-      <div class="sense"><strong>Mechanoreception</strong><span>Moss cushion, mineral grain, ceramic texture</span></div>
-      <div class="sense"><strong>Proprioception</strong><span>Posture &amp; physical desk boundary cues</span></div>
-      <div class="sense"><strong>Chronoception</strong><span>Slow living rhythms vs. rapid screen scrolling</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><strong>Thermoreception</strong><span>Cool natural stone vs. warm palm or room air</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/></svg><strong>Mechanoreception</strong><span>Moss cushion, mineral grain, ceramic texture</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg><strong>Proprioception</strong><span>Posture &amp; physical desk boundary cues</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><strong>Chronoception</strong><span>Slow living rhythms vs. rapid screen scrolling</span></div>
 
       <div class="sense group-header"><strong>Visual, Olfactory &amp; Acoustic Channels</strong></div>
-      <div class="sense"><strong>Fractal Visual Rest</strong><span>Organic foliage &amp; natural mineral patterns</span></div>
-      <div class="sense"><strong>Olfactory Geosmin</strong><span>Subtle earth &amp; damp moss cues in sealed setups</span></div>
-      <div class="sense"><strong>Acoustic Pacing</strong><span>Quiet rooms or gentle natural soundscapes</span></div>
-      <div class="sense"><strong>Circadian Daylight</strong><span>Natural light shifts across the workday</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><strong>Fractal Visual Rest</strong><span>Organic foliage &amp; natural mineral patterns</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg><strong>Olfactory Geosmin</strong><span>Subtle earth &amp; damp moss cues in sealed setups</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><strong>Acoustic Pacing</strong><span>Quiet rooms or gentle natural soundscapes</span></div>
+      <div class="sense"><svg class="sense-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg><strong>Circadian Daylight</strong><span>Natural light shifts across the workday</span></div>
     </div>
 
     <div class="senses-footnote">
@@ -364,35 +329,62 @@
 
     <div class="persona-grid">
       <div class="persona-card">
+        <div class="persona-top-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
         <span class="persona-tag">Ontario OTs &amp; Clinics</span>
         <h3>Clinical &amp; Wellness Practices</h3>
         <div class="persona-life">Private practices in Barrie, Simcoe County &amp; the GTA</div>
-        <div class="persona-section-label">Pain Point</div>
+        <div class="persona-section-label pain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Pain Point</span>
+        </div>
         <p class="persona-text">Tight session windows, extra software portals, and clients losing sensory grounding between visits.</p>
         <div class="persona-divider"></div>
-        <div class="persona-section-label">B.A.M.&trade; Solution</div>
+        <div class="persona-section-label fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>B.A.M.&trade; Solution</span>
+        </div>
         <p class="persona-text after">Printable <strong>Environmental Blueprints</strong>, <strong>Sterile Mode</strong> for sensitive spaces, zero extra charting, and a <strong>20% referral code</strong>.</p>
       </div>
 
       <div class="persona-card">
+        <div class="persona-top-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/></svg>
+        </div>
         <span class="persona-tag">Offices &amp; Workspaces</span>
         <h3>Teams &amp; Shared Desks</h3>
         <div class="persona-life">Hybrid offices, studios &amp; ESG-minded workplaces</div>
-        <div class="persona-section-label">Pain Point</div>
+        <div class="persona-section-label pain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Pain Point</span>
+        </div>
         <p class="persona-text">All-day screen drain, pet or allergy rules, and disposable plastic decor that clashes with sustainability goals.</p>
         <div class="persona-divider"></div>
-        <div class="persona-section-label">B.A.M.&trade; Solution</div>
+        <div class="persona-section-label fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>B.A.M.&trade; Solution</span>
+        </div>
         <p class="persona-text after">Natural, 0%-plastic Ontario anchors via <strong>$2,190 10-packs</strong>, <strong>$249/mo leasing</strong>, or <strong>$349 workshops</strong>.</p>
       </div>
 
       <div class="persona-card">
+        <div class="persona-top-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
         <span class="persona-tag">Homes, Condos &amp; Dorms</span>
         <h3>Individuals &amp; Everyday Desks</h3>
         <div class="persona-life">Remote workers, students &amp; small-space living</div>
-        <div class="persona-section-label">Pain Point</div>
+        <div class="persona-section-label pain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Pain Point</span>
+        </div>
         <p class="persona-text">Screen fatigue, strict lease or space limits, and guilt when life gets busy and routines slip.</p>
         <div class="persona-divider"></div>
-        <div class="persona-section-label">B.A.M.&trade; Solution</div>
+        <div class="persona-section-label fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>B.A.M.&trade; Solution</span>
+        </div>
         <p class="persona-text after"><strong>9-node matching</strong> across 42 plant, animal, and mineral biopods&mdash;from the <strong>$0 Forager Guide</strong> to low-guilt care.</p>
       </div>
     </div>
@@ -403,33 +395,33 @@
     <div class="section-header clay">Explore B.A.M.&trade;</div>
     <h2>Choose your starting point.</h2>
     <p class="section-lead">
-      Start with your personal Environmental Blueprint, explore the 2-year R&amp;D lab and 42 bio-domes, or review hardware, partner, and investor details.
+      Start with your personal Environmental Blueprint, explore hardware and refills, or review partner, maker, and investor details.
     </p>
 
     <div class="portal-grid">
       <a href="questionnaire/" class="portal-card">
         <div class="portal-icon">&#9672;</div>
         <h3>9-Node Blueprint Quiz</h3>
-        <p>Generate your printable 1-page Environmental Blueprint with Sterile Mode, Lifestyle Pace, Desk Sensory Gap Score, and optional Bammies™ R&amp;D preview.</p>
+        <p>Generate your printable 1-page Environmental Blueprint with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score.</p>
         <span class="portal-cta">Start Quiz &rarr;</span>
       </a>
-      <a href="bammies/" class="portal-card clay">
-        <div class="portal-icon">&#10022;</div>
-        <h3>R&amp;D Lab: Bammies™ &amp; 42 Bio-Domes</h3>
-        <p>Explore light-powered moss-rock and plant companions, silent &ldquo;heartbeat&rdquo; visuals, kid-friendly nature/stone facts, DIY studio packs, and the 42 bio-domes.</p>
-        <span class="portal-cta">Open R&amp;D Lab &rarr;</span>
-      </a>
-      <a href="products/" class="portal-card">
+      <a href="products/" class="portal-card clay">
         <div class="portal-icon">&#9673;</div>
         <h3>Products &amp; Refills</h3>
         <p>From the $0 Forager Window Jar&trade; Guide and $99 Zero-Bug Pilot to the $249 Pro Bio-Pod&trade; and seasonal refills.</p>
         <span class="portal-cta">View Tiers &rarr;</span>
       </a>
-      <a href="partners/" class="portal-card clay">
+      <a href="partners/" class="portal-card">
         <div class="portal-icon">&#9678;</div>
         <h3>Clinics, Offices &amp; Makers</h3>
-        <p>Ontario OT pilots, $2,190 Office 10-Packs, and circular Ontario maker/breeder onboarding.</p>
+        <p>Ontario OT pilots, 20% referral codes, $2,190 Office 10-Packs, and circular Ontario maker/breeder onboarding.</p>
         <span class="portal-cta">Partner Hub &rarr;</span>
+      </a>
+      <a href="investors/" class="portal-card clay">
+        <div class="portal-icon">&#10022;</div>
+        <h3>For Investors</h3>
+        <p>58% hardware / ~62% refill margins, $8,115 break-even, 3-year pro forma, Q3 Kill Gate, and CIPO Reg. TMA 1,251,262.</p>
+        <span class="portal-cta">Investor Briefing &rarr;</span>
       </a>
     </div>
   </section>
@@ -439,17 +431,17 @@
 <!-- LIGHTBOX MODAL FOR FOUR PILLARS INFOGRAPHIC -->
 <div
   id="pillarsLightbox"
-  class="bam-lightbox"
   role="dialog"
   aria-modal="true"
   aria-label="The Four Pillars of B.A.M. enlarged diagram"
+  style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(6, 9, 14, 0.92); padding: 1.5rem; align-items: center; justify-content: center;"
 >
-  <div class="bam-lightbox-card">
+  <div style="position: relative; max-width: 1100px; width: 100%; max-height: 92vh; overflow: auto; background: #131a24; border: 1px solid #374151; border-radius: 16px; padding: 1.25rem; text-align: center;">
     <button
       type="button"
       id="closePillarsModal"
-      class="bam-lightbox-close"
       aria-label="Close enlarged diagram"
+      style="position: sticky; top: 0; float: right; z-index: 2; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid #4b5563; background: #0a0d12; color: #f3f4f6; font-weight: 700; cursor: pointer;"
     >
       Close &times;
     </button>
@@ -461,7 +453,7 @@
   </div>
 </div>
 
-<!-- GLOBAL FOOTER -->
+<!-- GLOBAL FOOTER (LOCKED) -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -477,8 +469,8 @@
         <h5>Company</h5>
         <a href="about/">About BAM</a>
         <a href="products/">Products</a>
-        <a href="bammies/">R&amp;D Lab (Bammies™)</a>
         <a href="resources/">Resources</a>
+        <a href="bammies/">R&amp;D Lab (Bammies™)</a>
         <a href="impact/">Community Impact</a>
         <a href="faq/">FAQ</a>
       </div>
