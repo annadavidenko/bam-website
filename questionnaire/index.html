@@ -78,13 +78,17 @@
     .result-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.75rem;}
     .crisis-notice-box{margin-top:1.75rem;padding:1rem 1.25rem;background:rgba(255,255,255,.03);border-left:3px solid var(--accent-clay);border-radius:0 8px 8px 0;font-size:.86rem;color:var(--text-body);line-height:1.6;}
 
+    .scroll-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:46px;height:46px;border-radius:999px;border:1px solid var(--accent-bio,#10b981);background:rgba(19,26,36,.95);color:#ffffff;font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:998;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.45);}
+    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+    .scroll-top-btn:hover{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);transform:translateY(-2px);}
+
     @media(max-width:900px){
       .options-grid,.profile-meta-grid{grid-template-columns:1fr;}
       .quiz-container{padding:1.5rem;}
       .blueprint-table td:first-child{width:40%;}
     }
     @media print{
-      .nav,.nav-toggle,.back-link,.quiz-container,.result-actions,footer,#google_translate_element,.skip-link{display:none !important;}
+      .nav,.nav-toggle,.back-link,.quiz-container,.result-actions,.scroll-top-btn,footer,#google_translate_element,.skip-link{display:none !important;}
       body{background:#fff !important;color:#111 !important;}
       #result{display:block !important;border:1px solid #333 !important;background:#fff !important;color:#111 !important;margin-top:0 !important;}
       #result h2,#result p,.profile-meta-box span,.crisis-notice-box,.node-item,.blueprint-table td,.rnd-preview-box,.rnd-preview-box p{color:#111 !important;}
@@ -107,11 +111,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../bammies/">Bammies™ &amp; 42 Bio-Domes</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="./" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="./" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -120,18 +124,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">9-Node Ecosystem Blueprint &middot; Educational Diagnostic</div>
+    <div class="page-label">🧭 9-Node Environmental Blueprint Quiz &middot; Bio Primary, Techno Secondary</div>
     <h1>🌿 Find Your Living Biome Pod</h1>
     <p class="page-lead">
-      Cross-referencing your <strong>Care Bandwidth</strong>, <strong>Sensory Gap</strong>, <strong>Daylight Rhythm</strong>, and <strong>Attention Load</strong> across our 42-biopod framework and 5-Elements cues. Answer nine quick questions (plus an optional Bammies™ R&amp;D &amp; 42 Bio-Domes preview) to generate a printable 1-page blueprint&mdash;<strong>100% non-clinical and educational (&ldquo;teachers, not doctors&rdquo;)</strong>.
+      Designed for kids, families, educators, and grown-ups across our <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, and <strong>5 Elements</strong> (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles). Built around <strong>Bio Primary, Techno Secondary</strong> over our <strong>2-year R&amp;D &amp; 4-book runway</strong> (with HELIX launch mentorship), this quiz matches your <strong>Lifestyle Pace</strong>, <strong>Desk Sensory Gap Score</strong>, and <strong>Sterile Mode</strong> preference into a printable 1-page blueprint&mdash;<strong>100% non-clinical (&ldquo;teachers, not doctors&rdquo;)</strong>, prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.
     </p>
   </header>
 
   <div class="quiz-container">
     <div class="mode-toolbar">
       <div class="mode-toolbar-text">
-        <span class="opt-badge" aria-hidden="true">🫧</span>
-        <div><strong>Need a low-chore, enclosed setup?</strong> Switch to <strong>Sterile Environment Mode</strong> to pre-select a clean, enclosed, zero-open-fauna desk profile for sensitive or clinical-adjacent spaces.</div>
+        <span class="opt-badge" aria-hidden="true">🛡️</span>
+        <div><strong>Need a low-chore, enclosed setup?</strong> Switch to <strong>Sterile Environment Mode</strong> to pre-select a clean, enclosed, minimal-upkeep desk profile for sensitive spaces, classrooms, or clinics.</div>
       </div>
       <button type="button" id="sterileModeBtn" class="btn-mode" onclick="toggleSterileMode()">🛡️ Sterile Environment Mode</button>
     </div>
@@ -145,12 +149,12 @@
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="sterile" required>
-            <span class="opt-badge" aria-hidden="true">🧪</span>
-            <div class="option-text"><strong>Sterile / Sensitive Space</strong>Needs a clean, enclosed, low-maintenance setup with zero open soil or active fauna.</div>
+            <span class="opt-badge" aria-hidden="true">🛡️</span>
+            <div class="option-text"><strong>Sterile / Sensitive Space</strong>Needs a clean, enclosed, minimal-upkeep setup with zero open soil or active fauna.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="office">
-            <span class="opt-badge" aria-hidden="true">💼</span>
+            <span class="opt-badge" aria-hidden="true">🏢</span>
             <div class="option-text"><strong>Office or Shared Desk</strong>Needs to look calm, tidy, and practical for workdays without distracting colleagues.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
@@ -160,8 +164,8 @@
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="env" value="home">
-            <span class="opt-badge" aria-hidden="true">🏡</span>
-            <div class="option-text"><strong>Home or Personal Room</strong>A quiet personal space where you can explore sensory cues or living rhythms.</div>
+            <span class="opt-badge" aria-hidden="true">🌿</span>
+            <div class="option-text"><strong>Home, Kid Room or Study Desk</strong>A friendly space for kids, families, or individuals to explore sensory cues and living rhythms.</div>
           </label>
         </div>
       </div>
@@ -169,39 +173,39 @@
       <!-- Q2: LIVING & NON-LIVING FOCUS (Node 4) -->
       <div class="question-block">
         <div class="question-title"><span class="q-icon" aria-hidden="true">🌱</span> 2. Which living or non-living focus draws your curiosity? (Node 4)</div>
-        <span class="question-sub">Explores how you connect with plants, water/reptiles, insects, or stone across our 42-biopod library.</span>
+        <span class="question-sub">Explores Flora, Fauna, Insecta &amp; Micro-Fauna, or Mineralia across our 42 Bio-Domes / Biopods.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="flora" required>
             <span class="opt-badge" aria-hidden="true">🌿</span>
-            <div class="option-text"><strong>Plants &amp; Moss</strong>Hardy Canadian moss, terrarium greenery, and quiet botanical growth.</div>
+            <div class="option-text"><strong>Plants &amp; Moss (Flora)</strong>Hardy Canadian moss, terrarium greenery, and quiet botanical growth.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="fauna">
-            <span class="opt-badge" aria-hidden="true">🐢</span>
-            <div class="option-text"><strong>Aquatics &amp; Reptiles</strong>Observing water flow, aquatic life, or deliberate reptile movement.</div>
+            <span class="opt-badge" aria-hidden="true">🌊</span>
+            <div class="option-text"><strong>Aquatics &amp; Reptiles (Fauna)</strong>Observing water flow, aquatic life, or deliberate reptile movement.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="insecta">
-            <span class="opt-badge" aria-hidden="true">🪲</span>
-            <div class="option-text"><strong>Insects &amp; Micro-Fauna</strong>Observing springtails, micro-habitats, or tiny ecological cycles.</div>
+            <span class="opt-badge" aria-hidden="true">🔬</span>
+            <div class="option-text"><strong>Insects &amp; Micro-Fauna (Insecta)</strong>Observing springtails, micro-habitats, or tiny ecological cycles.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="kingdom" value="mineralia">
             <span class="opt-badge" aria-hidden="true">🪨</span>
-            <div class="option-text"><strong>Minerals &amp; Stone</strong>Tactile weight, cool stone, and grounded earth textures.</div>
+            <div class="option-text"><strong>Rocks &amp; Minerals (Mineralia)</strong>Tactile weight, cool stone, and grounded earth textures.</div>
           </label>
         </div>
       </div>
 
       <!-- Q3: SENSORY CHANNEL (33 Senses) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">✨</span> 3. Which everyday sensory cue feels most missing in your room?</div>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">✨</span> 3. Which everyday sensory cue feels most missing in your room? (33-Senses Lens)</div>
         <span class="question-sub">Screens lean heavily on flat glass; pick the physical cue you miss most.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="visual" required>
-            <span class="opt-badge" aria-hidden="true">👁️</span>
+            <span class="opt-badge" aria-hidden="true">✨</span>
             <div class="option-text"><strong>Sight &amp; Natural Motion</strong>Organic fractal shapes, greenery, or gentle motion away from flat glass.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
@@ -211,12 +215,12 @@
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="olfactory">
-            <span class="opt-badge" aria-hidden="true">🌧️</span>
+            <span class="opt-badge" aria-hidden="true">🌱</span>
             <div class="option-text"><strong>Scent &amp; Earthiness</strong>The grounding scent of damp moss and rain (<em>geosmin</em>).</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="sense" value="auditory">
-            <span class="opt-badge" aria-hidden="true">💧</span>
+            <span class="opt-badge" aria-hidden="true">🌊</span>
             <div class="option-text"><strong>Sound &amp; Pacing</strong>Soft background water cues or quiet, unhurried room atmosphere.</div>
           </label>
         </div>
@@ -224,8 +228,8 @@
 
       <!-- Q4: SEASON & ELEMENT RHYTHM (5 Elements) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">🌍</span> 4. Which seasonal &amp; elemental rhythm fits you best right now?</div>
-        <span class="question-sub">Pairs your seasonal/climate preference with our 5-Elements cues (Water, Fire/Light, Soil, Minerals, Air).</span>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">🧭</span> 4. Which seasonal &amp; elemental rhythm fits you best right now? (5 Elements)</div>
+        <span class="question-sub">Pairs your seasonal/climate preference with Water, Fire (daylight/thermal cues only&mdash;never open flame), Soil, Minerals, and Air.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="spring" required>
@@ -234,17 +238,17 @@
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="summer">
-            <span class="opt-badge" aria-hidden="true">☀️</span>
-            <div class="option-text"><strong>Summer (Fire / Daylight &amp; Warmth)</strong>Bright natural light cues, warmth, and active daytime energy.</div>
+            <span class="opt-badge" aria-hidden="true">✨</span>
+            <div class="option-text"><strong>Summer (Fire / Daylight &amp; Warmth)</strong>Bright natural light cues, gentle warmth, and active daytime energy.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="autumn">
-            <span class="opt-badge" aria-hidden="true">🍂</span>
+            <span class="opt-badge" aria-hidden="true">🪨</span>
             <div class="option-text"><strong>Autumn (Minerals &amp; Grounding)</strong>Crisp air, earthy tones, and steady, structured focus.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="season" value="winter">
-            <span class="opt-badge" aria-hidden="true">❄️</span>
+            <span class="opt-badge" aria-hidden="true">🌊</span>
             <div class="option-text"><strong>Winter (Water &amp; Stillness)</strong>Low-key stillness, indoor warmth, and simple low-chore routines.</div>
           </label>
         </div>
@@ -252,22 +256,22 @@
 
       <!-- Q5: CARE BANDWIDTH (Lifestyle Pace) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">⏳</span> 5. What is your realistic weekly care bandwidth?</div>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">🧭</span> 5. What is your realistic weekly care bandwidth? (Lifestyle Pace)</div>
         <span class="question-sub">Determines your Lifestyle Pace so your anchor never becomes another chore or source of guilt.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="zero" required>
-            <span class="opt-badge" aria-hidden="true">⚡</span>
-            <div class="option-text"><strong>Zero Chore</strong>I need a sealed or minimal-upkeep anchor that thrives even during busy weeks.</div>
+            <span class="opt-badge" aria-hidden="true">🪨</span>
+            <div class="option-text"><strong>Minimal / Low-Chore</strong>I need a low-upkeep, low-guilt anchor that stays steady even during busy weeks.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="weekly">
-            <span class="opt-badge" aria-hidden="true">💧</span>
+            <span class="opt-badge" aria-hidden="true">🌿</span>
             <div class="option-text"><strong>~5 Minutes / Week</strong>A quick weekly misting and visual check fits naturally into my schedule.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="care" value="daily">
-            <span class="opt-badge" aria-hidden="true">🪴</span>
+            <span class="opt-badge" aria-hidden="true">🌱</span>
             <div class="option-text"><strong>Hands-On Daily Ritual</strong>I enjoy daily observation, tending, and learning living-system rhythms.</div>
           </label>
         </div>
@@ -275,45 +279,45 @@
 
       <!-- Q6: MAKER ECONOMY (Node 3) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">🏺</span> 6. How would you like to source or build your setup? (Node 3: Maker Economy)</div>
-        <span class="question-sub">Supports circular materials, Ontario makers/creators, or a free DIY starting point.</span>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">♻️</span> 6. How would you like to source or build your setup? (Node 3: Maker Economy)</div>
+        <span class="question-sub">Prioritizes natural materials, avoids unnecessary plastic, tests components honestly, and supports circular Ontario makers or $0 freebies.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="economy" value="circular" required>
             <span class="opt-badge" aria-hidden="true">♻️</span>
-            <div class="option-text"><strong>Upcycled &amp; Maker-Crafted</strong>Repurposed glass, Ontario ceramics, and local maker craft.</div>
+            <div class="option-text"><strong>Natural &amp; Maker-Crafted</strong>Local Ontario ceramics, glass, natural stone, and tested components.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="economy" value="structured">
-            <span class="opt-badge" aria-hidden="true">📦</span>
+            <span class="opt-badge" aria-hidden="true">🏢</span>
             <div class="option-text"><strong>Ready-to-Deploy Kit / Pack</strong>Turnkey hardware for a desk, clinic, or office rollout.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="economy" value="diy">
-            <span class="opt-badge" aria-hidden="true">🫙</span>
-            <div class="option-text"><strong>$0 Forager Guide (DIY)</strong>Start free with a guide and household jar at your own pace.</div>
+            <span class="opt-badge" aria-hidden="true">🌱</span>
+            <div class="option-text"><strong>$0 Forager Guide &amp; Freebies (DIY)</strong>Start free with a guide, starter freebie, and household jar at your own pace.</div>
           </label>
         </div>
       </div>
 
       <!-- Q7: CHRONOBIOLOGY (Node 5) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">🌅</span> 7. When does your daily energy dip hardest? (Node 5: Daylight Rhythm)</div>
-        <span class="question-sub">Natural light and visual cues help anchor your daily desk cadence around predictable energy dips.</span>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">✨</span> 7. When does your daily energy dip hardest? (Node 5: Daylight Rhythm)</div>
+        <span class="question-sub">Natural daylight and visual cues help anchor your daily desk cadence around predictable energy dips.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="chrono" value="morning" required>
-            <span class="opt-badge" aria-hidden="true">🌄</span>
+            <span class="opt-badge" aria-hidden="true">🌱</span>
             <div class="option-text"><strong>Morning Fog</strong>Slow start to the day; I benefit from bright daylight cues and crisp visual contrast.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="chrono" value="afternoon">
-            <span class="opt-badge" aria-hidden="true">🌤️</span>
-            <div class="option-text"><strong>Afternoon Slump (Around 3 PM)</strong>Mid-day screen wall; I need a 60-second visual and tactile desk reset.</div>
+            <span class="opt-badge" aria-hidden="true">✨</span>
+            <div class="option-text"><strong>Afternoon Slump (Around 3 PM)</strong>Mid-day screen wall; I need a short visual and tactile desk reset.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="chrono" value="night">
-            <span class="opt-badge" aria-hidden="true">🌙</span>
+            <span class="opt-badge" aria-hidden="true">🧭</span>
             <div class="option-text"><strong>Wired in the Evening</strong>Hard to unplug after hours; I need a quiet, low-glare wind-down cue.</div>
           </label>
         </div>
@@ -321,22 +325,22 @@
 
       <!-- Q8: ATTENTIONAL RESTORATION (Node 6) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">🧠</span> 8. What kind of mental fatigue hits you most? (Node 6: Soft Fascination)</div>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">🔬</span> 8. What kind of mental fatigue hits you most? (Node 6: Soft Fascination)</div>
         <span class="question-sub">Different desk demands drain attention differently; &ldquo;soft fascination&rdquo; gives focused effort a rest.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="fatigue" value="decision" required>
-            <span class="opt-badge" aria-hidden="true">🧭</span>
+            <span class="opt-badge" aria-hidden="true">🪨</span>
             <div class="option-text"><strong>Decision Fatigue</strong>Too many choices all day; I need clean, minimalist visual simplicity.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="fatigue" value="task">
-            <span class="opt-badge" aria-hidden="true">💻</span>
-            <div class="option-text"><strong>Task &amp; Screen Fatigue</strong>Hours on spreadsheets, code, or documents; I need gentle organic motion.</div>
+            <span class="opt-badge" aria-hidden="true">🌿</span>
+            <div class="option-text"><strong>Task &amp; Screen Fatigue</strong>Hours on screens, schoolwork, or documents; I need gentle organic motion.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="fatigue" value="social">
-            <span class="opt-badge" aria-hidden="true">💬</span>
+            <span class="opt-badge" aria-hidden="true">🩺</span>
             <div class="option-text"><strong>People &amp; Meeting Fatigue</strong>Back-to-back calls or clients; I need a quiet, grounded physical anchor.</div>
           </label>
         </div>
@@ -344,17 +348,17 @@
 
       <!-- Q9: SENSORY THRESHOLD (Node 7) -->
       <div class="question-block">
-        <div class="question-title"><span class="q-icon" aria-hidden="true">🎛️</span> 9. How do you respond to a busy, high-input room? (Node 7: Sensory Density)</div>
+        <div class="question-title"><span class="q-icon" aria-hidden="true">🧭</span> 9. How do you respond to a busy, high-input room? (Node 7: Sensory Density)</div>
         <span class="question-sub">Calibrates the visual complexity of your pod to match your natural sensory threshold.</span>
         <div class="options-grid">
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="processing" value="low_input" required>
-            <span class="opt-badge" aria-hidden="true">🤫</span>
+            <span class="opt-badge" aria-hidden="true">🪨</span>
             <div class="option-text"><strong>Low-Stimulus Preference</strong>Busy rooms drain me fast; I prefer calm, enclosed, predictable setups.</div>
           </label>
           <label class="option-label" onclick="selectOption(this)">
             <input type="radio" name="processing" value="high_input">
-            <span class="opt-badge" aria-hidden="true">🔍</span>
+            <span class="opt-badge" aria-hidden="true">✨</span>
             <div class="option-text"><strong>High-Interest Observer</strong>Static objects bore me; I stay engaged with living movement and ecological detail.</div>
           </label>
         </div>
@@ -362,21 +366,21 @@
 
       <!-- Q10: BAMMIES R&D & 42 BIO-DOMES PREFERENCE -->
       <fieldset class="bam-quiz-extra">
-        <legend>🌱 Optional: Affirmation Bammies™ R&amp;D &amp; 42 Bio-Domes Preview</legend>
+        <legend>✨ Optional: Bammies™ &amp; Freebies (2-Year R&amp;D) &amp; 42 Bio-Domes Preview</legend>
         <p class="bam-quiz-note">
-          Processed locally in your browser with zero biometric data stored (PIPEDA-aligned). Living animals (such as reptiles, fish, or pets) are not recommended through the quiz for client setups.
+          Processed locally in your browser under PIPEDA zero-biometric privacy (zero names, faces, or health records stored). Living animals are not recommended through the quiz for client setups.
         </p>
         <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
           <input type="checkbox" id="optInBammiesRnd" name="optInBammiesRnd" value="yes" style="margin-top:4px;accent-color:var(--accent-bio);">
-          <span>Include Affirmation Bammies™ (moss-rock eyes / living plant quotes / silent visual &ldquo;heartbeat&rdquo; R&amp;D &amp; DIY studio freebies/packs) and 42 Bio-Domes notes on my summary.</span>
+          <span>Include Affirmation Bammies™ (light-powered moss-rock &amp; plant R&amp;D concepts, optional soft sound or silent visual &ldquo;heartbeat&rdquo; pulse, $0 starter freebie + creator/theme packs) and 42 Bio-Domes notes on my summary.</span>
         </label>
         <div id="bammiesTrackWrap" style="display:none;margin-top:16px;">
-          <label for="bammiesTrackSelect" style="display:block;margin-bottom:8px;font-weight:600;color:var(--text-main);">Which Bammies™ R&amp;D style &amp; bio-dome path interests you most?</label>
+          <label for="bammiesTrackSelect" style="display:block;margin-bottom:8px;font-weight:600;color:var(--text-main);">Which Bammies™ &amp; Freebies R&amp;D style or 42 Bio-Domes path interests you most?</label>
           <select id="bammiesTrackSelect" name="bammiesTrackSelect" style="width:100%;padding:12px;border-radius:8px;background:#0a0d12;border:1px solid var(--border-bright);color:#fff;font-family:inherit;">
             <option value="moss-rock-eyes">🪨 Moss-Rock Bammie (Eyes Only · Light-Powered / Low-Fuss)</option>
             <option value="plant-eyes-quotes">🌱 Living Plant Bammie (Eyes + Affirmation Quotes · Grow/Sun Light)</option>
-            <option value="heartbeat-studio">💓 Silent &ldquo;Heartbeat&rdquo; + Custom Eyes/Quotes Studio ($0 Freebie / Creator Packs)</option>
-            <option value="biopods-42">🌐 Explore 42 Bio-Domes (Flora, Mineralia, Micro-Fauna, Nano-Aquatic)</option>
+            <option value="heartbeat-studio">✨ Silent &ldquo;Heartbeat&rdquo; + Custom Eyes/Quotes Studio ($0 Freebie / Creator Packs)</option>
+            <option value="biopods-42">🌿 Explore 42 Bio-Domes / Biopods (Flora, Mineralia, Insecta &amp; Micro-Fauna, Fauna)</option>
           </select>
         </div>
       </fieldset>
@@ -428,7 +432,7 @@
           <span id="node2"></span>
         </div>
         <div class="node-item">
-          <strong>🏺 Node 3: Things &amp; Maker Economy</strong>
+          <strong>♻️ Node 3: Things &amp; Maker Economy</strong>
           <span id="node3"></span>
         </div>
         <div class="node-item">
@@ -436,14 +440,14 @@
           <span id="node4"></span>
         </div>
         <div class="node-item" style="border-top:1px solid var(--border-bright); padding-top:1rem; margin-top:1rem;">
-          <strong>♻️ Node 5: The Smart Economy (Bio &gt; Techno)</strong>
+          <strong>🌱 Node 5: The Smart Economy (Bio Primary, Techno Secondary)</strong>
           <span id="node5"></span>
         </div>
       </div>
 
       <div class="result-actions">
         <a id="primaryTierLink" href="../products/" class="btn btn-primary">Explore Matched Option &rarr;</a>
-        <a href="../bammies/" class="btn btn-ghost">🌱 Explore 42 Bio-Domes &amp; Bammies™ (R&amp;D)</a>
+        <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies (2-Year R&amp;D)</a>
         <button type="button" onclick="window.print()" class="btn btn-ghost">🖨️ Print / Save Blueprint</button>
         <button type="button" onclick="resetQuiz()" class="btn btn-ghost">🔄 Start Over</button>
       </div>
@@ -455,6 +459,8 @@
   </div>
 </div>
 
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
 <!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
@@ -464,14 +470,14 @@
           <img src="../2bam.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
-        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
       </div>
 
       <div class="footer-col">
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/">Bammies™ &amp; 42 Bio-Domes</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
@@ -479,10 +485,10 @@
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="./">5-Elements Quiz</a>
+        <a href="./">9-Node Blueprint Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -503,7 +509,7 @@
         <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Wash hands after handling soil or living moss. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
@@ -517,6 +523,25 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
 <script type="text/javascript">
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
@@ -526,7 +551,7 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <script src="../script.js"></script>
 
 <script>
@@ -535,19 +560,19 @@ function googleTranslateElementInit() {
   const bammiesTrackCopy = {
     'moss-rock-eyes': {
       title: '🪨 Moss-Rock Bammie (Eyes Only · Light-Powered)',
-      detail: 'Pairs smooth natural stone and moss with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (no disposable batteries needed), plus kid-friendly geology & moss facts.'
+      detail: 'Pairs smooth natural stone and moss with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor, plus kid-friendly rock, moss, and sensory facts.'
     },
     'plant-eyes-quotes': {
       title: '🌱 Living Plant Bammie (Eyes + Affirmation Quotes)',
-      detail: 'Combines a compact living plant/moss vessel with a low-power screen displaying eyes, gentle affirmations, water/light nudges, and botany/ecosystem facts under grow or window light.'
+      detail: 'Combines a compact living plant/moss vessel with a low-power display showing eyes, gentle affirmations, water/light nudges, and plant/ecosystem facts under grow or window light.'
     },
     'heartbeat-studio': {
-      title: '💓 Silent "Heartbeat" + Custom Eyes/Quotes Studio',
-      detail: 'Explores a calm silent visual "heartbeat"/pulse when audio is off or in still stretches, plus customizable eyes and messages via a $0 Starter Freebie and optional themed/creator packs.'
+      title: '✨ Silent "Heartbeat" + Custom Eyes/Quotes Studio',
+      detail: 'Explores an optional soft sound or silent visual "heartbeat"/pulse in quiet stretches, plus customizable eyes and messages via a $0 Starter Freebie and optional creator/theme packs.'
     },
     'biopods-42': {
-      title: '🌐 42 Bio-Domes Taxonomy (Flora, Mineralia, Micro-Fauna, Nano-Aquatic)',
-      detail: 'Maps your space and care bandwidth across all four 42-biopod groups while keeping non-clinical boundaries and low-chore/mineral alternatives clear.'
+      title: '🌿 42 Bio-Domes / Biopods Taxonomy (Flora, Mineralia, Insecta & Micro-Fauna, Fauna)',
+      detail: 'Maps your space and care bandwidth across all 42 Bio-Domes / Biopods and 33 Senses while keeping non-clinical boundaries and low-chore/mineral alternatives clear.'
     }
   };
 
@@ -655,11 +680,11 @@ function googleTranslateElementInit() {
     // 1. LIFESTYLE PACE
     let lifestylePace = "";
     if (care === "zero" || env === "sterile") {
-      lifestylePace = "⚡ The Frictionless Minimalist — You need a zero-chore, zero-guilt anchor that stays steady even when your schedule goes into overdrive.";
+      lifestylePace = "🪨 The Frictionless Minimalist — You need a low-chore, low-guilt anchor that stays steady even when your schedule goes into overdrive.";
     } else if (care === "weekly") {
-      lifestylePace = "💧 The Rhythmic Observer — You thrive with a predictable ~5-minute weekly reset that mirrors your own need for a screen break.";
+      lifestylePace = "🌿 The Rhythmic Observer — You thrive with a predictable ~5-minute weekly reset that mirrors your own need for a screen break.";
     } else {
-      lifestylePace = "🪴 The Active Steward — You enjoy a hands-on daily ritual that pulls focus away from screens and into tangible observation.";
+      lifestylePace = "🌱 The Active Steward — You enjoy a hands-on daily ritual that pulls focus away from screens and into tangible observation.";
     }
 
     // 2. WHAT YOU ARE MISSING & WHY IT WORKS
@@ -669,28 +694,28 @@ function googleTranslateElementInit() {
       missingFocus = "🪨 Mechanoreception & Thermoreception (Tactile & Temperature Grounding)";
       whyItWorks = "Because your day lacks physical texture and temperature contrast, this setup pairs cool mineral stone with tactile surfaces to interrupt the flat feedback loop of a keyboard and glass screen.";
     } else if (sense === "visual") {
-      missingFocus = "👁️ Visual Soft Fascination & Depth Perception (Eye-Muscle Rest)";
+      missingFocus = "✨ Visual Soft Fascination & Depth Perception (Eye-Muscle Rest)";
       whyItWorks = "Because straight digital lines and close-up glare fatigue your eyes, organic fractal geometry and gentle natural motion allow visual focus to soften and rest.";
     } else if (sense === "olfactory") {
-      missingFocus = "🌧️ Natural Earth & Damp-Moss Cues (Geosmin Familiarity)";
+      missingFocus = "🌱 Natural Earth & Damp-Moss Cues (Geosmin Familiarity)";
       whyItWorks = "Indoor air rarely carries natural earth signals; subtle damp-moss and soil cues (geosmin) bring a familiar outdoor sensory anchor straight to your desk.";
     } else {
-      missingFocus = "💧 Natural Acoustic Pacing & Quiet Room Rhythm";
+      missingFocus = "🌊 Natural Acoustic Pacing & Quiet Room Rhythm";
       whyItWorks = "Repetitive office or device noise fragments attention; gentle water movement or quiet environmental pacing softens harsh room transitions.";
     }
 
     const seasonMap = {
       spring: "🌱 Spring Rhythm (Air & Renewal · Cool-to-Mild Cues)",
-      summer: "☀️ Summer Rhythm (Fire / Daylight & Warmth · Active Cues)",
-      autumn: "🍂 Autumn Rhythm (Minerals & Grounding · Crisp Structure)",
-      winter: "❄️ Winter Rhythm (Water & Stillness · Low-Chore Calm)"
+      summer: "✨ Summer Rhythm (Fire / Daylight & Warmth · Natural Daylight & Gentle Thermal Cues Only)",
+      autumn: "🪨 Autumn Rhythm (Minerals & Grounding · Crisp Structure)",
+      winter: "🌊 Winter Rhythm (Water & Stillness · Low-Chore Calm)"
     };
 
     const senseMap = {
-      visual: "👁️ Sight & Natural Motion (Soft fascination away from flat screens)",
+      visual: "✨ Sight & Natural Motion (Soft fascination away from flat screens)",
       tactile: "🪨 Touch & Temperature (Cool stone, smooth glass, and natural texture)",
-      olfactory: "🌧️ Scent & Earthiness (Subtle damp-moss / geosmin cues where appropriate)",
-      auditory: "💧 Sound & Pacing (Calm water cues or quiet, unhurried desk rhythm)"
+      olfactory: "🌱 Scent & Earthiness (Subtle damp-moss / geosmin cues where appropriate)",
+      auditory: "🌊 Sound & Pacing (Calm water cues or quiet, unhurried desk rhythm)"
     };
 
     // 3. MATCHED BIOPOD & COMMERCIAL TIER
@@ -700,9 +725,9 @@ function googleTranslateElementInit() {
     let link = "../products/";
 
     if (economy === "diy") {
-      podName = "The $0 Forager Window Jar™";
-      tierText = "Free Guide · DIY Entry ($0 CAD)";
-      summary = "You prefer starting free and hands-on. Our <strong>$0 Forager Window Jar&trade; Guide</strong> shows how to assemble a simple jar setup with household and local natural materials while keeping expectations realistic and low-pressure.";
+      podName = "The $0 Forager Window Jar™ & Freebies Guide";
+      tierText = "Free Guide & Freebies · DIY Entry ($0 CAD)";
+      summary = "You prefer starting free and hands-on. Our <strong>$0 Forager Window Jar&trade; Guide</strong> and <a href='../bammies/'>Bammies™ &amp; Freebies</a> starter options show how to assemble a simple jar setup with household and natural materials while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.";
       link = "../resources/";
     } else if (env === "sterile" || care === "zero") {
       podName = "The Sterile Mineral & Moss Anchor";
@@ -712,17 +737,17 @@ function googleTranslateElementInit() {
     } else if (env === "office") {
       podName = "The Desk-as-a-Service Office 10-Pack";
       tierText = "B2B Workspace · $2,190 CAD or $249/mo Lease";
-      summary = "For shared or boutique office desks, a tidy, low-plastic anchor designed to avoid unnecessary plastic creates calm physical cues at work without adding clutter or screen noise.";
+      summary = "For shared or boutique office desks, a tidy, low-plastic anchor designed to avoid unnecessary plastic and test materials honestly creates calm physical cues at work without adding clutter or screen noise.";
       link = "../partners/#offices";
     } else if (kingdom === "fauna") {
       podName = "The Hydro-Dynamic Flow Anchor™ (Nano-Aquatic)";
       tierText = "Tier 3 · Advanced Living System ($249+)";
-      summary = "Your interest in aquatics connects to our <strong>Hydro-Dynamic Flow Anchor&trade;</strong> within the 42-biopod framework, pairing gentle water motion and sensory observation with clear care and space responsibilities.";
+      summary = "Your interest in aquatics connects to our <strong>Hydro-Dynamic Flow Anchor&trade;</strong> within the 42 Bio-Domes / Biopods taxonomy, pairing gentle water motion and sensory observation with clear care and space responsibilities.";
       link = "../products/";
     } else if (kingdom === "insecta") {
       podName = "The Chronoception Focus Module™ (Micro-Habitat)";
       tierText = "Tier 2 · Bioactive Observation ($249 CAD)";
-      summary = "Drawn to micro-fauna, this setup highlights small-scale ecological cycles and unhurried observation across our 42-biopod library.";
+      summary = "Drawn to micro-fauna and insects, this setup highlights small-scale ecological cycles and unhurried observation across our 42 Bio-Domes / Biopods.";
       link = "../products/";
     } else if (kingdom === "mineralia") {
       podName = "The LithoPod™ Mineral & Cool-Stone Anchor";
@@ -732,7 +757,7 @@ function googleTranslateElementInit() {
     } else {
       podName = "The Anchored Biome Pod™ (Mossarium)";
       tierText = "Tier 2 · Clinic / Pro Bio-Pod™ ($249 CAD)";
-      summary = "This path combines hardy Canadian moss with simple weekly care, supported by a self-cleaning <em>Bouncy Bobby</em> bio-loop (or a low-chore option) to target sensory grounding.";
+      summary = "This path combines hardy Canadian moss with simple weekly care, supported by a clean bio-loop (or a low-chore option) to target sensory grounding.";
       link = env === "clinic" ? "../evidence-base/" : "../products/";
     }
 
@@ -746,7 +771,7 @@ function googleTranslateElementInit() {
     if (gapScore > 100) gapScore = 100;
 
     let cadence = "5 minutes daily (two 2.5-minute screen pauses)";
-    if (care === "zero" || env === "sterile") cadence = "60 seconds, 3 times a week (zero-chore touch/visual reset)";
+    if (care === "zero" || env === "sterile") cadence = "60 seconds, 3 times a week (low-chore touch/visual reset)";
     if (care === "daily") cadence = "10–15 minutes daily (observation + light tending ritual)";
 
     let timing = "Morning Window (7 AM – 10 AM): Place near natural daylight cues to start the workday grounded.";
@@ -758,9 +783,9 @@ function googleTranslateElementInit() {
       : "High-Interest Density: Layered natural textures, living growth, or ecological motion to hold curiosity.";
 
     const fatigueLabels = {
-      decision: "🧭 Decision Fatigue → Minimalist visual clarity (fewer competing choices)",
-      task: "💻 Task & Screen Fatigue → Organic soft fascination (resting directed focus)",
-      social: "💬 People & Meeting Fatigue → Quiet, non-demanding physical presence"
+      decision: "🪨 Decision Fatigue → Minimalist visual clarity (fewer competing choices)",
+      task: "🌿 Task & Screen Fatigue → Organic soft fascination (resting directed focus)",
+      social: "🩺 People & Meeting Fatigue → Quiet, non-demanding physical presence"
     };
 
     blueprintContainer.innerHTML = `
@@ -775,7 +800,7 @@ function googleTranslateElementInit() {
         </div>
         <table class="blueprint-table">
           <tr>
-            <td>🎛️ Sensory Threshold:</td>
+            <td>🧭 Sensory Threshold:</td>
             <td>${processing === 'low_input' ? 'Low-Stimulus Preference (Calm, enclosed)' : 'High-Interest Observer (Engaged by living detail)'}</td>
           </tr>
           <tr>
@@ -783,7 +808,7 @@ function googleTranslateElementInit() {
             <td>${cadence}</td>
           </tr>
           <tr>
-            <td>🌅 Daylight &amp; Energy Timing:</td>
+            <td>✨ Daylight &amp; Energy Timing:</td>
             <td>${timing}</td>
           </tr>
           <tr>
@@ -791,7 +816,7 @@ function googleTranslateElementInit() {
             <td>${density}</td>
           </tr>
           <tr>
-            <td>🧠 Attention Restoration Focus:</td>
+            <td>🔬 Attention Restoration Focus:</td>
             <td>${fatigueLabels[fatigue]}</td>
           </tr>
         </table>
@@ -803,11 +828,11 @@ function googleTranslateElementInit() {
       const trackInfo = bammiesTrackCopy[selectedTrack];
       bammiesResultContainer.innerHTML = `
         <div class="rnd-preview-box">
-          <h4>🌱 Affirmation Bammies™ R&amp;D &amp; 42 Bio-Domes Preview</h4>
+          <h4>✨ Bammies™ &amp; Freebies (2-Year R&amp;D) &amp; 42 Bio-Domes Preview</h4>
           <p><strong>Selected R&amp;D Path:</strong> ${trackInfo.title}</p>
           <p>${trackInfo.detail}</p>
-          <p><strong>Est. Bench Prototype Parts (2-Year R&amp;D):</strong> $39–$65 CAD (ceramic/stone $12–$18, moss/plant $5–$8, mini eyes/e-ink $14–$27, solar/moisture $8–$12; excludes labour &amp; commercial scaling). <a href="../bammies/">View Full Bammies™ &amp; 42 Bio-Domes Page &rarr;</a></p>
-          <p style="font-size:0.82rem;color:var(--text-muted);">Zero biometric data stored locally; living animals are not recommended through the quiz for client setups; non-clinical educational R&amp;D only.</p>
+          <p><strong>Est. Bench Prototype Parts (2-Year R&amp;D):</strong> $39–$65 CAD (ceramic/stone $12–$18, moss/plant $5–$8, mini eyes/display $14–$27, solar/moisture $8–$12; excludes labour &amp; commercial scaling). <a href="../bammies/">View Full Bammies™ &amp; Freebies Page &rarr;</a></p>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Zero biometric data stored locally (PIPEDA); living animals are not recommended through the quiz for client setups; non-clinical educational R&amp;D only.</p>
         </div>
       `;
     } else {
@@ -821,30 +846,30 @@ function googleTranslateElementInit() {
       ? "Suited for private Ontario OT or wellness spaces looking for a zero-admin, non-clinical sensory anchor between tasks."
       : env === "office"
       ? "Connects desk-level sensory calm with scalable workspace rollouts and circular Ontario supply."
-      : "Connects your personal desk or room with calm, screen-free routines and a broader geoeconomic perspective.";
+      : "Connects a personal desk, kid's study space, or home room with calm, screen-free routines and a circular geoeconomic perspective.";
 
     node2.innerText = `Your responses highlight a gap in ${missingFocus}. Introducing ${podName} with ${seasonMap[season]} brings tangible physical cues into your room—supporting playful curiosity and letting go without guilt when conditions shift.`;
 
     node3.innerText = economy === "diy"
-      ? "Starts with free educational guidance and everyday household materials before investing in maker-built hardware."
+      ? "Starts with free educational guidance, Bammies™ & Freebies starter items, and everyday household materials while avoiding unnecessary plastic and testing components honestly."
       : economy === "structured"
       ? "Uses clear, repeatable tiers ($99 pilot, $249 pro pod, $2,190 office 10-pack / $249/mo lease, plus $29–$59 seasonal refills) fulfilled locally in Ontario."
-      : "Supports circular reuse, upcycled glass, Ontario ceramics, and independent makers moving practical goods into real spaces.";
+      : "Supports circular reuse, Ontario ceramics, glass, natural stone, and local makers moving practical goods into real spaces.";
 
     node4.innerText = kingdom === "mineralia"
       ? "Highlights the quiet weight and coolness of stone and vessels as steady everyday anchors."
       : kingdom === "flora"
       ? "Uses hardy moss and plant life as grounded reminders of growth and natural cycles without clinical claims."
-      : "Frames aquatic, reptile, or insect observation as a thoughtful study of living systems, care boundaries, and sensory awareness.";
+      : "Frames aquatic, reptile, or insect observation across our 42 Bio-Domes / Biopods as a thoughtful study of living systems, care boundaries, and sensory awareness.";
 
     if (kingdom === "fauna") {
-      node5.innerText = "By exploring an aquatic or reptile setup, you connect with responsible Ontario breeders and specialty shops—repurposing traditional hobbyist expertise into structured, educational living-system design.";
+      node5.innerText = "By exploring an aquatic or reptile setup, you connect with vetted Ontario breeders and specialty partners—repurposing traditional expertise into structured, educational living-system design.";
     } else if (kingdom === "insecta") {
-      node5.innerText = "By choosing a micro-fauna setup, you support local Canadian springtail and micro-habitat breeders—turning small-scale ecology into low-chore, circular sensory design.";
+      node5.innerText = "By choosing a micro-fauna or insect setup, you support local Canadian growers and breeders—turning small-scale ecology into low-chore, circular sensory design.";
     } else if (kingdom === "mineralia") {
       node5.innerText = "By choosing a mineral setup, you support local rock/mineral suppliers and Ontario ceramicists—giving non-living natural materials an intentional, grounding role in everyday spaces.";
     } else {
-      node5.innerText = "By choosing a flora setup, you support Ontario moss growers, nurseries, and ceramicists—repurposing local horticulture into a circular, Bio-First sensory supply chain.";
+      node5.innerText = "By choosing a flora setup, you support Ontario moss growers, nurseries, and ceramicists—repurposing local horticulture into a circular Bio Primary, Techno Secondary supply chain.";
     }
 
     // INJECT INTO DOM
