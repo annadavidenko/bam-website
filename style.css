@@ -363,6 +363,24 @@ footer{background:var(--bg-panel);padding:4rem 0 2.5rem;border-top:1px solid var
   top: 1rem;
 }
 
+/* --- BAMMIES R&D & 42 BIO-DOMES STYLES --- */
+.bam-section { background-color: #0a0d12; color: #f3f4f6; padding: 40px 20px; max-width: 1080px; margin: 0 auto; font-family: system-ui, -apple-system, sans-serif; }
+.bam-tag { display: inline-block; color: #10b981; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 8px; text-transform: uppercase; }
+.bam-section h1 { color: #ffffff; font-size: 2.2rem; margin: 0 0 10px; font-weight: 800; }
+.bam-sub { color: #cbd5e1; max-width: 760px; line-height: 1.6; margin: 0 0 24px; font-size: 1.05rem; }
+.bam-media-slots { display: grid; gap: 14px; margin-bottom: 24px; }
+.bam-img-placeholder { background: #131a24; border: 1px dashed #d4a574; border-radius: 10px; padding: 20px; color: #e2e8f0; font-size: 0.95rem; text-align: center; line-height: 1.5; }
+.bam-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.bam-card { background: #131a24; border: 1px solid rgba(212, 165, 116, 0.25); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+.bam-card h2 { color: #d4a574; font-size: 1.2rem; margin: 0 0 12px; }
+.bam-card p, .bam-card li { color: #e2e8f0; line-height: 1.6; font-size: 0.95rem; }
+.bam-card ul { margin: 8px 0 0; padding-left: 20px; }
+.bam-card li strong { color: #10b981; }
+.bam-quiz-extra { background: #131a24; border: 1px solid #c8765a; border-radius: 10px; padding: 16px; margin: 18px 0; color: #f3f4f6; }
+.bam-quiz-extra legend { color: #c8765a; font-weight: 700; padding: 0 6px; font-size: 1.1rem; }
+.bam-quiz-note { font-size: 0.88rem; color: #cbd5e1; margin: 6px 0 12px; }
+.bam-disclaimer { border-top: 1px solid rgba(255, 255, 255, 0.14); margin-top: 32px; padding-top: 16px; font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+
 /* =========================================
    GOOGLE TRANSLATE WIDGET
    ========================================= */
