@@ -71,6 +71,41 @@
       font-size: 0.88rem;
       color: var(--text-body);
     }
+    .bammies-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .bammies-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bam-btn-primary {
+      background: linear-gradient(135deg, var(--accent-clay), var(--accent-bio));
+      color: #ffffff;
+    }
+    .bam-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px var(--accent-bio-glow);
+    }
+    .bam-btn-ghost {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border-color: var(--border-bright) !important;
+    }
+    .bam-btn-ghost:hover {
+      border-color: var(--accent-bio) !important;
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
@@ -106,7 +141,7 @@
       <span class="status-badge">2-Year R&amp;D Concept &middot; Bio Primary, Techno Secondary</span>
       <h1>Affirmation Bammies™ &amp; <span class="gradient">42 Bio-Domes</span></h1>
       <p class="hero-lead">
-        Light-powered living moss, stone companions, and 42 structured bio-dome / biopod archetypes&mdash;using technology to advance biology without disposable batteries or heavy care guilt.
+        Light-powered living moss, stone companions, and 42 structured bio-dome / biopod archetypes&mdash;using technology to advance biology while avoiding unnecessary plastic, repurposing existing components, and testing materials honestly.
       </p>
     </header>
 
@@ -126,7 +161,7 @@
     <div class="bammies-grid">
       <article class="bammies-panel">
         <h2>Moss-Rock Bammie (Eyes Only)</h2>
-        <p>Smooth natural stone and moss paired with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (zero disposable batteries).</p>
+        <p>Smooth natural stone and moss paired with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor (no disposable batteries needed).</p>
       </article>
       <article class="bammies-panel">
         <h2>Living Plant Bammie (Eyes + Quotes)</h2>
@@ -156,12 +191,12 @@
 
     <article class="bammies-panel">
       <h2>42 Bio-Domes / Biopods Across 4 Groups</h2>
-      <p>Filtered through the 9-Node Blueprint (including bug-free / non-living mineral options when rooms require no soil or active organisms, and playful curiosity with zero care guilt):</p>
+      <p>Filtered through the 9-Node Blueprint (including low-chore / non-living mineral options when rooms require no soil or active organisms, and playful curiosity without heavy care guilt):</p>
       <ul>
         <li><strong>Flora:</strong> Hardy mosses, cushion moss dishes, miniature ferns, and low-light botanicals.</li>
         <li><strong>Insecta &amp; Micro-Fauna:</strong> Springtails, isopods, and observation micro-habitats (for spaces allowing micro-life).</li>
         <li><strong>Fauna:</strong> Nano-aquatic setups and structured habitats (requiring space, stewardship, and bylaw fit).</li>
-        <li><strong>Mineralia:</strong> Natural stones, geodes, river rocks, and ceramic/glass vessels (great for bug-free / low-maintenance desks).</li>
+        <li><strong>Mineralia:</strong> Natural stones, geodes, river rocks, and ceramic/glass vessels (great for low-maintenance / clean-desk spaces).</li>
       </ul>
     </article>
 
@@ -172,7 +207,7 @@
         <li>Live Moss / Compact Plant: <strong>$5&ndash;$8 CAD</strong></li>
         <li>Repurposed Mini Eyes / E-Ink Display: <strong>$14&ndash;$27 CAD</strong></li>
         <li>Indoor Solar Strip, Capacitor &amp; Moisture Sensor: <strong>$8&ndash;$12 CAD</strong></li>
-        <li><strong>Estimated Prototype Parts Total:</strong> <strong>$39&ndash;$65 CAD</strong></li>
+        <li><strong>Estimated Prototype Parts Total:</strong> <strong>$39&ndash;$65 CAD</strong> (bench R&amp;D estimate; electronic modules/housings are tested rather than claimed plastic-free)</li>
       </ul>
     </article>
 
@@ -180,9 +215,9 @@
       <strong>Non-Clinical &amp; R&amp;D Notice:</strong> Biophilic Anchor Method™ (B.A.M., CIPO Reg. TMA 1,251,262) under Karma Strategic Intelligence Inc. provides non-clinical sensory education&mdash;not medical care, diagnosis, therapy, or emotional support animal (ESA) certification. Affirmation Bammies™, bio-signal/heartbeat displays, and studio packs are early 2-year R&amp;D concepts, not guaranteed commercial products. If you or someone you know needs support, call or text <strong>988</strong> (Canada Suicide Crisis Helpline) or contact <strong>ConnexOntario (1-866-531-2600)</strong>.
     </div>
 
-    <div class="result-actions" style="margin-top: 2rem;">
-      <a href="../questionnaire/" class="btn btn-primary">Take the 9-Node Quiz &rarr;</a>
-      <a href="../" class="btn btn-ghost">Return to Home</a>
+    <div class="bammies-actions">
+      <a href="../questionnaire/" class="bam-btn-primary">Take the 9-Node Quiz &rarr;</a>
+      <a href="../" class="bam-btn-ghost">Return to Home</a>
     </div>
   </main>
 </div>
