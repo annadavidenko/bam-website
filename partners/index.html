@@ -33,6 +33,11 @@
     .cta-panel h2{margin-bottom:1rem;}
     .cta-panel p{color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;}
     .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    
+    .bammies-promo { background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(200, 118, 90, 0.1)); border: 1px solid var(--accent-sand); border-radius: 16px; padding: 1.5rem 2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .bammies-promo h3 { color: var(--accent-sand); margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .bammies-promo p { color: var(--text-body); font-size: 0.95rem; margin: 0; max-width: 650px; }
+    
     @media(max-width:900px){
       .grid-2{grid-template-columns:1fr;}
     }
@@ -60,6 +65,8 @@
       <a href="./">Clinics &amp; Offices</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
+      <!-- ADDED BAMMIES LINK HERE -->
+      <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
       <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
     </div>
   </nav>
@@ -77,6 +84,16 @@
     <p class="page-lead">
       Acting as a <strong>Geoeconomic Motherboard (Bio &gt; Techno)</strong>, B.A.M.&trade; connects private Ontario Occupational Therapy clinics and hybrid workspaces with Ontario ceramicists, 3D makers, rock/mineral suppliers, and vetted Canadian plant, aquatic, reptile, and micro-fauna breeders&mdash;repurposing existing local expertise into non-clinical sensory infrastructure.
     </p>
+    
+    <!-- PROMINENT WHITE PAPER CTA -->
+    <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(200,118,90,.1); border-left: 4px solid var(--accent-clay); border-radius: 0 8px 8px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h4 style="margin: 0 0 0.25rem 0; color: var(--text-main); font-size: 1.1rem;">For Ontario OTs: Download the 10-Page White Paper</h4>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-body);">Includes the 3-Minute Playbook, a sample Environmental Blueprint, and the $99 Pilot sheet.</p>
+      </div>
+      <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%2010-Page%20OT%20White%20Paper" class="btn btn-primary" style="white-space: nowrap;">Request White Paper &rarr;</a>
+    </div>
+
     <div class="metrics-strip">
       <div class="metric"><div class="metric-value">$99 CAD</div><div class="metric-label">30-Day Clinic Pilot</div></div>
       <div class="metric"><div class="metric-value">20%</div><div class="metric-label">Clinic Referral Code</div></div>
@@ -84,6 +101,15 @@
       <div class="metric"><div class="metric-value">0% Plastic</div><div class="metric-label">Circular Ontario Supply</div></div>
     </div>
   </header>
+
+  <!-- BAMMIES R&D PROMO -->
+  <div class="bammies-promo fade-up">
+    <div>
+      <h3>We are actively building the future of Bio-Tech.</h3>
+      <p>Explore our 2-year R&D concepts—<strong>Affirmation Bammies™</strong>—where living moss and stone use light-harvested energy to blink, share affirmations, and pulse a gentle visual heartbeat. </p>
+    </div>
+    <a href="../bammies/" class="btn btn-primary" style="white-space: nowrap;">Visit the R&amp;D Lab &rarr;</a>
+  </div>
 
   <!-- SECTION 1: PRIVATE ONTARIO OT CLINICS -->
   <section id="clinics" class="fade-up">
@@ -150,11 +176,17 @@
         <div class="card-icon">&#9671;</div>
         <h3>Ontario Ceramicists, 3D Makers &amp; Mineral Suppliers</h3>
         <p>We partner with local Ontario ceramic studios, precision 3D printers (child-safe locking lids and sensor clips), upcycled glass recyclers, and local rock/mineral suppliers who meet standardized CAD tolerances.</p>
+        <div style="margin-top: 1.5rem;">
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Ontario%20Maker%20Application" class="btn btn-primary" style="width: 100%; text-align: center; justify-content: center;">Apply as a Local Maker &rarr;</a>
+        </div>
       </div>
       <div class="card bio">
         <div class="card-icon">&#9678;</div>
         <h3>Vetted Canadian Moss, Bio-Loop &amp; Specialty Breeders</h3>
         <p>We maintain multi-node redundancy across CFIA-exempt Canadian moss growers and temperate springtail breeders, alongside ethical specialty aquatic, reptile, and insect stewards for our 42-biopod observational tracks&mdash;governed by written species-origin, husbandry, and mentorship standards.</p>
+        <div style="margin-top: 1.5rem;">
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Canadian%20Breeder%20Application" class="btn btn-primary" style="width: 100%; text-align: center; justify-content: center;">Apply as a Canadian Breeder &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -223,6 +255,8 @@
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
         <a href="../resources/">Resources</a>
+        <!-- ADDED BAMMIES LINK HERE -->
+        <a href="../bammies/">R&amp;D Lab (Bammies™)</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
