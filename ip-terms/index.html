@@ -26,6 +26,10 @@
     .registration-box h4{font-size:1.1rem;color:var(--accent-bio);margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:.45rem;}
     .registration-box p{font-size:1.05rem;color:var(--text-main);font-weight:600;margin-bottom:.5rem;}
     .registration-box a{color:var(--accent-clay);text-decoration:none;font-weight:700;}
+
+    .scroll-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:46px;height:46px;border-radius:999px;border:1px solid var(--accent-bio,#10b981);background:rgba(19,26,36,.95);color:#ffffff;font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:998;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.45);}
+    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+    .scroll-top-btn:hover{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);transform:translateY(-2px);}
   </style>
 </head>
 <body>
@@ -33,7 +37,7 @@
 
 <div class="container">
 
-  <!-- GLOBAL NAVIGATION (LOCKED) -->
+  <!-- GLOBAL NAVIGATION -->
   <nav class="nav">
     <a href="../" class="logo">
       <img src="../2bam.png" alt="BAM Logo" class="logo-img">
@@ -47,11 +51,11 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
-      <a href="../partners/">Clinics &amp; Offices</a>
+      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../questionnaire/" class="nav-cta">Take the Quiz</a>
+      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
     </div>
   </nav>
 
@@ -63,34 +67,34 @@
     <div class="page-label">🛡️ Legal &amp; Ownership</div>
     <h1>Intellectual Property Notice</h1>
     <p class="page-lead">
-      The <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong> is a proprietary, non-clinical environmental sensory platform and Bio-First Motherboard architecture (<em>Bio &gt; Techno</em>) developed by Anna Davidenko and owned by <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307). This page provides formal public notice of our trademark, copyright, trade secret, and 2-Year R&amp;D protections.
+      The <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong> is a proprietary, non-clinical environmental sensory platform (&ldquo;teachers, not doctors&rdquo;) and Bio-First Motherboard architecture (<strong>Bio Primary, Techno Secondary</strong>) across <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, <strong>5 Elements</strong> (where Fire strictly means natural daylight/thermal cues&mdash;never open flame or candles), and the <strong>9-Node Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), developed by Anna Davidenko and owned by <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307). This page provides formal public notice of our trademark, copyright, trade secret, and <strong>2-year R&amp;D &amp; 4-book runway</strong> protections (supported by HELIX launch mentorship).
     </p>
   </header>
 
   <section class="fade-up">
     <div class="registration-box">
-      <h4><span aria-hidden="true">🏛️</span> Official Registrations &amp; Archives</h4>
+      <h4><span aria-hidden="true">🏢</span> Official Registrations &amp; Archives</h4>
       <p>Canadian Intellectual Property Office (CIPO): <br>Trademark Registration No. 1,251,262 (TMA 1,251,262)</p>
       <p>Permanent Public Archive (Zenodo): <br>DOI: <a href="https://doi.org/10.5281/zenodo.23674562" target="_blank" rel="noopener noreferrer">10.5281/zenodo.23674562</a></p>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; font-weight: 400;">Operating Entity: Karma Strategic Intelligence Inc. &middot; Federal Corp. #1001472307 &middot; Ontario, Canada</p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; font-weight: 400;">Operating Entity: Karma Strategic Intelligence Inc. &middot; Federal Corp. #1001472307 &middot; Midhurst / Barrie, Ontario, Canada</p>
     </div>
 
     <div class="ip-card">
-      <h3><span>&trade;</span> <span aria-hidden="true">🏷️</span> Registered Trademark &amp; Proprietary Commercial Marks</h3>
-      <p>Our brand identity is protected in Canada under CIPO Trademark Registration <strong>TMA 1,251,262</strong>. The following commercial marks and product names may not be used to market, sell, or distribute third-party goods or services without written authorization from Karma Strategic Intelligence Inc.:</p>
+      <h3><span>&trade;</span> <span aria-hidden="true">🛡️</span> Registered Trademark &amp; Proprietary Commercial Marks</h3>
+      <p>Our brand identity is protected in Canada under CIPO Trademark Registration <strong>TMA 1,251,262</strong>. The following commercial marks, product names, and R&amp;D/freebie concepts may not be used to market, sell, or distribute third-party goods or services without written authorization from Karma Strategic Intelligence Inc.:</p>
       <ul>
         <li><strong>Biophilic Anchor Method&trade; (B.A.M.)</strong></li>
         <li><strong>Anchored Biome Pod&trade;</strong></li>
         <li><strong>Forager Window Jar&trade;</strong></li>
         <li><strong>LithoPod&trade;</strong> (Mineral &amp; Cool-Stone Anchor)</li>
         <li><strong>Chronoception Focus Module&trade;</strong> &amp; <strong>Hydro-Dynamic Flow Anchor&trade;</strong></li>
-        <li><strong>Affirmation Bammies™</strong> &amp; <strong>42 Bio-Domes / Biopods</strong> R&amp;D concepts (<a href="../bammies/" style="color: var(--accent-bio);">R&amp;D Lab</a>)</li>
+        <li><strong>Affirmation Bammies™</strong> &amp; <strong>42 Bio-Domes / Biopods</strong> 2-year R&amp;D concepts, including optional soft sound or silent visual &ldquo;heartbeat&rdquo; pulse studies and $0 starter freebie / creator &amp; theme packs (<a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>)</li>
       </ul>
     </div>
 
     <div class="ip-card">
       <h3><span>&copy;</span> <span aria-hidden="true">📖</span> Copyrighted Works &amp; 4-Volume Book Series (2027)</h3>
-      <p>All original literary, visual, and digital works published by Karma Strategic Intelligence Inc. are protected under Canadian and international copyright law, including our 10-page B2B white papers, printable <em>Environmental Sensory Blueprints</em>, <em>Bouncy Bobby</em> character artwork, the 9-Node Environmental Blueprint Quiz codebase, and the upcoming <strong>4-Volume B.A.M.&trade; Book Series</strong>:</p>
+      <p>All original literary, visual, and digital works published by Karma Strategic Intelligence Inc. are protected under Canadian and international copyright law, including our 10-page B2B white papers, printable <em>Environmental Sensory Blueprints</em>, character artwork, the 9-Node Environmental Blueprint Quiz codebase, and the upcoming <strong>4-Volume B.A.M.&trade; Book Series</strong> (2027 target):</p>
       <ul>
         <li><strong>Book 1: The Bio-First Core Method</strong> &mdash; Indoor sensory deficits, the 33-sense biophysical framework, and the 5 Elements.</li>
         <li><strong>Book 2: The Practical Sensory Playbook</strong> &mdash; Everyday room calibration, Lifestyle Pace matching, and 90-day analog habit loops.</li>
@@ -100,16 +104,16 @@
     </div>
 
     <div class="ip-card">
-      <h3><span>&#9672;</span> <span aria-hidden="true">🔐</span> Trade Secrets &amp; Proprietary Systems</h3>
+      <h3><span>🧭</span> <span aria-hidden="true">🔬</span> Trade Secrets &amp; Proprietary Systems</h3>
       <p>Karma Strategic Intelligence Inc. maintains strict trade-secret protection over its non-public operational assets, including the <strong>42 Bio-Domes / Biopods &amp; 33-Sense matching-engine scoring weights</strong>, the <strong>9-Node Environmental Blueprint</strong> integration matrices, and circular Ontario supplier assembly &amp; material-testing tolerances (prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly).</p>
     </div>
 
     <div class="ip-card">
-      <h3><span>&#9878;</span> <span aria-hidden="true">🤝</span> Commercial Usage &amp; Regional IP Licensing</h3>
-      <p>We welcome structured commercial partnerships under clear written agreements:</p>
+      <h3><span>♻️</span> <span aria-hidden="true">🤝</span> Commercial Usage &amp; Regional IP Licensing</h3>
+      <p>We welcome structured commercial partnerships under clear written agreements while upholding PIPEDA zero-biometric privacy and non-clinical boundaries:</p>
       <ul>
-        <li><strong>Authorized Clinic Referral Partners:</strong> Private Ontario clinics enrolled in our pilot or 20% affiliate program are granted limited permission to display official B.A.M.&trade; waiting-room QR table tents and printed <em>Environmental Sensory Blueprints</em>.</li>
-        <li><strong>Regional IP Licensing (Border-Proof Expansion):</strong> International builders (including US vivarium and biophilic studio partners) may license our CIPO-protected blueprints, manuals, and care systems under a formal Regional IP Licensing Agreement.</li>
+        <li><strong>Authorized Clinic Referral Partners:</strong> Private Ontario clinics enrolled in our pilot or referral program are granted limited permission to display official B.A.M.&trade; waiting-room QR table tents and printed <em>Environmental Sensory Blueprints</em>.</li>
+        <li><strong>Regional IP Licensing (Border-Proof Expansion):</strong> International builders (including US vivarium and biophilic studio partners) may license our CIPO-protected blueprints, manuals, and care systems under a formal Regional IP Licensing Agreement rather than shipping soil or live organisms across borders.</li>
         <li><strong>Unauthorized Use:</strong> Reproducing, reselling, or commercially deploying B.A.M.&trade; marks, manuals, or quiz code without written consent constitutes trademark or copyright infringement.</li>
       </ul>
     </div>
@@ -124,7 +128,9 @@
   </section>
 </div>
 
-<!-- GLOBAL FOOTER (LOCKED) -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
+
+<!-- GLOBAL FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -140,7 +146,7 @@
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio); font-weight: 700;">R&amp;D Lab (Bammies™)</a>
+        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
@@ -148,10 +154,10 @@
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/">Practitioners &amp; Offices</a>
+        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">5-Elements Quiz</a>
+        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -172,12 +178,12 @@
         <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted);">
-          <strong style="color: var(--text-main);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+          <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
         </div>
       </div>
     </div>
@@ -185,6 +191,25 @@
     <div id="google_translate_element"></div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (!scrollBtn) return;
+    const toggleBtn = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
 
 <script type="text/javascript">
 function googleTranslateElementInit() {
