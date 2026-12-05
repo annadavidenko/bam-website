@@ -50,7 +50,6 @@ function toggleSterileMode() {
     preselectValue('env', 'sterile');
     preselectValue('kingdom', 'mineralia');
     preselectValue('care', 'zero');
-    preselectValue('processing', 'low_input');
   }
 }
 
@@ -79,6 +78,7 @@ function resetQuiz() {
   btn.setAttribute('aria-pressed', 'false');
   document.getElementById('bammiesTrackWrap').style.display = 'none';
   document.getElementById('bammiesResultContainer').innerHTML = '';
+  document.getElementById('protoMatchContainer').innerHTML = '';
   document.getElementById('result').style.display = 'none';
   try {
     sessionStorage.removeItem('bam_bammies_quiz_pref');
@@ -91,15 +91,23 @@ initBammiesToggle();
 document.getElementById('quizForm').addEventListener('submit', function (e) {
   e.preventDefault();
 
-  const env = document.querySelector('input[name="env"]:checked').value;
-  const kingdom = document.querySelector('input[name="kingdom"]:checked').value;
-  const sense = document.querySelector('input[name="sense"]:checked').value;
-  const season = document.querySelector('input[name="season"]:checked').value;
-  const care = document.querySelector('input[name="care"]:checked').value;
-  const economy = document.querySelector('input[name="economy"]:checked').value;
-  const chrono = document.querySelector('input[name="chrono"]:checked').value;
-  const fatigue = document.querySelector('input[name="fatigue"]:checked').value;
-  const processing = document.querySelector('input[name="processing"]:checked').value;
+  const pick = (n, def) => { const x = document.querySelector('input[name="' + n + '"]:checked'); return (!x || x.value === 'unsure') ? def : x.value; };
+  const env = pick('env', 'home');
+  const light = pick('light', 'some');
+  const household = pick('household', 'none');
+  const kingdomRaw = pick('kingdom', 'flora');
+  const sense = pick('sense', 'visual');
+  const fatigue = pick('fatigue', 'task');
+  const chrono = pick('chrono', 'afternoon');
+  const care = pick('care', 'weekly');
+  const economy = pick('economy', 'structured');
+  // safety lock: kids, pets or soil/mould preference → sealed, no live micro-fauna/fauna
+  const safetyLock = env === 'sterile' || household !== 'none';
+  const kingdom = (safetyLock && (kingdomRaw === 'fauna' || kingdomRaw === 'insecta')) ? 'mineralia' : kingdomRaw;
+  const noLightFlora = light === 'none' && kingdom === 'flora';
+  // derived (merged questions)
+  const season = kingdom === 'mineralia' ? 'autumn' : chrono === 'morning' ? 'spring' : chrono === 'afternoon' ? 'summer' : 'winter';
+  const processing = (fatigue === 'task' && !safetyLock) ? 'high_input' : 'low_input';
 
   const optCheckbox = document.getElementById('optInBammiesRnd');
   const trackSelect = document.getElementById('bammiesTrackSelect');
@@ -135,7 +143,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
 
   // 1. LIFESTYLE PACE
   let lifestylePace = "";
-  if (care === "zero" || env === "sterile") {
+  if (care === "zero" || safetyLock) {
     lifestylePace = "🌿 The Frictionless Minimalist — You need a low-chore, low-guilt anchor that stays steady even when your schedule goes into overdrive.";
   } else if (care === "weekly") {
     lifestylePace = "🌿 The Rhythmic Observer — You thrive with a predictable ~5-minute weekly reset that mirrors your own need for a screen break.";
@@ -155,6 +163,9 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
   } else if (sense === "olfactory") {
     missingFocus = "🌱 Natural Earth & Damp-Moss Cues (Geosmin Familiarity)";
     whyItWorks = "Indoor air rarely carries natural earth signals; subtle damp-moss and soil cues (geosmin) bring a familiar outdoor sensory anchor straight to your desk.";
+  } else if (sense === "glare") {
+    missingFocus = "🕶️ Visual Comfort & Glare Relief (Softer Light on Tired Eyes)";
+    whyItWorks = "Because bright screens and harsh overhead light are wearing out your eyes, your setup leans on calm natural colour and texture, plus a passive tinted-lens option to soften glare when you look up from the screen.";
   } else {
     missingFocus = "🌿 Natural Acoustic Pacing & Quiet Room Rhythm";
     whyItWorks = "Repetitive office or device noise fragments attention; gentle water movement or quiet environmental pacing softens harsh room transitions.";
@@ -171,7 +182,8 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     visual: "✨ Sight & Natural Motion (Soft fascination away from flat screens)",
     tactile: "🌿 Touch & Temperature (Cool stone, smooth glass, and natural texture)",
     olfactory: "🌱 Scent & Earthiness (Subtle damp-moss / geosmin cues where appropriate)",
-    auditory: "🌿 Sound & Pacing (Calm water cues or quiet, unhurried desk rhythm)"
+    auditory: "🌿 Sound & Pacing (Calm water cues or quiet, unhurried desk rhythm)",
+    glare: "🕶️ Sight & Light Comfort (Less glare, warmer tones, calmer contrast)"
   };
 
   // 3. MATCHED BIOPOD & COMMERCIAL TIER
@@ -180,15 +192,28 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
   let summary = "";
   let link = "../products/";
 
-  if (economy === "diy") {
+  if (env === "wall" && economy !== "diy") {
+    podName = "The $0 REA Retrofit Audit Pack";
+    tierText = "Free Retrofit Audit · $0 CAD → $249 Clinic / Pro Bio-Pod™";
+    summary = "With only wall space free, we start with a <strong>$0 Retrofit Audit</strong> of your room, then place a $249 Clinic / Pro Bio-Pod™ where it fits today.";
+    link = "../partners/";
+  } else if (economy === "diy") {
     podName = "The $0 Forager Window Jar™ & Freebies Guide";
     tierText = "Free Guide & Freebies · DIY Entry ($0 CAD)";
     summary = "You prefer starting free and hands-on. Our <strong>$0 Forager Window Jar&trade; Guide</strong> and <a href='../bammies/'>Bammies™ &amp; Freebies</a> starter options show how to assemble a simple jar setup with household and natural materials while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.";
     link = "../resources/";
-  } else if (env === "sterile" || care === "zero") {
+  } else if (safetyLock || care === "zero") {
     podName = "The Sterile Mineral & Moss Anchor";
     tierText = "Tier 1 · Founding Pilot / Low-Chore Option ($99 CAD)";
-    summary = "Because you selected a sterile or low-chore setup, active fauna is filtered out in favour of clean containment, minimal maintenance, and tactile mineral/stone or enclosed moss cues.";
+    summary = (household === "kids" ? "With young kids around, we picked a sealed vessel with a child-safe locking lid. "
+      : household === "pets" ? "With curious pets around, we picked a sealed, weighted vessel that stays put. "
+      : household === "sensitive" ? "Because the space prefers no soil or mould, we filtered out open soil and live micro-fauna. "
+      : "") + "Active fauna is filtered out in favour of clean containment, minimal maintenance, and tactile mineral/stone or enclosed moss cues.";
+    link = "../products/";
+  } else if (noLightFlora) {
+    podName = "The Preserved Moss & Stone Anchor";
+    tierText = "Tier 1 · Founding Pilot / Low-Chore Option ($99 CAD)";
+    summary = "Live moss needs some daylight, and your spot has none. Preserved moss and natural stone give you the same green, textured calm without needing a window.";
     link = "../products/";
   } else if (env === "office") {
     podName = "The Desk-as-a-Service Office 10-Pack";
@@ -205,6 +230,11 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     tierText = "Tier 2 · Bioactive Observation ($249 CAD)";
     summary = "Drawn to micro-fauna and insects, this setup highlights small-scale ecological cycles and unhurried observation across our 42 Bio-Domes / Biopods.";
     link = "../products/";
+  } else if (kingdom === "companion") {
+    podName = "The Zero-Bug Mineral & Moss Pilot";
+    tierText = "Tier 1 · Founding Pilot Kit ($99 CAD)";
+    summary = "You want a calm desk buddy without live care. Today that is our sealed, zero-bug mineral &amp; moss <strong>$99 Founding Pilot Kit</strong>: no feeding, no app, no Wi-Fi.";
+    link = "../products/";
   } else if (kingdom === "mineralia") {
     podName = "The LithoPod™ Mineral & Cool-Stone Anchor";
     tierText = "Tier 1 · Low-Chore Mineral Focus ($99 CAD)";
@@ -219,7 +249,9 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
 
   // 4. DESK SENSORY GAP SCORE & HABIT BLUEPRINT
   let gapScore = 40;
-  if (env === "sterile" || env === "office") gapScore += 15;
+  if (env === "sterile" || env === "office" || env === "wall") gapScore += 15;
+  if (light === "none") gapScore += 10;
+  if (sense === "glare") gapScore += 10;
   if (care === "zero") gapScore += 10;
   if (sense === "tactile" || sense === "olfactory") gapScore += 15;
   if (chrono === "afternoon") gapScore += 10;
@@ -227,7 +259,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
   if (gapScore > 100) gapScore = 100;
 
   let cadence = "5 minutes daily (two 2.5-minute screen pauses)";
-  if (care === "zero" || env === "sterile") cadence = "60 seconds, 3 times a week (low-chore touch/visual reset)";
+  if (care === "zero" || safetyLock) cadence = "60 seconds, 3 times a week (low-chore touch/visual reset)";
   if (care === "daily") cadence = "10–15 minutes daily (observation + light tending ritual)";
 
   let timing = "Morning Window (7 AM – 10 AM): Place near natural daylight cues to start the workday grounded.";
@@ -272,12 +304,60 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
           <td>${density}</td>
         </tr>
         <tr>
+          <td>☀️ Light at Your Spot:</td>
+          <td>${light === 'bright' ? 'Bright window light: live moss and plants will thrive.' : light === 'some' ? 'Some daylight: hardy moss and low-light plants fit well.' : 'No window: preserved moss, stone, or a small grow light.'}</td>
+        </tr>
+        <tr>
+          <td>🛡️ Household Safety:</td>
+          <td>${household === 'kids' ? 'Sealed vessel with child-safe locking lid.' : household === 'pets' ? 'Sealed, weighted vessel; keep out of paw reach.' : household === 'sensitive' ? 'No open soil, mould, or live micro-fauna.' : 'Standard setup.'}</td>
+        </tr>
+        <tr>
           <td>🔬 Attention Restoration Focus:</td>
           <td>${fatigueLabels[fatigue]}</td>
         </tr>
       </table>
     </div>
   `;
+
+  // 4b. MATCHED R&D PROTOTYPE (COMING SOON)
+  const lensMode = chrono === "morning"
+    ? "Yellow Clarity Lens (crisp contrast for mornings and tank viewing)"
+    : chrono === "afternoon"
+    ? "Screen-to-Nature or Neutral Glare-Cut Lens (afternoon screen glare)"
+    : "Amber Chill-Out Lens (warm evening wind-down)";
+  const protos = {
+    wall: { name: "B.A.M.™ Sensory Wall", why: "You picked a space with only wall room free. Modular 12×12\" panels (moss, stone, geode) mount on the wall with zero desk or floor space.", href: "../products/#sensory-wall", cta: "See the Sensory Wall →" },
+    bammies: { name: "Bammies™ (Screen-Free Desk Companion)", why: "You want a gentle desk buddy without live care. Bammies™ are light-powered moss-rock companions with blinking eyes and kind quotes. No app, no Wi-Fi.", href: "../bammies/", cta: "Meet the Bammies →" },
+    blenz: { name: "B'Lenz™ (“Be a Lenz”)", why: "Your answers point to tired, glare-strained eyes. B'Lenz™ are passive tinted lenses. Your matched mode: " + lensMode + ".", href: "../products/#blenz", cta: "See B'Lenz →" },
+    biopods: { name: "42 Biopods (Full 33-Sense Taxonomy)", why: "You enjoy living detail and hands-on care. Explore all 42 Bio-Domes / Biopods to find your next living anchor.", href: "../products/#biopods-42", cta: "Explore all 42 →" }
+  };
+  const hits = [];
+  if (env === "wall") hits.push("wall");
+  if (kingdom === "companion") hits.push("bammies");
+  if (sense === "glare" || (fatigue === "task" && chrono !== "morning")) hits.push("blenz");
+  if (kingdom === "fauna" && care === "daily" && !hits.includes("blenz")) hits.push("blenz");
+  if (!hits.length) hits.push(care === "zero" || safetyLock ? "wall" : "biopods");
+  const main = protos[hits[0]];
+  const also = hits.slice(1).map(k => protos[k].name);
+  document.getElementById('protoMatchContainer').innerHTML = `
+    <div class="proto-grid">
+      <div class="proto-card live">
+        <span class="proto-pill">READY NOW · V1</span>
+        <h4>Your V1 Starting Anchor</h4>
+        <p><strong>${podName}</strong><br>${tierText}</p>
+        <a class="btn" href="${link}">Explore this option →</a>
+      </div>
+      <div class="proto-card soon">
+        <span class="proto-pill">COMING SOON · R&amp;D</span>
+        <h4>Your Matched R&amp;D Prototype</h4>
+        <p><strong>${main.name}</strong><br>${main.why}</p>
+        <a class="btn" href="${main.href}">${main.cta}</a>
+      </div>
+    </div>
+    ${also.length ? '<p class="proto-also">Also matched: ' + also.join(' · ') + '</p>' : ''}
+  `;
+  const horizon = main.name + (hits.includes("blenz") && hits[0] !== "blenz" ? " + B'Lenz™ " + lensMode.split(" (")[0] : (hits[0] === "blenz" ? " · " + lensMode.split(" (")[0] : ""));
+  blueprintContainer.querySelector('.blueprint-table').insertAdjacentHTML('beforeend', '<tr><td>🧭 R&amp;D Horizon Match:</td><td>' + horizon + ' (coming soon, not for sale yet)</td></tr>');
 
   // 5. OPTIONAL BAMMIES R&D & 42 BIO-DOMES PREVIEW CARD
   if (bammiesEnabled && selectedTrack && bammiesTrackCopy[selectedTrack]) {
@@ -296,10 +376,12 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
   }
 
   // 6. 5-NODE INTEGRATION PLAN
-  node1.innerText = env === "sterile"
+  node1.innerText = (env === "sterile" || household !== "none")
     ? "Optimized for clean, contained spaces where low maintenance and minimal environmental variables matter most."
     : env === "clinic"
     ? "Suited for private Ontario OT or wellness spaces looking for a zero-admin, non-clinical sensory anchor between tasks."
+    : env === "wall"
+    ? "Moves sensory cues off the desk and onto the wall, so tight rooms and waiting areas still get a natural anchor."
     : env === "office"
     ? "Connects desk-level sensory calm with scalable workspace rollouts and circular Ontario supply."
     : "Connects a personal desk, kid's study space, or home room with calm, screen-free routines and a circular geoeconomic perspective.";
@@ -312,7 +394,9 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     ? "Uses clear, repeatable tiers ($99 pilot, $249 pro pod, $2,190 office 10-pack / $249/mo lease, plus $29–$59 seasonal refills) fulfilled locally in Ontario."
     : "Supports circular reuse, Ontario ceramics, glass, natural stone, and local makers moving practical goods into real spaces.";
 
-  node4.innerText = kingdom === "mineralia"
+  node4.innerText = kingdom === "companion"
+    ? "Starts with a screen-free, no-care companion: steady natural materials now, with light-powered Bammies™ in R&D."
+    : kingdom === "mineralia"
     ? "Highlights the quiet weight and coolness of stone and vessels as steady everyday anchors."
     : kingdom === "flora"
     ? "Uses hardy moss and plant life as grounded reminders of growth and natural cycles without clinical claims."
@@ -322,7 +406,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     node5.innerText = "By exploring an aquatic or reptile setup, you connect with vetted Ontario breeders and specialty partners—repurposing traditional expertise into structured, educational living-system design.";
   } else if (kingdom === "insecta") {
     node5.innerText = "By choosing a micro-fauna or insect setup, you support local Canadian growers and breeders—turning small-scale ecology into low-chore, circular sensory design.";
-  } else if (kingdom === "mineralia") {
+  } else if (kingdom === "mineralia" || kingdom === "companion") {
     node5.innerText = "By choosing a mineral setup, you support local rock/mineral suppliers and Ontario ceramicists—giving non-living natural materials an intentional, grounding role in everyday spaces.";
   } else {
     node5.innerText = "By choosing a flora setup, you support Ontario moss growers, nurseries, and ceramicists—repurposing local horticulture into a circular Bio Primary, Techno Secondary supply chain.";
@@ -341,3 +425,51 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
   resultDiv.style.display = 'block';
   scrollToEl(resultDiv, 24);
 });
+
+/* ---------- One-question-per-screen stepper ---------- */
+(function () {
+  const form = document.getElementById('quizForm');
+  const steps = Array.from(form.querySelectorAll('.quiz-step'));
+  if (!steps.length) return;
+  const back = document.getElementById('quizBack');
+  const next = document.getElementById('quizNext');
+  const hint = document.getElementById('quizHint');
+  const fill = document.getElementById('quizFill');
+  const count = document.getElementById('quizCount');
+  const part = document.getElementById('quizPart');
+  const total = steps.filter(s => s.classList.contains('question-block')).length;
+  let i = 0;
+  form.classList.add('quiz-stepper');
+
+  function answered(step) {
+    const radios = step.querySelectorAll('input[type="radio"]');
+    return !radios.length || Array.from(radios).some(r => r.checked);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach((s, k) => s.classList.toggle('is-current', k === i));
+    const isQ = steps[i].classList.contains('question-block');
+    count.textContent = isQ ? 'Question ' + (i + 1) + ' of ' + total : 'Almost done';
+    part.innerHTML = steps[i].dataset.part || '';
+    fill.style.width = Math.round(((i + 1) / steps.length) * 100) + '%';
+    back.disabled = i === 0;
+    form.classList.toggle('on-last', i === steps.length - 1);
+    hint.textContent = '';
+  }
+  function go(dir) {
+    if (dir > 0 && !answered(steps[i])) { hint.textContent = 'Pick an answer, or choose “Not Sure” to skip.'; return; }
+    show(i + dir);
+    const box = document.querySelector('.quiz-container');
+    if (box.getBoundingClientRect().top < 0) scrollToEl(box, 80);
+  }
+  back.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  form.addEventListener('change', e => {
+    if (e.target.type === 'radio' && steps[i].contains(e.target) && i < steps.length - 1) {
+      setTimeout(() => go(1), 350);
+    }
+  });
+  form.addEventListener('reset', () => setTimeout(() => show(0), 0));
+  window.bamQuizGoTo = show;
+  show(0);
+})();
