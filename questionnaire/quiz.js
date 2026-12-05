@@ -326,7 +326,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     ? "Screen-to-Nature or Neutral Glare-Cut Lens (afternoon screen glare)"
     : "Amber Chill-Out Lens (warm evening wind-down)";
   const protos = {
-    wall: { name: "B.A.M.™ Sensory Wall", why: "You picked a space with only wall room free. Modular 12×12\" panels (moss, stone, geode) mount on the wall with zero desk or floor space.", href: "../products/#sensory-wall", cta: "See the Sensory Wall →" },
+    wall: { name: "B'Blocks™ Sensory Wall", why: "You picked a space with only wall room free. B'Blocks™ are modular 12×12\" wall blocks (moss, stone, geode) that mount on the wall with zero desk or floor space.", href: "../products/#sensory-wall", cta: "See the Sensory Wall →" },
     bammies: { name: "Bammies™ (Screen-Free Desk Companion)", why: "You want a gentle desk buddy without live care. Bammies™ are light-powered moss-rock companions with blinking eyes and kind quotes. No app, no Wi-Fi.", href: "../bammies/", cta: "Meet the Bammies →" },
     blenz: { name: "B'Lenz™ (“Be a Lenz”)", why: "Your answers point to tired, glare-strained eyes. B'Lenz™ are passive tinted lenses. Your matched mode: " + lensMode + ".", href: "../products/#blenz", cta: "See B'Lenz →" },
     biopods: { name: "42 Biopods (Full 33-Sense Taxonomy)", why: "You enjoy living detail and hands-on care. Explore all 42 Bio-Domes / Biopods to find your next living anchor.", href: "../products/#biopods-42", cta: "Explore all 42 →" }
