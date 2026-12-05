@@ -1111,3 +1111,9 @@ body > .skiptranslate,
   height: 1.1em;
   vertical-align: middle;
 }
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
