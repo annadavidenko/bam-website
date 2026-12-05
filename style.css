@@ -196,6 +196,19 @@ header {
   transition: background 0.2s ease;
 }
 
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-cta-icon {
+  width: 26px;
+  height: 26px;
+  margin: -4px 0;
+  flex-shrink: 0;
+}
+
 .nav-cta:hover {
   background: var(--accent-bio-hover);
   color: #0a0d12 !important;
