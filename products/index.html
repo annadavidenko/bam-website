@@ -18,8 +18,7 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
-    .bam-ui-icon{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-0.2em;display:inline-block;}
-    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem;}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem;}
     .product-card{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;display:flex;flex-direction:column;}
     .product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-clay);}
     .product-card:hover{transform:translateY(-4px);border-color:rgba(200,118,90,.5);}
@@ -48,23 +47,50 @@
     .bammies-promo h3{color:var(--accent-sand);margin-bottom:.5rem;font-size:1.3rem;}
     .bammies-promo p{color:var(--text-body);font-size:.95rem;margin:0;max-width:600px;}
 
+    @media(max-width:1000px){.kingdom-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:640px){.service-row{grid-template-columns:1fr;}.service-price{text-align:left;}.kingdom-grid{grid-template-columns:1fr;}}
     .prototype-showcase{background:var(--bg-panel);border:1px solid var(--border-color);border-top:3px solid var(--accent-bio);border-radius:16px;padding:2rem;margin-bottom:2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;}
     .prototype-media img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border-color);display:block;}
-    .prototype-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:.3rem .75rem;border-radius:999px;background:rgba(16,185,129,.12);color:var(--accent-bio);border:1px solid rgba(16,185,129,.3);margin-bottom:.85rem;}
+    .prototype-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:.3rem .75rem;border-radius:999px;color:var(--accent-bio);border:1px solid rgba(16,185,129,.4);margin-bottom:.85rem;}
     .prototype-body h3{font-size:1.25rem;color:var(--text-main);margin-bottom:.6rem;}
-    .prototype-body p{color:var(--text-body);font-size:.92rem;line-height:1.68;margin-bottom:1rem;}
-    .prototype-specs{list-style:none;padding:0;margin:0 0 1.25rem;display:grid;gap:.5rem;}
-    .prototype-specs li{font-size:.86rem;color:var(--text-body);display:flex;align-items:flex-start;gap:.5rem;line-height:1.5;}
-
-    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;transition:transform .2s ease,background .2s ease,border-color .2s ease;cursor:pointer;}
-    .btn-primary{background:#10b981;color:#0a0d12;border-color:#10b981;}
-    .btn-primary:hover{background:#0ea572;color:#0a0d12;transform:translateY(-2px);}
-    .btn-ghost{background:rgba(19,26,36,.95);color:#f3f4f6;border-color:#34d399;}
-    .btn-ghost:hover{background:rgba(16,185,129,.14);border-color:#10b981;color:#ffffff;transform:translateY(-2px);}
-
-    @media(max-width:1000px){.kingdom-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .prototype-body p{color:var(--text-body);font-size:.95rem;line-height:1.68;margin-bottom:1rem;}
+    .prototype-specs{list-style:none;padding:0;margin:0 0 1.25rem;display:grid;gap:.6rem;}
+    .prototype-specs li{font-size:.9rem;color:var(--text-body);display:flex;align-items:flex-start;gap:.5rem;line-height:1.5;}
     @media(max-width:860px){.prototype-showcase{grid-template-columns:1fr;}}
-    @media(max-width:640px){.service-row{grid-template-columns:1fr;}.service-price{text-align:left;}.kingdom-grid,.product-grid{grid-template-columns:1fr;}}
+    .biopod-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;}
+    .filter-btn{background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border-bright);padding:.6rem 1rem;border-radius:8px;font:700 .88rem/1.2 inherit;font-family:inherit;cursor:pointer;}
+    .filter-btn:hover{border-color:var(--accent-bio);}
+    .filter-btn.active{background:var(--accent-bio);color:#0a0d12;border-color:var(--accent-bio);}
+    .filter-btn:focus-visible,.biopod-search:focus-visible{outline:2px solid var(--accent-bio-hover);outline-offset:2px;}
+    .biopod-search{width:100%;max-width:560px;background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border-bright);padding:.7rem 1rem;border-radius:8px;font:inherit;font-size:.95rem;color-scheme:dark;margin-bottom:.75rem;}
+    .biopod-count{font-size:.88rem;color:var(--accent-sand);font-weight:600;margin-bottom:1.25rem;}
+    .biopod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;}
+    .pod-card{background:var(--bg-panel);border:1px solid var(--border-color);border-top:3px solid var(--accent-bio);border-radius:14px;padding:1.15rem;display:flex;flex-direction:column;gap:.65rem;}
+    .pod-card[data-cat="Reptiles"]{border-top-color:var(--accent-clay);}
+    .pod-card[data-cat="Insects"],.pod-card[data-cat="Institutional"]{border-top-color:var(--accent-sand);}
+    .pod-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;}
+    .pod-num{font-size:.8rem;font-weight:800;color:var(--accent-sand);}
+    .pod-cat-pill{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;color:var(--text-body);border:1px solid var(--border-bright);}
+    .pod-card h3{margin:0;font-size:1.05rem;color:var(--text-main);}
+    .pod-brief{font-size:.9rem;color:var(--text-body);line-height:1.5;margin:0;}
+    .pod-box{background:var(--bg-dark);border:1px solid var(--border-color);border-radius:10px;padding:.65rem .8rem;font-size:.84rem;line-height:1.5;color:var(--text-body);}
+    .pod-box strong{color:var(--accent-bio);display:block;margin-bottom:.2rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;}
+    .pod-elements strong{color:var(--accent-sand);}
+    .flip-card{aspect-ratio:1/1;perspective:1100px;cursor:pointer;border-radius:14px;}
+    .flip-card:focus-visible{outline:2px solid var(--accent-bio-hover);outline-offset:3px;}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg);}
+    @media(hover:hover){.flip-card:hover .flip-inner{transform:rotateY(180deg);}}
+    .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;}
+    .flip-front{border:1px solid var(--border-color);background:var(--bg-panel);}
+    .flip-front img{width:100%;height:100%;object-fit:cover;display:block;}
+    .flip-badge{position:absolute;left:.6rem;right:.6rem;bottom:.6rem;background:rgba(10,13,18,.92);border:1px solid var(--border-bright);border-radius:8px;padding:.4rem .7rem;display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--text-main);}
+    .flip-badge span{color:var(--accent-sand);white-space:nowrap;}
+    .flip-back{transform:rotateY(180deg);overflow-y:auto;}
+    @media(prefers-reduced-motion:reduce){.flip-inner{transition:none;}}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    @media(max-width:960px){.biopod-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:620px){.biopod-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -89,7 +115,7 @@
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
       <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta">Sensory &amp; Space Match Quiz</a>
+      <a href="../questionnaire/" class="nav-cta"><img src="../biopod-quiz-icon.png" alt="" aria-hidden="true" class="nav-cta-icon" width="28" height="28"><span>My Biopod Quiz</span></a>
     </div>
   </nav>
 
@@ -104,7 +130,7 @@
       <span class="accent">4 Standardized Tiers.</span>
     </h1>
     <p class="page-lead">
-      Acting as a <strong>Bio-First Motherboard (Bio &gt; Techno)</strong> across our <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, and printable <strong>Environmental Blueprint</strong> (matching Lifestyle Pace, Desk Sensory Gap Score, and Sterile Mode preference into a non-clinical setup focused on sensory spaces and everyday habits rather than medical care), B.A.M.&trade; connects living plants, moss, minerals/stone, and vetted Canadian partners into a circular Ontario supply chain while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Built within a <strong>2-year <abbr title="research and development">R&amp;D</abbr> &amp; 4-book runway</strong> (2027 target series) with HELIX launch mentorship. All prices in CAD.
+      Acting as a <strong>Bio-First Motherboard (Bio &gt; Techno)</strong> across our <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, and printable <strong>Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), B.A.M.&trade; connects living plants, moss, minerals/stone, and vetted Canadian partners into a circular Ontario supply chain while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Built within a <strong>2-year R&amp;D (research &amp; development) &amp; 4-book runway</strong> (2027 target series) with HELIX launch mentorship. All prices in CAD.
     </p>
   </header>
 
@@ -117,23 +143,20 @@
     <a href="../bammies/" class="btn btn-primary"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Visit Bammies™ &amp; Freebies &rarr;</a>
   </div>
 
-  <!-- TELESCOPING BAMMIE ON A STICK PROTOTYPE -->
-  <section class="prototype-showcase fade-up" aria-label="Telescoping Bammie Prototype Preview">
+  <section class="prototype-showcase fade-up" aria-label="Telescoping Bammie prototype preview">
     <div class="prototype-media">
-      <img src="../bammie-on-stick.jpeg" alt="Telescoping Bammie prototypes on expandable 5-inch to 40-inch sticks placed in terracotta flower pots with waterproof digital eyes, solar battery panels, and an affirmation card display" loading="lazy">
+      <img src="../bammie-on-stick.jpg" alt="Two telescoping Bammie prototypes standing in terracotta pots: smiling digital eyes on top, a small solar panel on the stem, and one with an affirmation screen reading Slow growth still counts" loading="lazy">
     </div>
     <div class="prototype-body">
-      <div class="prototype-tag"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="16" height="16"> 2-Year R&amp;D Prototype &middot; Plant &amp; Pot Add-On</div>
+      <div class="prototype-tag"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="16" height="16"> 2-Year <abbr title="research and development">R&amp;D</abbr> Prototype &middot; Plant &amp; Pot Add-On</div>
       <h3>Telescoping Bammie™ on a Stick (5&Prime; to 40&Prime; Height)</h3>
-      <p>
-        Designed to slide straight into the soil of your own potted plant or indoor planter, this 2-year <abbr title="research and development">R&amp;D</abbr> concept pairs weather-sealed digital eyes with a compact solar-charged battery pack&mdash;available either as <strong>Eyes Only</strong> or <strong>Eyes + Affirmation Screen</strong>.
-      </p>
+      <p>Designed to slide straight into the soil of your own potted plant or indoor planter, this 2-year <abbr title="research and development">R&amp;D</abbr> concept pairs weather-sealed digital eyes with a compact solar-charged battery pack&mdash;available either as <strong>Eyes Only</strong> or <strong>Eyes + Affirmation Screen</strong>.</p>
       <ul class="prototype-specs">
         <li><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="18" height="18"><span><strong>Adjustable 5&Prime;&ndash;40&Prime; Telescoping Stem:</strong> Fits compact desk herbs up to tall floor planters without crowding leaves.</span></li>
         <li><img src="../crystal-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="18" height="18"><span><strong>Waterproof Eyes + Solar Battery:</strong> Sealed housing handles routine plant misting and charges from window daylight or grow lights (zero disposable batteries).</span></li>
         <li><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="18" height="18"><span><strong>Local-Only &amp; Honest Materials:</strong> Runs offline with zero biometric or personal data collection; electronic housings are tested honestly rather than claimed plastic-free.</span></li>
       </ul>
-      <a href="../bammies/" class="btn btn-ghost">Explore Bammies™ &amp; Freebies R&amp;D &rarr;</a>
+      <a href="../bammies/" class="btn btn-ghost">Explore Bammies™ &amp; Freebies &rarr;</a>
     </div>
   </section>
 
@@ -142,12 +165,12 @@
     <div class="section-header">🌿 The 42 Bio-Domes &amp; Biopods Taxonomy</div>
     <h2>Four Kingdoms. One Living Economy.</h2>
     <p class="section-lead">
-      Our Sensory &amp; Space Match Quiz pairs your sensory needs and 5-Elements rhythm (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles) across our 42 Bio-Domes / Biopods. Rather than relying on custom plastic factory tooling, we plug into existing Ontario makers, growers, and breeders.
+      Our My Biopod Quiz matches your sensory needs and 5-Elements rhythm (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles) across our 42 Bio-Domes / Biopods. Rather than relying on custom plastic factory tooling, we plug into existing Ontario makers, growers, and breeders.
     </p>
 
     <div class="kingdom-grid">
       <div class="kingdom-card">
-        <span class="kingdom-emoji" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="24" height="24"></span>
+        <span class="kingdom-emoji" aria-hidden="true">🌿</span>
         <h4>Flora</h4>
         <p>Hardy Canadian mosses, cushion moss dishes, miniature ferns, and low-light botanicals. <br><em>(Core of our $249 Pro Bio-Pod)</em></p>
       </div>
@@ -162,11 +185,33 @@
         <p>Self-cleaning springtails, isopods, and observation micro-habitats. <br><em>(Included in Bioactive Tiers)</em></p>
       </div>
       <div class="kingdom-card">
-        <span class="kingdom-emoji" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="24" height="24"></span>
+        <span class="kingdom-emoji" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"></span>
         <h4>Mineralia</h4>
         <p>Cool natural stone, geodes, river rocks, and ceramic/glass vessels. <br><em>(Foundation of Low-Chore / Mineral Tier)</em></p>
       </div>
     </div>
+    <!-- INTERNAL MENTOR NOTE (hidden from visitors): Ensure live animal tracks (Fauna/Insecta) strictly comply with local municipal bylaws and CFIA regulations before offering them for commercial sale outside Ontario. -->
+  </section>
+
+  
+  <section id="biopods-42" class="fade-up" aria-label="42 Bio-Domes and Biopods directory">
+    <div class="section-header">🔬 Full Directory</div>
+    <h2>Explore All 42 Bio-Domes &amp; Biopods.</h2>
+    <p class="section-lead">All 42 natural, living, and historical enclosure types, mapped across our <strong>33-Sense Lens</strong> and <strong>5 Elements</strong> (Water, Soil, Air, Fire as natural light or gentle thermal cues only, and Minerals). Built for non-clinical sensory spaces and everyday habits rather than medical care.</p>
+    <div class="biopod-controls" role="group" aria-label="Filter biopods">
+      <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all">All 42</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="Aquatic">Aquatic (1–11)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="Plants">Plants &amp; Terrariums (12–19)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="Reptiles">Reptiles (20–29)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="Insects">Insects &amp; Invertebrates (30–38)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="Institutional">Institutional &amp; Historical (39–42)</button>
+    </div>
+    <label class="sr-only" for="podSearch42">Search biopods</label>
+    <input type="search" id="podSearch42" class="biopod-search" placeholder="Search a name, sense (e.g. touch, chronoception) or element…">
+    <p class="biopod-count" style="color:var(--text-body);font-weight:400;">Tip: hover (computer) or tap (phone) a card to flip it.</p>
+    <div class="biopod-count" id="podCount42" aria-live="polite">Showing all 42 Bio-Domes / Biopods</div>
+    <div class="biopod-grid" id="podGrid42"></div>
+    <div class="highlight-box clay" style="margin-top:1.5rem;"><strong>Stewardship, Bylaws &amp; Materials:</strong> This directory covers compact desk formats and wider zoological/educational reference types. Our commercial desk tiers focus on low-chore mineral, moss, and closed micro-fauna setups; living-animal tracks follow responsible husbandry, municipal bylaws, and CFIA rules, while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Large public facilities (e.g., oceanariums) are listed for learning only.</div>
   </section>
 
   <!-- COMMERCIAL TIERS -->
@@ -179,7 +224,7 @@
 
     <div class="product-grid">
       <div class="product-card">
-        <div class="product-icon" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="24" height="24"></div>
+        <div class="product-icon" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
         <span class="product-tier entry">Tier 0 &middot; Universal Access</span>
         <h3>Forager Window Jar&trade;</h3>
         <p class="product-desc">Our free, step-by-step digital guide to repurposing a household jar, local moss, and cool mineral stone into a simple sensory anchor at zero cost&mdash;paired with our Environmental Blueprint and low-guilt care mindset.</p>
@@ -188,7 +233,7 @@
       </div>
 
       <div class="product-card">
-        <div class="product-icon" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="24" height="24"></div>
+        <div class="product-icon" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"></div>
         <span class="product-tier entry">Tier 1 &middot; Low-Chore &amp; Mineral</span>
         <h3>Founding Pilot Kit</h3>
         <p class="product-desc">A clean, enclosed mineral &amp; stone or hardy moss desk setup with a child-safe locking lid and printable <strong>Environmental Sensory Blueprint</strong>. <strong>Low-chore / minimal-upkeep</strong>&mdash;ideal for clean-desk spaces, 30-day Ontario clinic trials, and low-guilt routines.</p>
@@ -225,7 +270,7 @@
     </div>
 
     <div class="highlight-box clay" style="margin-top: 2rem;">
-      <strong><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Non-Clinical Safety, Hygiene, Husbandry &amp; Winter Guarantee:</strong> B.A.M.&trade; is non-clinical educational sensory hardware focused on sensory spaces and everyday habits rather than medical care (not a medical device, AODA Service Animal, or ESA; Ontario <strong>988</strong> &amp; ConnexOntario <strong>1-866-531-2600</strong>). Tier 1 and Tier 2 vessels feature child-safe locking lids and CFIA-exempt domestic Canadian biology. Specialized living-system tracks within our 42 Bio-Domes / Biopods follow responsible husbandry, municipal bylaws, and specialist/mentorship guidance. Wash hands after handling soil, water, or living organisms. From November to March, courier shipments use dormant moss discs with insulated thermal liners&mdash;and GTA / Simcoe County clinics receive direct hand-delivery backed by our 48-hour biological replacement guarantee.
+      <strong><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Non-Clinical Safety (&ldquo;Teachers, Not Doctors&rdquo;), Hygiene, Husbandry &amp; Winter Guarantee:</strong> B.A.M.&trade; is non-clinical educational sensory hardware (not a medical device, AODA Service Animal, or ESA; Ontario <strong>988</strong> &amp; ConnexOntario <strong>1-866-531-2600</strong>). Tier 1 and Tier 2 vessels feature child-safe locking lids and CFIA-exempt domestic Canadian biology. Specialized living-system tracks within our 42 Bio-Domes / Biopods follow responsible husbandry, municipal bylaws, and specialist/mentorship guidance. Wash hands after handling soil, water, or living organisms. From November to March, courier shipments use dormant moss discs with insulated thermal liners&mdash;and GTA / Simcoe County clinics receive direct hand-delivery backed by our 48-hour biological replacement guarantee.
     </div>
   </section>
 
@@ -268,16 +313,17 @@
       </div>
       <div class="service-price">20% Commission</div>
     </div>
+    <!-- INTERNAL MENTOR NOTE (hidden from visitors): Verify that the 20% referral commission complies with Ontario health practitioner advertising guidelines (e.g., CPSO, OSOT) regarding fee-splitting or kickbacks before rolling out to clinics. -->
   </section>
 
   <section class="fade-up" style="border-bottom:none;">
     <div class="cta-panel">
       <h2><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Not Sure Which Tier Fits Your Space &amp; Lifestyle Pace?</h2>
       <p>
-        Take our Sensory &amp; Space Match Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
+        Take My Biopod Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
       </p>
       <div class="cta-actions">
-        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take the Sensory &amp; Space Match Quiz &rarr;</a>
+        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take My Biopod Quiz &middot; 33 Senses &middot; 42 Biopods &rarr;</a>
         <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="mailto:info@biophilic-anchor-method.com?subject=BAM%20Order%20or%20Pilot%20Inquiry" class="btn btn-ghost">✉️ Request a Pilot or Order</a>
         <a href="../partners/" class="btn btn-ghost">🏢 Partners (Clinics, Offices &amp; Makers)</a>
@@ -315,7 +361,7 @@
         <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">Sensory &amp; Space Match Quiz</a>
+        <a href="../questionnaire/">My Biopod Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -336,7 +382,7 @@
         <a href="mailto:info@biophilic-anchor-method.com">✉️ info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is non-clinical educational hardware and environmental design focused on sensory spaces and everyday habits rather than medical care. We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
@@ -377,5 +423,6 @@ function googleTranslateElementInit() {
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
+<script src="biopods-42.js"></script>
 </body>
 </html>
