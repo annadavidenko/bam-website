@@ -116,18 +116,30 @@
     .pod-scroller::-webkit-scrollbar-thumb{background:#10b981;border-radius:10px;}
     .scroll-hint{font-size:.85rem;color:var(--text-muted);margin-top:.6rem;text-align:center;}
     .trio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 3rem;}
-    .trio-card{aspect-ratio:560/930;perspective:1100px;cursor:pointer;border-radius:14px;}
+    .trio-card{perspective:1100px;cursor:pointer;border-radius:14px;}
     .trio-card:focus-visible{outline:2px solid #10b981;outline-offset:3px;}
     .trio-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;}
     .trio-card.is-flipped .trio-inner{transform:rotateY(180deg);}
     @media(hover:hover){.trio-card:hover .trio-inner{transform:rotateY(180deg);}}
     .trio-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid var(--border-bright);background:var(--bg-panel);}
     .trio-face img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;display:block;}
-    .trio-face:not(.trio-back){display:flex;flex-direction:column;}
+    .trio-face:not(.trio-back){position:relative;display:flex;flex-direction:column;height:100%;}
+    .trio-head{text-align:center;padding:1.1rem .75rem .9rem;line-height:1.05;}
+    .trio-head b{display:block;font-size:clamp(1.25rem,2vw,1.7rem);font-weight:900;letter-spacing:.01em;text-transform:uppercase;}
+    .trio-head small{display:block;margin-top:.35rem;color:#fff;font-size:clamp(.78rem,1.05vw,.95rem);font-weight:800;letter-spacing:.03em;text-transform:uppercase;}
+    .trio-head .g{color:#10b981;} .trio-head .s{color:#d4a574;}
+    .trio-face .trio-media{position:relative;margin:0 .8rem;border-radius:10px;overflow:hidden;aspect-ratio:1/1;}
+    .trio-face .trio-media img{width:100%;height:100%;object-fit:cover;flex:none;}
+    .trio-modes{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.2rem;padding:.55rem .4rem;}
+    .trio-modes span{color:#d4a574;font-size:.62rem;font-weight:800;letter-spacing:.04em;line-height:1.2;text-align:center;text-transform:uppercase;}
+    .trio-modes span:nth-child(3),.trio-modes span:nth-child(4){color:#e5e7eb;}
+    .trio-copy{margin:0;padding:1rem 1rem .9rem;color:#e5e7eb;font-size:.98rem;line-height:1.5;flex:1;text-wrap:pretty;}
+    .trio-face .trio-label{margin:0;border:0;border-top:1px solid var(--border-bright);border-radius:0;background:transparent;padding:.85rem 1rem;}
+    .trio-label strong{font-weight:600;}
     .trio-label{margin:.5rem;background:rgba(10,13,18,.92);border:1px solid var(--border-bright);border-radius:8px;padding:.5rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
     .trio-label strong{color:var(--text-main);font-size:1rem;}
     .trio-label span{color:var(--accent-sand);font-size:.8rem;white-space:nowrap;}
-    .trio-back{transform:rotateY(180deg);padding:1.35rem;display:flex;flex-direction:column;gap:.7rem;}
+    .trio-back{position:absolute;inset:0;transform:rotateY(180deg);padding:1.35rem;display:flex;flex-direction:column;gap:.7rem;}
     .trio-back h3{margin:0;font-size:1.15rem;color:var(--text-main);}
     .trio-back p{margin:0;color:var(--text-body);font-size:.92rem;line-height:1.55;}
     .trio-status{align-self:flex-start;font-weight:800;font-size:.74rem;letter-spacing:.06em;padding:.3rem .7rem;border-radius:999px;}
@@ -176,6 +188,15 @@
       <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
       <a href="../questionnaire/" class="nav-cta"><svg class="nav-cta-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg><span>Sensory Match Quiz</span></a>
     </div>
+    <div class="nav-sub" aria-label="Explore by interest">
+      <span class="nav-sub-label">Explore</span>
+      <a href="../evidence-base/">Evidence Base</a>
+      <a href="../investors/">Investors</a>
+      <a href="../impact/">Community Impact</a>
+      <a href="../architects/">Architects &amp; Designers</a>
+      <a href="../ecosystem/">Ecosystem</a>
+      <a href="../faq/">FAQ</a>
+    </div>
   </nav>
 
   <header class="page-header" id="main-content">
@@ -196,29 +217,23 @@
 
   <!-- 3 PRODUCT LINES AT A GLANCE -->
   <section class="fade-up" aria-label="Our three product lines" style="border-bottom:none;padding-top:0;">
-    <nav aria-label="4 product branches" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;max-width:760px;margin:0 0 1.5rem;">
-      <a href="#sensory-wall" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-wall.jpg" alt="Sensory Wall: 12x12 modular wall panels, zero desk space" style="width:100%;display:block;"></a>
-      <a href="#biopods-42" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-biopods.jpg" alt="42 Biopods: 33 senses across Flora, Mineralia, Aquatics and Micro-Fauna" style="width:100%;display:block;"></a>
-      <a href="../bammies/" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-bammies.jpg" alt="Bammies: screen-free desk companions, zero app or Wi-Fi" style="width:100%;display:block;"></a>
-      <a href="#blenz" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-blenz.jpg" alt="B'Lenz: Be a Lenz, polarized and screen-to-nature tints" style="width:100%;display:block;"></a>
-    </nav>
 
     <p class="biopod-count" style="color:var(--text-body);font-weight:400;">Hover (computer) or tap (phone) a card to flip it.</p>
     <div class="trio-grid">
-      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="Wall-Mounted Sensory Panel: R&amp;D concept. Tap to flip.">
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="B'Blocks Sensory Walls: R&amp;D concept. Tap to flip.">
         <div class="trio-inner">
-          <div class="trio-face"><img src="../trio-wall.jpg" alt="Wall-Mounted B.A.M. Panel (R&amp;D Concept): modular moss, stone and geode panels on a wall. Zero floor or desk space required." loading="lazy"><div class="trio-label"><strong>🌿 Sensory Wall</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face"><div class="trio-head"><b class="g">B'Blocks&trade;</b><small>Sensory Walls</small></div><div class="trio-media"><img src="../trio-bblocks.jpg" alt="B'Blocks sensory wall blocks: four square frames with moss, stones and air plant, a geode, and more moss" loading="lazy"></div><p class="trio-copy">Modular, mix-and-match sensory wall blocks (Flora, Mineralia, Geode). Zero floor or desk space required. Build your calm on any wall.</p><div class="trio-label"><strong>B'Blocks&trade;</strong><span>Flip ↻</span></div></div>
           <div class="trio-face trio-back">
             <span class="trio-status soon">R&amp;D CONCEPT</span>
-            <h3>Wall-Mounted B.A.M.&trade; Panel</h3>
-            <p>Modular sensory panels (Flora, Mineralia, Geode) for clinic, office and home walls. Scoped through a $0 Retrofit Audit, not a cart price.</p>
-            <a href="#sensory-wall" class="trio-link">See the Sensory Wall →</a>
+            <h3>B'Blocks&trade; (R&amp;D Concept)</h3>
+            <p>Modular sensory wall blocks (Flora, Mineralia, Geode) for clinic, office and home walls. Scoped through a $0 Retrofit Audit, not a cart price.</p>
+            <a href="#sensory-wall" class="trio-link">See B'Blocks&trade; →</a>
           </div>
         </div>
       </div>
       <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="42 Biopods: available now. Tap to flip.">
         <div class="trio-inner">
-          <div class="trio-face"><img src="../trio-biopods.jpg" alt="42 Biopods / Bio-Domes Taxonomy: a glass micro-habitat with moss, geode, water bowl and isopods. A single, integrated, self-balancing micro-habitat." loading="lazy"><div class="trio-label"><strong>🌿 42 Biopods</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face"><div class="trio-head"><b class="g">42 Biopods</b><small>Bio-Domes Taxonomy</small></div><div class="trio-media"><img src="../trio-biopods-v2.jpg" alt="42 Biopods: a glass bio-dome with moss, a sprout, a geode, a water dish and isopods" loading="lazy"></div><p class="trio-copy">A single, integrated, self-balancing micro-habitat. Experience all four anchors in one beautiful, low-guilt system.</p><div class="trio-label"><strong>42 Biopods</strong><span>Flip ↻</span></div></div>
           <div class="trio-face trio-back">
             <span class="trio-status live">AVAILABLE · PILOT KITS</span>
             <h3>42 Bio-Domes &amp; Biopods</h3>
@@ -229,7 +244,7 @@
       </div>
       <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="Bammies: prototype. Tap to flip.">
         <div class="trio-inner">
-          <div class="trio-face"><img src="../trio-bammies.jpg" alt="Bammies sensory devices: a smiling screen with a sprout in a terracotta pot. Screen-free companions for your desk." loading="lazy"><div class="trio-label"><strong>✨ Bammies™</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face"><div class="trio-head"><b class="s">Bammies&trade;</b><small>Sensory Devices</small></div><div class="trio-media"><img src="../trio-bammies-v2.jpg" alt="Bammies sensory device: a smiling sprout-topped companion on a telescoping solar stick in a terracotta pot" loading="lazy"></div><p class="trio-copy">Smart, screen-free companions on a telescoping solar stick. Gentle light and touch interaction calibrated to your 33 senses.</p><div class="trio-label"><strong>Bammies&trade;</strong><span>Flip ↻</span></div></div>
           <div class="trio-face trio-back">
             <span class="trio-status proto">PROTOTYPE · R&amp;D</span>
             <h3>Bammies™ &amp; Freebies</h3>
@@ -238,9 +253,9 @@
           </div>
         </div>
       </div>
-      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="B'Lenz: coming soon. Tap to flip.">
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="B'Lenz optical filters: coming soon. Tap to flip.">
         <div class="trio-inner">
-          <div class="trio-face"><img src="../trio-blenz.jpg" alt="B'Lenz optical filters: tinted glasses with four lens modes. Passive filters for aquariums, habitats and computer comfort." loading="lazy"><div class="trio-label"><strong>🔬 B'Lenz</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face"><div class="trio-head"><b class="s">B'Lenz&trade;</b><small>Optical Filters</small></div><div class="trio-media"><img src="../trio-blenz-v2.jpg" alt="B'Lenz optical filters: amber-tinted glasses with four lens modes" loading="lazy"><div class="trio-modes" aria-label="Lens modes"><span>Amber<br>Chill-Out</span><span>Yellow<br>Clarity</span><span>Neutral<br>Glare-Cut</span><span>Screen-to-<br>Nature</span></div></div><p class="trio-copy">Be a Lenz. See the world differently. Passive, screen-free filters for aquariums, habitats, and computer comfort.</p><div class="trio-label"><strong>B'Lenz&trade;</strong><span>Flip ↻</span></div></div>
           <div class="trio-face trio-back">
             <span class="trio-status soon">COMING SOON</span>
             <h3>B'Lenz (&ldquo;Be a Lenz&rdquo;)</h3>
@@ -261,16 +276,16 @@
   </section>
 
   <!-- SENSORY WALL -->
-  <section id="sensory-wall" class="fade-up" aria-label="B.A.M. Sensory Wall">
+  <section id="sensory-wall" class="fade-up" aria-label="B'Blocks Sensory Wall">
     <div class="section-header">🌿 New Product Line &middot; R&amp;D (Research &amp; Development)</div>
-    <h2>B.A.M.&trade; Sensory Wall: Modular Deployment.</h2>
-    <div class="wall-wrap" style="margin-top:1.5rem;">
-      <img src="../bam-wall-mounted-sensory-panel-rd.jpg" alt="Four framed B.A.M. panels on a clinic waiting-room wall: Flora moss, Mineralia stones with an air plant, a Geode, and more Flora moss" loading="lazy">
+    <h2>B'Blocks&trade; Sensory Wall: Modular Deployment</h2>
+    <div class="wall-wrap" style="margin-top:1.5rem;grid-template-columns:minmax(0,1fr);gap:1.75rem;">
+      <img src="../bam-bblocks-rd-concept.jpg" alt="B'Blocks modular wall-mounted sensory panels in a clinic waiting room" loading="lazy" style="grid-column:1/-1;width:100%;height:auto;aspect-ratio:3.53/1;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);">
       <div>
         <h3 style="font-size:1.45rem;color:#f3f4f6;margin:0 0 .75rem;">Turn Existing Walls Into Living Sensory Anchors.</h3>
-        <p style="color:#d4d7dc;line-height:1.7;margin:0;">The B.A.M.&trade; Sensory Wall moves biophilia off the desk and onto vertical surfaces, creating scalable sensory environments in clinics, offices, and homes without consuming valuable floor or desk space. It is the ultimate non-clinical retrofit for space-constrained environments.</p>
+        <p style="color:#d4d7dc;line-height:1.7;margin:0;">B'Blocks&trade; move biophilia off the desk and onto vertical surfaces, creating scalable sensory environments in clinics, offices, and homes without consuming valuable floor or desk space. It is the ultimate non-clinical retrofit for space-constrained environments.</p>
         <ul class="wall-list">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Modular 12x12-inch panels:</strong> Mix &amp; match Biopod anchors.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Modular 12x12-inch blocks:</strong> Mix &amp; match Biopod anchors.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Rapid Retrofit:</strong> Mounts cleanly on standard wall surfaces.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>0 Desk Footprint:</strong> Elevates sensory engagement without clutter.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>5-Element Rhythm:</strong> Calibrated for Flow, Rest, Focus, Ground, Grow.</span></li>
@@ -469,10 +484,10 @@
       </div>
 
       <div class="product-card">
-        <img src="../bam-wall-mounted-sensory-panel-rd.jpg" alt="Wall-mounted B.A.M. panel concept: four framed modules with moss, stones and air plant, a geode, and more moss on a clinic waiting-room wall" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);margin-bottom:1.25rem;">
+        <img src="../bam-bblocks-rd-concept.jpg" alt="B'Blocks modular wall-mounted sensory panels in a clinic waiting room" loading="lazy" style="width:100%;aspect-ratio:3.53/1;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);margin-bottom:1.25rem;">
         <span class="product-tier entry">Tier 2-R &middot; R&amp;D (Research &amp; Development) Sensory Concept</span>
-        <h3>Wall-Mounted B.A.M.&trade; Panel (R&amp;D Concept)</h3>
-        <p class="product-desc">Modular, scalable sensory retrofits. Mix and match Biopod anchors (Flora, Mineralia, Geode) onto existing walls. Zero floor or desk space required. Visualize your 5-Element Rhythm on any surface.</p>
+        <h3>B'Blocks&trade; (R&amp;D Concept)</h3>
+        <p class="product-desc">Modular, scalable sensory wall blocks. Mix and match Biopod anchors (Flora, Mineralia, Geode) onto existing walls. Zero floor or desk space required. Visualize your 5-Element Rhythm on any surface.</p>
         <div class="product-price" style="font-size:1.15rem;">Scoped via $0 Retrofit Audit</div>
         <div class="product-wholesale" style="margin-bottom:1rem;">Modular Deployment R&amp;D &middot; Not yet for sale</div>
         <a href="../partners/" class="btn btn-primary" style="align-self:flex-start;background:#10b981;color:#0a0d12;text-decoration:none;padding:.75rem 1.2rem;border-radius:10px;font-weight:800;">Request Retrofit Audit ($0) →</a>
