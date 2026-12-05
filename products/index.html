@@ -88,6 +88,65 @@
     .flip-badge span{color:var(--accent-sand);white-space:nowrap;}
     .flip-back{transform:rotateY(180deg);overflow-y:auto;}
     @media(prefers-reduced-motion:reduce){.flip-inner{transition:none;}}
+    .blenz-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:2.5rem;align-items:center;}
+    .blenz-card{aspect-ratio:3/4;perspective:1400px;}
+    .blenz-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;}
+    .blenz-card.is-flipped .blenz-inner{transform:rotateY(180deg);}
+    .blenz-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:1px solid var(--border-bright);background:var(--bg-panel);}
+    .blenz-face img{width:100%;height:100%;object-fit:cover;display:block;}
+    .blenz-back{transform:rotateY(180deg);}
+    .blenz-badge{display:inline-block;background:#c8765a;color:#ffffff;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:.35rem .8rem;border-radius:999px;margin-bottom:.9rem;}
+    .blenz-modes{list-style:none;padding:0;margin:1.25rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}
+    .blenz-modes li{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:12px;padding:.85rem 1rem;color:var(--text-body);font-size:.92rem;line-height:1.5;}
+    .blenz-modes strong{display:block;color:var(--text-main);margin-bottom:.15rem;}
+    .blenz-steps{padding-left:1.25rem;margin:1.25rem 0;color:var(--text-body);line-height:1.6;}
+    .blenz-steps li{margin-bottom:.55rem;}
+    .blenz-steps strong{color:var(--accent-sand);}
+    .blenz-flip-btn{display:inline-flex;align-items:center;gap:.5rem;background:#10b981;color:#0a0d12;border:none;border-radius:10px;padding:.85rem 1.4rem;font-weight:800;font-size:.95rem;cursor:pointer;}
+    .blenz-flip-btn:hover{background:#34d399;}
+    .blenz-flip-btn:focus-visible{outline:2px solid #ffffff;outline-offset:3px;}
+    .blenz-note{font-size:.85rem;color:var(--text-muted);margin-top:1rem;}
+    @media(prefers-reduced-motion:reduce){.blenz-inner{transition:none;}}
+    @media(max-width:860px){.blenz-wrap{grid-template-columns:1fr;}.blenz-card{max-width:420px;margin:0 auto;width:100%;}}
+    @media(max-width:520px){.blenz-modes{grid-template-columns:1fr;}}
+    .pod-scroller{max-height:760px;overflow-y:auto;padding:.25rem .75rem .25rem .25rem;border:1px solid var(--border-color);border-radius:16px;background:rgba(19,26,36,.45);scrollbar-color:#10b981 #131a24;scrollbar-width:thin;}
+    .pod-scroller:focus-visible{outline:2px solid #10b981;outline-offset:3px;}
+    .pod-scroller::-webkit-scrollbar{width:10px;}
+    .pod-scroller::-webkit-scrollbar-track{background:#131a24;border-radius:10px;}
+    .pod-scroller::-webkit-scrollbar-thumb{background:#10b981;border-radius:10px;}
+    .scroll-hint{font-size:.85rem;color:var(--text-muted);margin-top:.6rem;text-align:center;}
+    .trio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 3rem;}
+    .trio-card{aspect-ratio:560/930;perspective:1100px;cursor:pointer;border-radius:14px;}
+    .trio-card:focus-visible{outline:2px solid #10b981;outline-offset:3px;}
+    .trio-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;}
+    .trio-card.is-flipped .trio-inner{transform:rotateY(180deg);}
+    @media(hover:hover){.trio-card:hover .trio-inner{transform:rotateY(180deg);}}
+    .trio-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid var(--border-bright);background:var(--bg-panel);}
+    .trio-face img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;display:block;}
+    .trio-face:not(.trio-back){display:flex;flex-direction:column;}
+    .trio-label{margin:.5rem;background:rgba(10,13,18,.92);border:1px solid var(--border-bright);border-radius:8px;padding:.5rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+    .trio-label strong{color:var(--text-main);font-size:1rem;}
+    .trio-label span{color:var(--accent-sand);font-size:.8rem;white-space:nowrap;}
+    .trio-back{transform:rotateY(180deg);padding:1.35rem;display:flex;flex-direction:column;gap:.7rem;}
+    .trio-back h3{margin:0;font-size:1.15rem;color:var(--text-main);}
+    .trio-back p{margin:0;color:var(--text-body);font-size:.92rem;line-height:1.55;}
+    .trio-status{align-self:flex-start;font-weight:800;font-size:.74rem;letter-spacing:.06em;padding:.3rem .7rem;border-radius:999px;}
+    .trio-status.live{background:#10b981;color:#0a0d12;}
+    .trio-status.proto{background:#d4a574;color:#0a0d12;}
+    .trio-status.soon{background:#c8765a;color:#ffffff;}
+    .trio-link{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;background:#10b981;color:#0a0d12;font-weight:800;font-size:.9rem;padding:.65rem 1.1rem;border-radius:10px;text-decoration:none;}
+    .trio-link:hover{background:#34d399;color:#0a0d12;}
+    @media(prefers-reduced-motion:reduce){.trio-inner{transition:none;}}
+    @media(max-width:1100px){.trio-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin-left:auto;margin-right:auto;}}
+    @media(max-width:600px){.trio-grid{grid-template-columns:1fr;max-width:380px;}}
+    @media(max-width:860px){.pod-scroller{max-height:620px;}}
+    .wall-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:center;}
+    .wall-wrap img{width:100%;border-radius:16px;border:1px solid var(--border-bright);display:block;}
+    .wall-list{list-style:none;padding:0;margin:1.25rem 0;display:grid;gap:.7rem;}
+    .wall-list li{display:flex;gap:.65rem;align-items:flex-start;color:#d4d7dc;line-height:1.55;}
+    .wall-list svg{flex:none;margin-top:.15rem;}
+    .wall-list strong{color:#f3f4f6;}
+    @media(max-width:860px){.wall-wrap{grid-template-columns:1fr;}}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
     @media(max-width:960px){.biopod-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:620px){.biopod-grid{grid-template-columns:1fr;}}
@@ -115,7 +174,7 @@
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
       <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta"><svg class="nav-cta-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg><span>My Biopod Quiz</span></a>
+      <a href="../questionnaire/" class="nav-cta"><svg class="nav-cta-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg><span>Sensory Match Quiz</span></a>
     </div>
   </nav>
 
@@ -125,14 +184,103 @@
       Back to Home
     </a>
     <div class="page-label"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Products &amp; 4-Tier Ladder &middot; Bio Primary, Techno Secondary</div>
-    <h1>
-      42 Bio-Domes &amp; Biopods Mapped.<br>
-      <span class="accent">4 Standardized Tiers.</span>
+    <h1 style="line-height:1.15;">
+      <span style="display:block;white-space:nowrap;font-size:clamp(1.2rem,5.2vw,0.8em);">B.A.M.&trade; R&amp;D Lab: 4 Prototypes.</span>
+      <span style="display:block;font-size:0.5em;font-weight:600;color:#d4a574;letter-spacing:0.02em;margin-top:0.5rem;">Bio Primary, Techno Secondary.</span>
+      <span class="accent" style="display:block;font-size:0.42em;font-weight:500;margin-top:0.35rem;letter-spacing:0;">Your 33 Senses Mapped to Living Anchors.</span>
     </h1>
     <p class="page-lead">
       Acting as a <strong>Bio-First Motherboard (Bio &gt; Techno)</strong> across our <strong>42 Bio-Domes / Biopods</strong>, <strong>33 Senses</strong>, and printable <strong>Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), B.A.M.&trade; connects living plants, moss, minerals/stone, and vetted Canadian partners into a circular Ontario supply chain while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Built within a <strong>2-year R&amp;D (research &amp; development) &amp; 4-book runway</strong> (2027 target series) with HELIX launch mentorship. All prices in CAD.
     </p>
   </header>
+
+  <!-- 3 PRODUCT LINES AT A GLANCE -->
+  <section class="fade-up" aria-label="Our three product lines" style="border-bottom:none;padding-top:0;">
+    <nav aria-label="4 product branches" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;max-width:760px;margin:0 0 1.5rem;">
+      <a href="#sensory-wall" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-wall.jpg" alt="Sensory Wall: 12x12 modular wall panels, zero desk space" style="width:100%;display:block;"></a>
+      <a href="#biopods-42" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-biopods.jpg" alt="42 Biopods: 33 senses across Flora, Mineralia, Aquatics and Micro-Fauna" style="width:100%;display:block;"></a>
+      <a href="../bammies/" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-bammies.jpg" alt="Bammies: screen-free desk companions, zero app or Wi-Fi" style="width:100%;display:block;"></a>
+      <a href="#blenz" style="display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"><img src="../branch-blenz.jpg" alt="B'Lenz: Be a Lenz, polarized and screen-to-nature tints" style="width:100%;display:block;"></a>
+    </nav>
+
+    <p class="biopod-count" style="color:var(--text-body);font-weight:400;">Hover (computer) or tap (phone) a card to flip it.</p>
+    <div class="trio-grid">
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="Wall-Mounted Sensory Panel: R&amp;D concept. Tap to flip.">
+        <div class="trio-inner">
+          <div class="trio-face"><img src="../trio-wall.jpg" alt="Wall-Mounted B.A.M. Panel (R&amp;D Concept): modular moss, stone and geode panels on a wall. Zero floor or desk space required." loading="lazy"><div class="trio-label"><strong>🌿 Sensory Wall</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face trio-back">
+            <span class="trio-status soon">R&amp;D CONCEPT</span>
+            <h3>Wall-Mounted B.A.M.&trade; Panel</h3>
+            <p>Modular sensory panels (Flora, Mineralia, Geode) for clinic, office and home walls. Scoped through a $0 Retrofit Audit, not a cart price.</p>
+            <a href="#sensory-wall" class="trio-link">See the Sensory Wall →</a>
+          </div>
+        </div>
+      </div>
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="42 Biopods: available now. Tap to flip.">
+        <div class="trio-inner">
+          <div class="trio-face"><img src="../trio-biopods.jpg" alt="42 Biopods / Bio-Domes Taxonomy: a glass micro-habitat with moss, geode, water bowl and isopods. A single, integrated, self-balancing micro-habitat." loading="lazy"><div class="trio-label"><strong>🌿 42 Biopods</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face trio-back">
+            <span class="trio-status live">AVAILABLE · PILOT KITS</span>
+            <h3>42 Bio-Domes &amp; Biopods</h3>
+            <p>Living and mineral desk anchors across Flora, Fauna, Insecta &amp; Micro-Fauna and Mineralia, matched to your space by the Sensory Match Quiz.</p>
+            <a href="#biopods-42" class="trio-link">Explore all 42 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="Bammies: prototype. Tap to flip.">
+        <div class="trio-inner">
+          <div class="trio-face"><img src="../trio-bammies.jpg" alt="Bammies sensory devices: a smiling screen with a sprout in a terracotta pot. Screen-free companions for your desk." loading="lazy"><div class="trio-label"><strong>✨ Bammies™</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face trio-back">
+            <span class="trio-status proto">PROTOTYPE · R&amp;D</span>
+            <h3>Bammies™ &amp; Freebies</h3>
+            <p>Light-powered moss-rock and plant companions with blinking eyes and kind quotes. Early bench prototypes, plus a $0 starter freebie.</p>
+            <a href="../bammies/" class="trio-link">Meet the Bammies →</a>
+          </div>
+        </div>
+      </div>
+      <div class="trio-card" tabindex="0" role="button" aria-pressed="false" aria-label="B'Lenz: coming soon. Tap to flip.">
+        <div class="trio-inner">
+          <div class="trio-face"><img src="../trio-blenz.jpg" alt="B'Lenz optical filters: tinted glasses with four lens modes. Passive filters for aquariums, habitats and computer comfort." loading="lazy"><div class="trio-label"><strong>🔬 B'Lenz</strong><span>Flip ↻</span></div></div>
+          <div class="trio-face trio-back">
+            <span class="trio-status soon">COMING SOON</span>
+            <h3>B'Lenz (&ldquo;Be a Lenz&rdquo;)</h3>
+            <p>Passive tinted lenses for calmer views of Biopods, aquariums and screens. No screens, no Wi-Fi, no biometrics. Not for sale yet.</p>
+            <a href="#blenz" class="trio-link">See B'Lenz →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        document.querySelectorAll('.trio-card').forEach(function(c){
+          c.addEventListener('click',function(e){if(e.target.closest('a'))return;c.classList.toggle('is-flipped');c.setAttribute('aria-pressed',c.classList.contains('is-flipped'));});
+          c.addEventListener('keydown',function(e){if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+        });
+      })();
+    </script>
+  </section>
+
+  <!-- SENSORY WALL -->
+  <section id="sensory-wall" class="fade-up" aria-label="B.A.M. Sensory Wall">
+    <div class="section-header">🌿 New Product Line &middot; R&amp;D (Research &amp; Development)</div>
+    <h2>B.A.M.&trade; Sensory Wall: Modular Deployment.</h2>
+    <div class="wall-wrap" style="margin-top:1.5rem;">
+      <img src="../bam-wall-mounted-sensory-panel-rd.jpg" alt="Four framed B.A.M. panels on a clinic waiting-room wall: Flora moss, Mineralia stones with an air plant, a Geode, and more Flora moss" loading="lazy">
+      <div>
+        <h3 style="font-size:1.45rem;color:#f3f4f6;margin:0 0 .75rem;">Turn Existing Walls Into Living Sensory Anchors.</h3>
+        <p style="color:#d4d7dc;line-height:1.7;margin:0;">The B.A.M.&trade; Sensory Wall moves biophilia off the desk and onto vertical surfaces, creating scalable sensory environments in clinics, offices, and homes without consuming valuable floor or desk space. It is the ultimate non-clinical retrofit for space-constrained environments.</p>
+        <ul class="wall-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Modular 12x12-inch panels:</strong> Mix &amp; match Biopod anchors.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Rapid Retrofit:</strong> Mounts cleanly on standard wall surfaces.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>0 Desk Footprint:</strong> Elevates sensory engagement without clutter.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>5-Element Rhythm:</strong> Calibrated for Flow, Rest, Focus, Ground, Grow.</span></li>
+        </ul>
+        <a href="../partners/" class="btn btn-primary" style="background:#10b981;color:#0a0d12;text-decoration:none;padding:.8rem 1.3rem;border-radius:10px;font-weight:800;display:inline-flex;">Request Retrofit Audit ($0) →</a>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-top:1rem;"><em>Part of the B.A.M.&trade; R&amp;D Lab. Scoped via REA Retrofit Audit.</em></p>
+      </div>
+    </div>
+  </section>
+
 
   <!-- BAMMIES R&D & FREEBIES PROMO -->
   <div class="bammies-promo fade-up">
@@ -160,12 +308,63 @@
     </div>
   </section>
 
+  <!-- B'LENZ COMING SOON -->
+  <section id="blenz" class="fade-up" aria-label="B'Lenz Be a Lenz, coming soon R&amp;D prototype">
+    <div class="section-header clay">✨ Coming Soon · R&amp;D (Research &amp; Development) Prototype</div>
+    <div class="blenz-wrap">
+      <div class="blenz-card" id="blenzCard">
+        <div class="blenz-inner">
+          <div class="blenz-face blenz-front"><img src="../blenz-card-front.jpg" alt="B'Lenz front card: amber-and-yellow tinted glasses with four lens modes: Amber Chill-Out, Yellow Clarity, Neutral Glare-Cut and Screen-to-Nature." loading="lazy"></div>
+          <div class="blenz-face blenz-back" aria-hidden="true"><img src="../blenz-card-back.jpg" alt="B'Lenz back card: How We Source and Repurpose in four steps: audit clutter first, bench-test on tanks and screens, repurpose and refine, gate for scale." loading="lazy"></div>
+        </div>
+      </div>
+      <div>
+        <span class="blenz-badge">COMING SOON — R&amp;D PROTOTYPE</span>
+        <h2>B'Lenz (&ldquo;Be a Lenz&rdquo;)</h2>
+        <p class="hero-lead" style="margin-top:.5rem;"><em>See your Biopod, aquarium, and workspace through a calmer lens.</em></p>
+        <p class="blenz-note" style="margin-top:.25rem;">Why &ldquo;B&rdquo;? Read <a href="../about/#i-to-b">From &ldquo;I&rdquo; to &ldquo;B&rdquo;</a>.</p>
+        <div id="blenzFrontText">
+          <ul class="blenz-modes">
+            <li><strong>🌅 Amber Chill-Out</strong>Warm evening wind-down for tanks &amp; rooms.</li>
+            <li><strong>🐠 Yellow Clarity</strong>Crisp contrast for freshwater &amp; reef detail.</li>
+            <li><strong>☀️ Neutral Glare-Cut</strong>Reduces glass &amp; water reflections naturally.</li>
+            <li><strong>🌿 Screen-to-Nature Tint</strong>Eases harsh computer glare before shifting eyes to your Biopod.</li>
+          </ul>
+          <p class="blenz-note"><em>Passive optical lenses • Zero screens or biometrics • Kid &amp; adult friendly</em></p>
+        </div>
+        <div id="blenzBackText" hidden>
+          <h3 style="color:var(--accent-sand);margin-top:1.25rem;">How We Source &amp; Repurpose (Zero Tooling Waste)</h3>
+          <ol class="blenz-steps">
+            <li><strong>Audit Clutter First:</strong> Test existing &amp; spare polarized fishing, outdoor, and screen-tint lenses already on hand.</li>
+            <li><strong>Bench-Test on Tanks &amp; Pods:</strong> Compare glare cut, contrast, and comfort across aquariums, screens, and 42 Biopods.</li>
+            <li><strong>Repurpose &amp; Refine:</strong> Pair proven optical tints with circular Ontario ceramics &amp; upcycled glass—no custom plastic moulding waste.</li>
+            <li><strong>Gate for Scale:</strong> Cash-neutral validation, PIPEDA zero-biometric privacy, eye/animal safety (no lasers), and Q3 pre-sale kill criteria.</li>
+          </ol>
+          <p class="blenz-note"><em>Karma Strategic Intelligence Inc. (KSI) • B.A.M.™ CIPO Reg. No. 1,251,262 • Non-Clinical Sensory R&amp;D</em></p>
+        </div>
+        <p class="blenz-note">Bio Primary, Techno Secondary · Zero screens · Zero Wi-Fi · Eye &amp; animal safety first. Not a live product yet; not available to buy.</p>
+        <button type="button" class="blenz-flip-btn" id="blenzFlipBtn" aria-controls="blenzCard" aria-pressed="false">↻ Flip to See How We Source &amp; Repurpose</button>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var card=document.getElementById('blenzCard'),btn=document.getElementById('blenzFlipBtn'),ft=document.getElementById('blenzFrontText'),bt=document.getElementById('blenzBackText');
+        if(!card||!btn)return;
+        var faces=card.querySelectorAll('.blenz-face');
+        function flip(){var on=!card.classList.contains('is-flipped');card.classList.toggle('is-flipped',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'↻ Flip Back':'↻ Flip to See How We Source & Repurpose';ft.hidden=on;bt.hidden=!on;faces[0].setAttribute('aria-hidden',String(on));faces[1].setAttribute('aria-hidden',String(!on));}
+        btn.addEventListener('click',flip);
+        card.addEventListener('click',flip);
+        card.style.cursor='pointer';
+      })();
+    </script>
+  </section>
+
   <!-- THE 4 KINGDOMS -->
   <section class="fade-up">
     <div class="section-header">🌿 The 42 Bio-Domes &amp; Biopods Taxonomy</div>
     <h2>Four Kingdoms. One Living Economy.</h2>
     <p class="section-lead">
-      Our My Biopod Quiz matches your sensory needs and 5-Elements rhythm (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles) across our 42 Bio-Domes / Biopods. Rather than relying on custom plastic factory tooling, we plug into existing Ontario makers, growers, and breeders.
+      Our Sensory Match Quiz matches your sensory needs and 5-Elements rhythm (where <strong>Fire</strong> strictly means natural daylight or gentle thermal cues&mdash;never open flame or candles) across our 42 Bio-Domes / Biopods. Rather than relying on custom plastic factory tooling, we plug into existing Ontario makers, growers, and breeders.
     </p>
 
     <div class="kingdom-grid">
@@ -210,7 +409,8 @@
     <input type="search" id="podSearch42" class="biopod-search" placeholder="Search a name, sense (e.g. touch, chronoception) or element…">
     <p class="biopod-count" style="color:var(--text-body);font-weight:400;">Tip: hover (computer) or tap (phone) a card to flip it.</p>
     <div class="biopod-count" id="podCount42" aria-live="polite">Showing all 42 Bio-Domes / Biopods</div>
-    <div class="biopod-grid" id="podGrid42"></div>
+    <div class="pod-scroller" tabindex="0" role="region" aria-label="Scrollable list of 42 Biopods"><div class="biopod-grid" id="podGrid42"></div></div>
+    <p class="scroll-hint">↕ Scroll inside the box to see more Biopods</p>
     <div class="highlight-box clay" style="margin-top:1.5rem;"><strong>Stewardship, Bylaws &amp; Materials:</strong> This directory covers compact desk formats and wider zoological/educational reference types. Our commercial desk tiers focus on low-chore mineral, moss, and closed micro-fauna setups; living-animal tracks follow responsible husbandry, municipal bylaws, and CFIA rules, while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. Large public facilities (e.g., oceanariums) are listed for learning only.</div>
   </section>
 
@@ -267,6 +467,34 @@
         <div class="product-price">$2,190 CAD</div>
         <div class="product-wholesale">Or $249/mo Desk-as-a-Service Lease &middot; 50% Deposit</div>
       </div>
+
+      <div class="product-card">
+        <img src="../bam-wall-mounted-sensory-panel-rd.jpg" alt="Wall-mounted B.A.M. panel concept: four framed modules with moss, stones and air plant, a geode, and more moss on a clinic waiting-room wall" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);margin-bottom:1.25rem;">
+        <span class="product-tier entry">Tier 2-R &middot; R&amp;D (Research &amp; Development) Sensory Concept</span>
+        <h3>Wall-Mounted B.A.M.&trade; Panel (R&amp;D Concept)</h3>
+        <p class="product-desc">Modular, scalable sensory retrofits. Mix and match Biopod anchors (Flora, Mineralia, Geode) onto existing walls. Zero floor or desk space required. Visualize your 5-Element Rhythm on any surface.</p>
+        <div class="product-price" style="font-size:1.15rem;">Scoped via $0 Retrofit Audit</div>
+        <div class="product-wholesale" style="margin-bottom:1rem;">Modular Deployment R&amp;D &middot; Not yet for sale</div>
+        <a href="../partners/" class="btn btn-primary" style="align-self:flex-start;background:#10b981;color:#0a0d12;text-decoration:none;padding:.75rem 1.2rem;border-radius:10px;font-weight:800;">Request Retrofit Audit ($0) →</a>
+      </div>
+    </div>
+
+    <h3 style="margin:2.5rem 0 0;font-size:1.15rem;color:var(--text-main);">❄️ Seasonal Options</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1rem;">
+      <div class="product-card">
+        <span class="product-tier entry">Seasonal &middot; Winter Entry</span>
+        <h3>Winter Starter</h3>
+        <p class="product-desc">A low-friction winter way in, shipped with dormant moss and thermal liners. Upgrade path to the Spring Bio-Pod&trade;.</p>
+        <div class="product-price">$39 CAD</div>
+        <div class="product-wholesale">November&ndash;March</div>
+      </div>
+      <div class="product-card">
+        <span class="product-tier">Seasonal &middot; Spring Upgrade</span>
+        <h3>Spring Bio-Pod&trade; Upgrade</h3>
+        <p class="product-desc">Grow your Winter Starter into a full Biopod setup when the season turns.</p>
+        <div class="product-price">$210 CAD</div>
+        <div class="product-wholesale">For Winter Starter owners</div>
+      </div>
     </div>
 
     <div class="highlight-box clay" style="margin-top: 2rem;">
@@ -311,7 +539,7 @@
         <h4><span aria-hidden="true">🩺</span> Private Clinic 20% Referral Partner Program</h4>
         <p>Every pilot clinic receives a unique 20% practitioner referral code and waiting-room QR table tent&mdash;turning a single desk Bio-Pod&trade; into a passive revenue channel with zero inventory storage.</p>
       </div>
-      <div class="service-price">20% Commission</div>
+      <div class="service-price">20% Commission<br><span style="font-size:.78rem;font-weight:600;color:var(--accent-sand);">Launching after OSOT / CPSO referral-rule review</span></div>
     </div>
     <!-- INTERNAL MENTOR NOTE (hidden from visitors): Verify that the 20% referral commission complies with Ontario health practitioner advertising guidelines (e.g., CPSO, OSOT) regarding fee-splitting or kickbacks before rolling out to clinics. -->
   </section>
@@ -320,10 +548,10 @@
     <div class="cta-panel">
       <h2><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Not Sure Which Tier Fits Your Space &amp; Lifestyle Pace?</h2>
       <p>
-        Take My Biopod Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
+        Take the Sensory Match Quiz (with Sterile Mode and Desk Sensory Gap Score) to see your matched setup&mdash;or reach out directly for a $99 Ontario clinic pilot or Office 10-Pack quote.
       </p>
       <div class="cta-actions">
-        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take My Biopod Quiz &middot; 33 Senses &middot; 42 Biopods &rarr;</a>
+        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take the Sensory Match Quiz &middot; 33 Senses &middot; 42 Biopods &rarr;</a>
         <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="mailto:info@biophilic-anchor-method.com?subject=BAM%20Order%20or%20Pilot%20Inquiry" class="btn btn-ghost">✉️ Request a Pilot or Order</a>
         <a href="../partners/" class="btn btn-ghost">🏢 Partners (Clinics, Offices &amp; Makers)</a>
@@ -343,7 +571,7 @@
           <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
-        <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
+        <p>A non-clinical educational sensory framework, built with living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc. (KSI), Midhurst / Barrie, Ontario.</p>
       </div>
 
       <div class="footer-col">
@@ -361,7 +589,7 @@
         <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">My Biopod Quiz</a>
+        <a href="../questionnaire/">Sensory Match Quiz</a>
       </div>
 
       <div class="footer-col">
