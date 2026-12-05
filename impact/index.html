@@ -6,56 +6,33 @@
   <title>Community &amp; Environmental Impact | Biophilic Anchor Method™</title>
   <meta name="description" content="Built-in social, economic, and environmental impact at Biophilic Anchor Method™ (B.A.M.): The Smart Circular Economy (Bio &gt; Techno), Radical Access via the $0 Forager Window Jar™, natural materials over plastic, Ontario supply, 2-year R&amp;D &amp; 4-book runway, and Ontario 988 public safety commitments.">
   <meta name="theme-color" content="#0a0d12">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- BAM ICON SET -->
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
-  
+
   <link rel="stylesheet" href="../style.css">
-  
+
   <style>
-    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;cursor:pointer;}
-    .btn-primary{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);color:#ffffff;box-shadow:0 10px 26px -10px rgba(16,185,129,.45);}
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(200,118,90,.55);color:#ffffff;}
-    .btn-ghost{background:rgba(19,26,36,.95);color:#f3f4f6;border-color:#34d399;}
-    .btn-ghost:hover{border-color:#10b981;background:rgba(16,185,129,.14);color:#ffffff;transform:translateY(-2px);}
-
     .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
-    .card{background:linear-gradient(180deg,rgba(28,37,48,.85) 0%,rgba(19,26,36,.92) 100%);border:1px solid var(--border-color);border-radius:16px;padding:2rem;display:flex;flex-direction:column;}
-    .card p{color:var(--text-body);font-size:.9rem;line-height:1.65;margin-top:.75rem;}
-    .card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;background:rgba(200,118,90,.12);border:1px solid rgba(200,118,90,.25);color:var(--accent-clay);}
-    .card.bio .card-icon{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.25);color:var(--accent-bio);}
-
     .allocation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
-    .allocation-card{background:linear-gradient(180deg,rgba(28,37,48,.8) 0%,rgba(19,26,36,.8) 100%);border:1px solid var(--border-color);border-radius:14px;padding:2rem;text-align:center;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;}
-    .allocation-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent-clay),var(--accent-bio));}
-    .allocation-card:hover{transform:translateY(-4px);border-color:rgba(200,118,90,.4);box-shadow:0 20px 40px -20px var(--accent-clay-glow);}
+    .allocation-card{background:var(--bg-panel);border:1px solid var(--border-color);border-top:3px solid var(--accent-sand);border-radius:14px;padding:2rem;text-align:center;}
     .allocation-ico{font-size:1.5rem;display:block;margin-bottom:.5rem;}
-    .allocation-percent{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 0%,var(--accent-sand) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:.75rem;}
+    .allocation-percent{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;color:var(--accent-sand);line-height:1.1;margin-bottom:.75rem;}
     .allocation-title{font-size:.95rem;font-weight:700;color:var(--text-main);margin-bottom:.5rem;}
     .allocation-card p{color:var(--text-body);font-size:.85rem;line-height:1.65;margin:0;}
-
     .giving-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
-    .giving-card{background:rgba(28,37,48,.5);border:1px solid var(--border-color);border-radius:14px;padding:2rem;position:relative;transition:border-color .3s;display:flex;flex-direction:column;}
-    .giving-card:hover{border-color:var(--accent-clay);}
+    .giving-card{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:14px;padding:2rem;display:flex;flex-direction:column;transition:border-color .3s;}
+    .giving-card:hover{border-color:var(--accent-bio);}
     .giving-card h4{font-size:1rem;font-weight:700;color:var(--text-main);margin-bottom:.75rem;display:flex;align-items:center;gap:.45rem;}
     .giving-card p{color:var(--text-body);font-size:.9rem;line-height:1.7;margin-bottom:1rem;flex-grow:1;}
-    .giving-card .giving-cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:700;color:var(--accent-bio);text-decoration:none;border-bottom:none;transition:gap .2s,color .2s;}
-    .giving-card .giving-cta:hover{gap:.65rem;color:var(--accent-sand);}
-
-    .scroll-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:46px;height:46px;border-radius:999px;border:1px solid var(--accent-bio,#10b981);background:rgba(19,26,36,.95);color:#ffffff;font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:998;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.45);}
-    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
-    .scroll-top-btn:hover{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);transform:translateY(-2px);}
-
-    @media(max-width:1000px){
-      .allocation-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-      .grid-3,.giving-grid{grid-template-columns:1fr;}
-    }
-    @media(max-width:600px){
-      .allocation-grid{grid-template-columns:1fr;}
-    }
+    a.giving-cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:700;}
+    @media(max-width:1000px){.allocation-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.grid-3,.giving-grid{grid-template-columns:1fr;}}
+    @media(max-width:600px){.allocation-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -64,9 +41,9 @@
 <div class="container">
 
   <!-- GLOBAL NAVIGATION -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <a href="../" class="logo">
-      <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+      <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -77,30 +54,28 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+      <a href="../partners/" class="nav-strong">Partners<span class="nav-long"> (Clinics, Offices &amp; Makers)</span></a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
+      <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">Sensory Match Quiz</a>
     </div>
   </nav>
-
   <header class="page-header" id="main-content">
     <a href="../" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
     <div class="page-label">🌿 Community, Circularity &amp; Geoeconomic Impact</div>
     <h1>
       Impact built into<br>
-      <span class="gradient">the Bio-First Motherboard.</span>
+      <span class="accent">the Bio-First Motherboard.</span>
     </h1>
     <p class="page-lead">
-      Social, economic, and environmental responsibility at <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Reg. No. 1,251,262 / TMA 1,251,262) isn&rsquo;t a separate afterthought&mdash;it is engineered directly into our <strong>Bio Primary, Techno Secondary (Bio &gt; Techno)</strong> Smart Circular Economy, our <strong>9-Node Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), our $0 universal access tier, our natural-materials-first Ontario supply chain (avoiding unnecessary plastic and testing components honestly), our <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target series with HELIX launch mentorship and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>), and our <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong> public safety standards.
+      Social, economic, and environmental responsibility at <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Reg. No. 1,251,262 / TMA 1,251,262) isn&rsquo;t a separate afterthought&mdash;it is engineered directly into our <strong>Bio Primary, Techno Secondary (Bio &gt; Techno)</strong> Smart Circular Economy, our <strong>Environmental Blueprint</strong> (with Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score), our $0 universal access tier, our natural-materials-first Ontario supply chain (avoiding unnecessary plastic and testing components honestly), our <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target series with HELIX launch mentorship and <a href="../bammies/">Bammies™ &amp; Freebies</a>), and our <strong>&ldquo;Teachers, Not Doctors&rdquo;</strong> public safety standards.
     </p>
   </header>
 
-  <!-- THE SMART CIRCULAR ECONOMY: BIO > TECHNO -->
   <section id="smart-economy" class="fade-up">
     <div class="section-header">♻️ The Smart Circular Economy &middot; Bio Primary, Techno Secondary</div>
     <h2>Repurposing existing Ontario craft &amp; natural materials into sensory infrastructure.</h2>
@@ -110,51 +85,36 @@
 
     <div class="grid-2" style="margin-top: 2rem;">
       <div class="card">
-        <div class="card-icon" aria-hidden="true">🪨</div>
+        <div class="card-icon" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"></div>
         <h3>Activating Local Makers, Breeders &amp; Natural Materials</h3>
-        <p>
-          We prioritize natural materials, avoid unnecessary plastic, and test components honestly&mdash;connecting our <strong>33-sense</strong> and <strong>5-Elements</strong> blueprint with Ontario ceramicists, makers, rock/mineral suppliers, and vetted Canadian plant, aquatic, reptile, and micro-fauna breeders to turn existing local craft into purposeful sensory setups.
-        </p>
+        <p>We prioritize natural materials, avoid unnecessary plastic, and test components honestly&mdash;connecting our <strong>33-sense</strong> and <strong>5-Elements</strong> blueprint with Ontario ceramicists, makers, rock/mineral suppliers, and vetted Canadian plant, aquatic, reptile, and micro-fauna breeders to turn existing local craft into purposeful sensory setups.</p>
       </div>
       <div class="card bio">
         <div class="card-icon" aria-hidden="true">🌿</div>
         <h3>Geosociety Strength, Self-Awareness &amp; Low-Guilt Care</h3>
-        <p>
-          When kids, families, educators, and adults explore how external ecosystems and their own daily rhythms fit together across our <strong>42 Bio-Domes / Biopods</strong>, they build practical self-awareness, creativity, and healthy respect for individual differences&mdash;learning both hands-on care and letting go without heavy guilt when conditions shift.
-        </p>
+        <p>When kids, families, educators, and adults explore how external ecosystems and their own daily rhythms fit together across our <strong>42 Bio-Domes / Biopods</strong>, they build practical self-awareness, creativity, and healthy respect for individual differences&mdash;learning both hands-on care and letting go without heavy guilt when conditions shift.</p>
       </div>
     </div>
 
-    <figure class="bam-pillars-visual" style="margin: 2.5rem 0; padding: 1.5rem; background: var(--bg-card, #131a24); border: 1px solid var(--border-color, #1f2937); border-radius: 16px; text-align: center;">
-      <img
-        src="../bam-four-pillars.png"
-        alt="The Four Pillars of B.A.M. infographic showing Cultivating a Bio-First Society, Giving New Meaning to Companionship, Activating the Smart Circular Economy, Core Operating Principles: Curiosity & Letting Go, and the B.A.M. ecosystem diagram."
-        loading="lazy"
-        style="max-width: 100%; width: 680px; height: auto; border-radius: 12px; display: block; margin: 0 auto;"
-      >
-      <figcaption style="margin-top: 1rem; color: var(--text-muted, #9ca3af); font-size: 0.9rem; line-height: 1.6;">
-        <strong>The Four Pillars of B.A.M.&trade; &amp; Circular Economy Map:</strong> Illustrating how a Bio-First society, circular local supply, meaningful companions/materials, and low-guilt curiosity connect into one system (non-clinical educational framework; CIPO Reg. TMA 1,251,262).
-      </figcaption>
+    <figure style="margin: 2.5rem 0 0; padding: 1.5rem; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; text-align: center;">
+      <img src="../bam-four-pillars.jpg" alt="The Four Pillars of B.A.M. infographic showing Cultivating a Bio-First Society, Giving New Meaning to Companionship, Activating the Smart Circular Economy, Core Operating Principles: Curiosity &amp; Letting Go, and the B.A.M. ecosystem diagram." loading="lazy" style="max-width: 100%; width: 680px; height: auto; border-radius: 12px; display: block; margin: 0 auto;">
+      <figcaption style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;"><strong>The Four Pillars of B.A.M.&trade; &amp; Circular Economy Map:</strong> Illustrating how a Bio-First society, circular local supply, meaningful companions/materials, and low-guilt curiosity connect into one system (non-clinical educational framework; CIPO Reg. TMA 1,251,262).</figcaption>
     </figure>
   </section>
 
-  <!-- CORE IMPACT METRICS -->
   <section class="fade-up">
-    <div class="section-header clay">🧭 Measurable Standards &amp; 2-Year Runway</div>
+    <div class="section-header clay"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Measurable Standards &amp; 2-Year Runway</div>
     <h2>Four non-negotiable commitments.</h2>
-    <p class="section-lead">
-      Every unit we design, every R&amp;D prototype across our 2-year runway, and every digital tool we publish adheres to four concrete community and environmental benchmarks.
-    </p>
-
+    <p class="section-lead">Every unit we design, every R&amp;D prototype across our 2-year runway, and every digital tool we publish adheres to four concrete community and environmental benchmarks.</p>
     <div class="allocation-grid">
       <div class="allocation-card">
-        <span class="allocation-ico" aria-hidden="true">🌱</span>
+        <span class="allocation-ico" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span>
         <div class="allocation-percent">$0</div>
         <div class="allocation-title">Radical Access Tier</div>
-        <p>Our free Forager Window Jar&trade; Guide and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> starter options ensure kids, students, and low-income households are never priced out of daily nature routines.</p>
+        <p>Our free Forager Window Jar&trade; Guide and <a href="../bammies/">Bammies™ &amp; Freebies</a> starter options ensure kids, students, and low-income households are never priced out of daily nature routines.</p>
       </div>
       <div class="allocation-card">
-        <span class="allocation-ico" aria-hidden="true">🪨</span>
+        <span class="allocation-ico" aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"></span>
         <div class="allocation-percent">Bio &gt; Tech</div>
         <div class="allocation-title">Natural-First &amp; Tested</div>
         <p>Natural stone, local Ontario ceramics, glass vessels, and durable parts&mdash;prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly.</p>
@@ -166,7 +126,7 @@
         <p>Every maker, ceramicist, mineral supplier, and CFIA-exempt moss/bio breeder is Canadian&mdash;supporting local artisans and cutting cross-border freight emissions.</p>
       </div>
       <div class="allocation-card">
-        <span class="allocation-ico" aria-hidden="true">🛡️</span>
+        <span class="allocation-ico" aria-hidden="true"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span>
         <div class="allocation-percent">988</div>
         <div class="allocation-title">Public Safety &amp; PIPEDA</div>
         <p>Ontario 988 Suicide Crisis Helpline, ConnexOntario (1-866-531-2600), &ldquo;Teachers, Not Doctors&rdquo; non-clinical boundaries, and PIPEDA zero-biometric privacy across every guide and quiz.</p>
@@ -174,19 +134,15 @@
     </div>
   </section>
 
-  <!-- ACTIVE COMMUNITY INITIATIVES -->
   <section class="fade-up">
-    <div class="section-header">🌱 Active Initiatives</div>
+    <div class="section-header"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Active Initiatives</div>
     <h2>Rewiring indoor spaces for everyone.</h2>
-    <p class="section-lead">
-      Instead of gatekeeping sensory literacy behind luxury paywalls, our commercial ladder and 2-year R&amp;D &amp; 4-book runway fund universal access and local circularity.
-    </p>
-
+    <p class="section-lead">Instead of gatekeeping sensory literacy behind luxury paywalls, our commercial ladder and 2-year R&amp;D &amp; 4-book runway fund universal access and local circularity.</p>
     <div class="grid-3">
       <div class="card bio">
-        <div class="card-icon" aria-hidden="true">🌱</div>
+        <div class="card-icon" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
         <h3>$0 Forager Window Jar&trade; &amp; Freebies</h3>
-        <p>Free, step-by-step guidance and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> starter items showing kids, families, and individuals how to repurpose everyday materials into a calm desk anchor at zero cost.</p>
+        <p>Free, step-by-step guidance and <a href="../bammies/">Bammies™ &amp; Freebies</a> starter items showing kids, families, and individuals how to repurpose everyday materials into a calm desk anchor at zero cost.</p>
       </div>
       <div class="card bio">
         <div class="card-icon" aria-hidden="true">🏢</div>
@@ -199,9 +155,9 @@
         <p>Partnering with Ontario ceramicists, makers, mineral suppliers, and glass studios to turn natural and tested materials into durable workspace and home setups.</p>
       </div>
       <div class="card bio">
-        <div class="card-icon" aria-hidden="true">🛡️</div>
+        <div class="card-icon" aria-hidden="true"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
         <h3>PIPEDA Zero-Biometric Privacy</h3>
-        <p>Our 9-Node Blueprint Quiz runs locally in your browser and optional QR check-ins store zero names, faces, or health records&mdash;protecting community dignity.</p>
+        <p>Our Sensory Match Quiz runs locally in your browser and optional QR check-ins store zero names, faces, or health records&mdash;protecting community dignity.</p>
       </div>
       <div class="card bio">
         <div class="card-icon" aria-hidden="true">🌿</div>
@@ -216,18 +172,14 @@
     </div>
   </section>
 
-  <!-- HOW TO PARTICIPATE -->
   <section class="fade-up">
-    <div class="section-header clay">🤝 Get Involved</div>
+    <div class="section-header clay">🏢 Get Involved</div>
     <h2>Three ways to amplify local impact.</h2>
-    <p class="section-lead">
-      Karma Strategic Intelligence Inc. operates as a mission-driven Canadian corporation (not a registered CRA charity). Here is how clinics, offices, makers, and community groups partner with us:
-    </p>
-
+    <p class="section-lead">Karma Strategic Intelligence Inc. operates as a mission-driven Canadian corporation (not a registered CRA charity). Here is how clinics, offices, makers, and community groups partner with us:</p>
     <div class="giving-grid">
       <div class="giving-card">
-        <h4><span aria-hidden="true">📖</span> Share the $0 Forager Guide &amp; 9-Node Quiz</h4>
-        <p>Work with kids, students, families, or community groups? Share our free 9-Node Blueprint Quiz and $0 Forager Window Jar&trade; Guide at zero cost.</p>
+        <h4><span aria-hidden="true">📖</span> Share the $0 Forager Guide &amp; Quiz</h4>
+        <p>Work with kids, students, families, or community groups? Share our free Sensory Match Quiz and $0 Forager Window Jar&trade; Guide at zero cost.</p>
         <a href="../resources/" class="giving-cta">Access Free Resources &rarr;</a>
       </div>
       <div class="giving-card">
@@ -241,25 +193,23 @@
         <a href="../partners/#offices" class="giving-cta">View Partners &amp; Office Options &rarr;</a>
       </div>
     </div>
-
     <div class="highlight-box bio" style="margin-top: 2rem;">
-      <strong>ℹ️ Transparency Note:</strong> Karma Strategic Intelligence Inc. (Federal Corp. #1001472307) is a for-profit Canadian corporation and does not issue charitable tax receipts. Every commercial kit, office bundle, and maker partnership directly supports our free $0 educational tier and local Ontario circular supply chain.
+      <strong><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Transparency Note:</strong> Karma Strategic Intelligence Inc. (Federal Corp. #1001472307) is a for-profit Canadian corporation and does not issue charitable tax receipts. Every commercial kit, office bundle, and maker partnership directly supports our free $0 educational tier and local Ontario circular supply chain.
     </div>
   </section>
 
   <section class="fade-up" style="border-bottom:none;">
-    <div class="cta-panel" style="background:linear-gradient(135deg,rgba(200,118,90,.08) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(200,118,90,.3);border-radius:16px;padding:3rem;text-align:center;">
-      <h2 style="margin-bottom:1rem;">🌿 Start Free. Build a Calmer Desk Today.</h2>
-      <p style="color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;">
-        Take our free 9-Node Blueprint Quiz or download the $0 Forager Window Jar&trade; Guide&mdash;zero paywalls, natural-first &amp; tested materials, 100% analog-first.
-      </p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <a href="../questionnaire/" class="btn btn-primary">🧭 9-Node Blueprint Quiz &rarr;</a>
+    <div class="cta-panel">
+      <h2>🌿 Start Free. Build a Calmer Desk Today.</h2>
+      <p>Take our free Sensory Match Quiz or download the $0 Forager Window Jar&trade; Guide&mdash;zero paywalls, natural-first &amp; tested materials, 100% analog-first.</p>
+      <div class="cta-actions">
+        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take the Sensory Match Quiz &rarr;</a>
         <a href="../resources/" class="btn btn-ghost">📖 Get the $0 Forager Guide</a>
         <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
       </div>
     </div>
   </section>
+
 </div>
 
 <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
@@ -270,7 +220,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="../" class="logo">
-          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
         <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
@@ -280,18 +230,18 @@
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
-        <a href="./">Community Impact</a>
+        <a href="../bammies/" class="footer-lab">Bammies™ &amp; Freebies</a>
+        <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+        <a href="../questionnaire/">Sensory Match Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -309,14 +259,14 @@
         <a href="../ethics/">Ethics Charter</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../terms/">Terms of Use</a>
-        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+        <a href="mailto:info@biophilic-anchor-method.com">✉️ info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+        <div style="font-size: 0.75rem; max-width: 800px; line-height: 1.5; color: var(--text-muted, #9ca3af);">
           <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
         </div>
       </div>
@@ -331,11 +281,7 @@
     const scrollBtn = document.getElementById('scrollTopBtn');
     if (!scrollBtn) return;
     const toggleBtn = () => {
-      if (window.scrollY > 300) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
     };
     window.addEventListener('scroll', toggleBtn, { passive: true });
     toggleBtn();
@@ -354,8 +300,9 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
+
 </body>
 </html>
