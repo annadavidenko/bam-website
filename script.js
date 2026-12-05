@@ -5,9 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* =========================================
-     1. Mobile Nav Toggle + polish
-     ========================================= */
+  /* 1. Mobile Nav Toggle */
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks  = document.querySelector('.nav-links');
 
@@ -29,12 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = willOpen ? 'hidden' : '';
     });
 
-    // Close when any nav link is tapped
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMenu);
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
         closeMenu();
@@ -42,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close when clicking outside
     document.addEventListener('click', (e) => {
       if (!navLinks.classList.contains('open')) return;
       if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
@@ -50,17 +45,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Reset when resizing back to desktop
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && navLinks.classList.contains('open')) {
+      if (window.innerWidth > 1280 && navLinks.classList.contains('open')) {
         closeMenu();
       }
     });
   }
 
-  /* =========================================
-     2. Fade-up on Scroll (Tall-Section Safe)
-     ========================================= */
+  /* 2. Fade-up on Scroll (Tall-Section Safe) */
   const fadeEls = document.querySelectorAll('.fade-up');
 
   if (fadeEls.length) {
@@ -76,10 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             observer.unobserve(entry.target);
           }
         });
-      }, {
-        threshold: 0.01,
-        rootMargin: '0px 0px 0px 0px'
-      });
+      }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
 
       fadeEls.forEach(el => observer.observe(el));
     }
