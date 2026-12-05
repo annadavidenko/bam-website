@@ -6,330 +6,31 @@
   <title>Resources &amp; Free Guides | Biophilic Anchor Method™</title>
   <meta name="description" content="Download the Free 10-Page Ontario OT White Paper, the $0 Forager Window Jar™ Guide, and explore the 33-sense psychophysics, 42-biopod ecology, and biophilia literature behind the Biophilic Anchor Method™.">
   <meta name="theme-color" content="#0a0d12">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- BAM ICON SET -->
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
-  
+
   <link rel="stylesheet" href="../style.css">
-  
+
   <style>
-    .skip-link {
-      position: fixed;
-      top: -120px;
-      left: 1rem;
-      background: #10b981;
-      color: #0a0d12;
-      padding: 0.75rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 700;
-      z-index: 9999;
-      text-decoration: none;
-      transition: top 0.2s ease;
-    }
-    .skip-link:focus {
-      top: 1rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.4rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.45);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
-      color: #ffffff;
-    }
-    .btn-ghost {
-      background: rgba(19, 26, 36, 0.95);
-      color: #f3f4f6;
-      border-color: #34d399;
-    }
-    .btn-ghost:hover {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.14);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: linear-gradient(180deg, rgba(28, 37, 48, 0.85) 0%, rgba(19, 26, 36, 0.92) 100%);
-      border: 1px solid var(--border-color, #1f2937);
-      border-radius: 16px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(200, 118, 90, 0.14);
-      border: 1px solid rgba(200, 118, 90, 0.3);
-    }
-    .card.bio .card-icon {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-    .card h3 {
-      font-size: 1.2rem;
-      color: var(--text-main, #f3f4f6);
-      margin: 0 0 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .card p {
-      font-size: 0.92rem;
-      color: var(--text-body, #d4d7dc);
-      line-height: 1.65;
-      margin: 0;
-      flex-grow: 1;
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .book-card {
-      background: linear-gradient(180deg, rgba(28, 37, 48, 0.85) 0%, rgba(19, 26, 36, 0.9) 100%);
-      border: 1px solid var(--border-color, #1f2937);
-      border-radius: 14px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      backdrop-filter: blur(12px);
-    }
-    .book-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-clay, #c8765a);
-      box-shadow: 0 20px 40px -20px rgba(200, 118, 90, 0.45);
-    }
-    .book-cover {
-      width: 100%;
-      height: 180px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(200, 118, 90, 0.12));
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--accent-clay, #c8765a);
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(200, 118, 90, 0.25);
-    }
-    .book-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main, #f3f4f6);
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .book-author {
-      font-size: 0.85rem;
-      color: var(--accent-clay, #c8765a);
-      font-weight: 600;
-      margin-bottom: 1rem;
-      letter-spacing: 0.5px;
-    }
-    .book-why {
-      font-size: 0.92rem;
-      color: var(--text-body, #d4d7dc);
-      line-height: 1.6;
-      flex-grow: 1;
-      margin-bottom: 1.5rem;
-    }
-    .book-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #34d399;
-      text-decoration: none;
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      width: fit-content;
-      transition: gap 0.2s, background 0.2s, color 0.2s;
-    }
-    .book-link:hover {
-      gap: 0.65rem;
-      background: rgba(16, 185, 129, 0.2);
-      color: #ffffff;
-    }
-
-    .series-list {
-      color: var(--text-body, #d4d7dc);
-      font-size: 0.95rem;
-      line-height: 1.85;
-      padding-left: 0;
-      list-style: none;
-      margin-bottom: 0;
-    }
-    .series-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      margin-bottom: 0.5rem;
-    }
-    .series-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* SCROLL TO TOP BUTTON */
-    .scroll-top-btn {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-bio, #10b981);
-      background: rgba(19, 26, 36, 0.95);
-      color: #ffffff;
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 998;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    .scroll-top-btn:hover {
-      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
-      transform: translateY(-2px);
-    }
-
-    /* FOOTER FALLBACK STYLING */
-    footer {
-      margin-top: 4rem;
-      padding: 3rem 0 2.5rem;
-      border-top: 1px solid var(--border-color, #1f2937);
-      background: rgba(10, 13, 18, 0.95);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr);
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-    }
-    .footer-brand p {
-      font-size: 0.88rem;
-      color: var(--text-muted, #9ca3af);
-      line-height: 1.6;
-      margin-top: 0.85rem;
-      max-width: 340px;
-    }
-    .footer-col h5 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text-main, #f3f4f6);
-      margin: 0 0 0.9rem;
-    }
-    .footer-col a {
-      display: block;
-      color: var(--text-body, #d4d7dc);
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 0.55rem;
-    }
-    .footer-col a:hover {
-      color: var(--accent-bio, #10b981);
-      text-decoration: underline;
-    }
-    .footer-bottom {
-      border-top: 1px solid var(--border-color, #1f2937);
-      padding-top: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-align: center;
-    }
-    .footer-legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .footer-legal-links a {
-      color: var(--accent-bio, #34d399);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .footer-legal-links a:hover {
-      text-decoration: underline;
-    }
-    .footer-disclaimer {
-      font-size: 0.8rem;
-      color: var(--text-muted, #9ca3af);
-      line-height: 1.6;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .footer-copyright {
-      font-size: 0.8rem;
-      color: var(--text-muted, #9ca3af);
-    }
-
-    @media (max-width: 820px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    @media (max-width: 600px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .card h3{display:flex;align-items:center;gap:.45rem;}
+    .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1rem;}
+    .book-card{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:14px;padding:2rem;display:flex;flex-direction:column;transition:transform .3s,border-color .3s;}
+    .book-card:hover{transform:translateY(-4px);border-color:var(--accent-bio);}
+    .book-cover{width:100%;height:150px;background:var(--bg-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:1.5rem;border:1px solid rgba(212,165,116,.35);}
+    .book-title{font-size:1.15rem;font-weight:700;color:var(--text-main);margin-bottom:.35rem;}
+    .book-author{font-size:.85rem;color:var(--accent-sand);font-weight:600;margin-bottom:1rem;letter-spacing:.5px;}
+    .book-why{font-size:.92rem;color:var(--text-body);line-height:1.6;flex-grow:1;margin-bottom:1.5rem;}
+    .book-card .book-link{width:fit-content;font-size:.88rem;padding:.65rem 1rem;}
+    .pillar-title{margin:2.5rem 0 1rem;color:var(--accent-sand);}
+    .series-list{color:var(--text-body);font-size:.95rem;line-height:1.85;padding-left:0;list-style:none;margin:0;}
+    .series-list li{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.5rem;}
+    .series-list li:last-child{margin-bottom:0;}
   </style>
 </head>
 <body>
@@ -338,9 +39,9 @@
 <div class="container">
 
   <!-- GLOBAL NAVIGATION -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <a href="../" class="logo">
-      <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+      <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -351,131 +52,116 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
-      <a href="./">Resources</a>
+      <a href="../partners/" class="nav-strong">Partners<span class="nav-long"> (Clinics, Offices &amp; Makers)</span></a>
+      <a href="../resources/" aria-current="page">Resources</a>
       <a href="../about/">About</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
+      <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">Sensory Match Quiz</a>
     </div>
   </nav>
-
   <header class="page-header" id="main-content">
     <a href="../" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">📚 Resources &amp; Free Guides</div>
+    <div class="page-label">📖 Resources &amp; Free Guides</div>
     <h1>Free Guides &amp; Research Literature</h1>
     <p class="page-lead">
-      Start at zero cost with our <strong>10-Page Practitioner White Paper</strong> or the <strong>$0 Forager Window Jar&trade; Guide</strong>&mdash;and explore the psychophysics, biophysical cues, 42-biopod / bio-dome ecology, 2-year R&amp;D &amp; writing runway with HELIX launch mentorship, <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>, and environmental psychology behind the <strong>Biophilic Anchor Method&trade; (Bio &gt; Techno)</strong>.
+      Start at zero cost with our <strong>10-Page Practitioner White Paper</strong> or the <strong>$0 Forager Window Jar&trade; Guide</strong>&mdash;and explore the psychophysics, biophysical cues, 42-biopod / bio-dome ecology, 2-year R&amp;D &amp; writing runway with HELIX launch mentorship, <a href="../bammies/">Bammies™ &amp; Freebies</a>, and environmental psychology behind the <strong>Biophilic Anchor Method&trade; (Bio &gt; Techno)</strong>.
     </p>
   </header>
 
-  <!-- FREE LEAD MAGNETS (TOP OF PAGE) -->
   <section id="downloads" class="fade-up">
-    <div class="section-header clay">📥 Free Educational Downloads</div>
+    <div class="section-header clay">📖 Free Educational Downloads</div>
     <h2>Start at Zero Cost.</h2>
-    <p class="section-lead">
-      Whether you are a private-practice Ontario Occupational Therapist evaluating a zero-admin sensory anchor or a family, kid, or individual repurposing everyday materials into a living desk setup, start here.
-    </p>
-
+    <p class="section-lead">Whether you are a private-practice Ontario Occupational Therapist evaluating a zero-admin sensory anchor or a family, kid, or individual repurposing everyday materials into a living desk setup, start here.</p>
     <div class="grid-2" style="margin-top: 2rem;">
       <div class="card">
-        <div class="card-icon" aria-hidden="true">📘</div>
-        <h3><span aria-hidden="true">🩺</span> Free 10-Page B2B White Paper</h3>
+        <div class="card-icon" aria-hidden="true">🩺</div>
+        <h3>Free 10-Page B2B White Paper</h3>
         <p><em>Nature-Assisted Regulation: Ecological Sensory Grounding Between Sessions.</em> Includes the 3-Minute Zero-Admin OT Playbook, a sample 1-Page <strong>Environmental Sensory Blueprint</strong> (with Sterile Mode), and $99 Founding Pilot details.</p>
         <div style="margin-top: 1.5rem;">
           <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%20Free%2010-Page%20B2B%20White%20Paper" class="btn btn-primary">✉️ Request Free White Paper &rarr;</a>
         </div>
       </div>
       <div class="card bio">
-        <div class="card-icon" aria-hidden="true">🌱</div>
-        <h3><span aria-hidden="true">🌿</span> $0 Forager Window Jar&trade; Guide</h3>
+        <div class="card-icon" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
+        <h3>$0 Forager Window Jar&trade; Guide</h3>
         <p>Our accessible digital guide to repurposing a household jar, local moss, and cool mineral stone into a quiet desk anchor at zero cost while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly. No paywalls, no daily app logins&mdash;just a calm, analog-first starting point (optional $9.99 CAD printable workbook).</p>
         <div style="margin-top: 1.5rem;">
-          <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%20%240%20Forager%20Window%20Jar%20Guide" class="btn btn-ghost">🌱 Get the $0 Forager Guide &rarr;</a>
+          <a href="mailto:info@biophilic-anchor-method.com?subject=Request%3A%20%240%20Forager%20Window%20Jar%20Guide" class="btn btn-ghost"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Get the $0 Forager Guide &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- UPCOMING 4-VOLUME BOOK SERIES -->
   <section class="fade-up">
     <div class="section-header">📖 The B.A.M.&trade; Book Series &amp; 2-Year Runway</div>
     <h2>Publishing 2027: The 4-Volume Architecture</h2>
-    <p class="section-lead">
-      Across our 2-year R&amp;D and writing runway (supported by HELIX launch mentorship and protected under CIPO Reg. No. 1,251,262 / TMA 1,251,262), our four-volume educational series bridges 33-sense biophysical science, multi-species husbandry, and circular geoeconomics while testing materials honestly.
-    </p>
-    
-    <div class="highlight-box bio" style="margin-bottom: 2rem;">
+    <p class="section-lead">Across our 2-year R&amp;D and writing runway (supported by HELIX launch mentorship and protected under CIPO Reg. No. 1,251,262 / TMA 1,251,262), our four-volume educational series bridges 33-sense biophysical science, multi-species husbandry, and circular geoeconomics while testing materials honestly.</p>
+    <div class="highlight-box bio">
       <ul class="series-list">
         <li><span aria-hidden="true">🌿</span><span><strong>Book 1: The Bio-First Core Method</strong> &mdash; Indoor sensory deficits, the 33-sense biophysical framework, and the 5-Elements calibration standard (Water, Fire [natural daylight/thermal cues only&mdash;never open flame or candles], Soil, Minerals, Air).</span></li>
-        <li><span aria-hidden="true">🧭</span><span><strong>Book 2: The Practical Sensory Playbook</strong> &mdash; Everyday room calibration, Lifestyle Pace matching, Sterile Mode, and 90-day analog habit loops from the $0 Forager Window Jar&trade; and Bammies™ &amp; Freebies upward.</span></li>
-        <li><span aria-hidden="true">🌐</span><span><strong>Book 3: 42 Biopods &amp; Living Husbandry</strong> &mdash; Ecological architecture and cold-climate resilience across live plants, moss, aquatics, reptiles, micro-fauna/insects, and rocks/minerals.</span></li>
+        <li><span aria-hidden="true"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span><span><strong>Book 2: The Practical Sensory Playbook</strong> &mdash; Everyday room calibration, Lifestyle Pace matching, Sterile Mode, and 90-day analog habit loops from the $0 Forager Window Jar&trade; and Bammies™ &amp; Freebies upward.</span></li>
+        <li><span aria-hidden="true"><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"></span><span><strong>Book 3: 42 Biopods &amp; Living Husbandry</strong> &mdash; Ecological architecture and cold-climate resilience across live plants, moss, aquatics, reptiles, micro-fauna/insects, and rocks/minerals.</span></li>
         <li><span aria-hidden="true">♻️</span><span><strong>Book 4: Geoeconomics, Ethics &amp; Spatial Legacy</strong> &mdash; Repurposing local makers and breeders into non-clinical sensory infrastructure for schools, clinics, and workplaces.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- READING LIST -->
-  <section class="fade-up">
+  <section class="fade-up" style="border-bottom:none;">
     <div class="section-header clay">🔬 Foundational Reading List</div>
     <h2>The Research Behind the Method.</h2>
-    <p class="section-lead">
-      B.A.M.&trade; is grounded in established research across predictive perception, interoceptive awareness, and environmental psychology. If you want to explore the deeper literature, start here.
-    </p>
+    <p class="section-lead">B.A.M.&trade; is grounded in established research across predictive perception, interoceptive awareness, and environmental psychology. If you want to explore the deeper literature, start here.</p>
 
-    <!-- PILLAR 1: PREDICTIVE PERCEPTION -->
-    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--accent-clay, #c8765a);">🧠 Pillar 1: Predictive Perception &amp; Psychophysics</h3>
+    <h3 class="pillar-title">🔬 Pillar 1: Predictive Perception &amp; Psychophysics</h3>
     <div class="book-grid">
       <div class="book-card">
-        <div class="book-cover" aria-hidden="true">🧠</div>
-        <div class="book-title"><span aria-hidden="true">🧠</span> Being You</div>
+        <div class="book-cover" aria-hidden="true">🔬</div>
+        <div class="book-title">Being You</div>
         <div class="book-author">Anil Seth</div>
         <p class="book-why">A clear exploration of how the brain continuously predicts and interprets sensory input from the surrounding environment&mdash;illuminating why physical, multi-sensory desk cues shift focus faster than abstract willpower.</p>
         <a href="https://www.amazon.ca/Being-You-New-Science-Consciousness/dp/1524742878?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
       </div>
       <div class="book-card">
         <div class="book-cover" aria-hidden="true">✨</div>
-        <div class="book-title"><span aria-hidden="true">✨</span> How Emotions Are Made</div>
+        <div class="book-title">How Emotions Are Made</div>
         <div class="book-author">Lisa Feldman Barrett</div>
         <p class="book-why">Explains how internal bodily budgets and environmental sensory cues shape our daily energy and focus&mdash;supporting B.A.M.&rsquo;s emphasis on calibrating the physical room rather than relying on willpower alone.</p>
         <a href="https://www.amazon.ca/How-Emotions-Are-Made-Secret/dp/0544935315?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
       </div>
     </div>
 
-    <!-- PILLAR 2: BODY AWARENESS & INTEROCEPTION -->
-    <h3 style="margin-top: 3rem; margin-bottom: 1rem; color: var(--accent-clay, #c8765a);">✨ Pillar 2: Sensory Literacy &amp; Body Awareness</h3>
+    <h3 class="pillar-title">✨ Pillar 2: Sensory Literacy &amp; Body Awareness</h3>
     <div class="book-grid">
       <div class="book-card">
-        <div class="book-cover" aria-hidden="true">🫀</div>
-        <div class="book-title"><span aria-hidden="true">🫀</span> The Body Keeps the Score</div>
+        <div class="book-cover" aria-hidden="true">🩺</div>
+        <div class="book-title">The Body Keeps the Score</div>
         <div class="book-author">Bessel van der Kolk</div>
         <p class="book-why">Widely cited work on the connection between physical environment, bodily awareness, and daily rhythm&mdash;highlighting why tangible, bottom-up sensory routines complement verbal reflection.</p>
         <a href="https://www.amazon.ca/Body-Keeps-Score-Healing-Trauma/dp/0143127748?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
       </div>
       <div class="book-card">
-        <div class="book-cover" aria-hidden="true">🫁</div>
-        <div class="book-title"><span aria-hidden="true">🫁</span> The Interoceptive Mind</div>
+        <div class="book-cover" aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
+        <div class="book-title">The Interoceptive Mind</div>
         <div class="book-author">Manos Tsakiris &amp; Helena De Preester</div>
         <p class="book-why">An academic overview of how humans perceive internal bodily signals (hydration, breath, energy) alongside external sensory inputs&mdash;the foundation of B.A.M.&rsquo;s &ldquo;Mirror&rdquo; habit loop.</p>
         <a href="https://www.amazon.ca/Interoceptive-Mind-Self-Awareness-Health/dp/0198812887?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
       </div>
     </div>
 
-    <!-- PILLAR 3: BIOPHILIA & ATTENTION RESTORATION -->
-    <h3 style="margin-top: 3rem; margin-bottom: 1rem; color: var(--accent-clay, #c8765a);">🌿 Pillar 3: Biophilia &amp; Environmental Psychology</h3>
+    <h3 class="pillar-title">🌿 Pillar 3: Biophilia &amp; Environmental Psychology</h3>
     <div class="book-grid">
       <div class="book-card">
         <div class="book-cover" aria-hidden="true">🌿</div>
-        <div class="book-title"><span aria-hidden="true">🌿</span> Biophilia</div>
+        <div class="book-title">Biophilia</div>
         <div class="book-author">E.O. Wilson</div>
         <p class="book-why">The foundational theory that humans have an innate affinity for living natural systems&mdash;explaining why living ecosystems and tactile natural minerals outperform static plastic decor and flat screens.</p>
         <a href="https://www.amazon.ca/Biophilia-Edward-O-Wilson/dp/0674074423?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
       </div>
       <div class="book-card">
-        <div class="book-cover" aria-hidden="true">🌲</div>
-        <div class="book-title"><span aria-hidden="true">🌲</span> The Experience of Nature</div>
+        <div class="book-cover" aria-hidden="true"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
+        <div class="book-title">The Experience of Nature</div>
         <div class="book-author">Rachel &amp; Stephen Kaplan</div>
         <p class="book-why">The original research on Attention Restoration Theory (ART). Explains &ldquo;soft fascination&rdquo;&mdash;how brief visual contact with living ecosystems and natural geometry gives the mind a restorative break from sustained screen focus.</p>
         <a href="https://www.amazon.ca/Experience-Nature-Psychological-Perspective/dp/0521341399?tag=biophilicanchor-20" target="_blank" rel="noopener noreferrer" class="book-link">📖 View on Amazon &rarr;</a>
@@ -483,9 +169,10 @@
     </div>
 
     <div class="highlight-box bio" style="margin-top: 3rem;">
-      <strong>💡 Affiliate Disclosure:</strong> Karma Strategic Intelligence Inc. is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you, helping keep our <strong>$0 Forager Window Jar&trade; Guide</strong> and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> accessible for kids, students, and community members.
+      <strong>✨ Affiliate Disclosure:</strong> Karma Strategic Intelligence Inc. is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you, helping keep our <strong>$0 Forager Window Jar&trade; Guide</strong> and <a href="../bammies/">Bammies™ &amp; Freebies</a> accessible for kids, students, and community members.
     </div>
   </section>
+
 </div>
 
 <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
@@ -496,7 +183,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="../" class="logo">
-          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
         <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
@@ -506,8 +193,8 @@
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
-        <a href="./">Resources</a>
+        <a href="../resources/">Resources</a>
+        <a href="../bammies/" class="footer-lab">Bammies™ &amp; Freebies</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
@@ -517,7 +204,7 @@
         <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+        <a href="../questionnaire/">Sensory Match Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -535,14 +222,14 @@
         <a href="../ethics/">Ethics Charter</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../terms/">Terms of Use</a>
-        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+        <a href="mailto:info@biophilic-anchor-method.com">✉️ info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+        <div style="font-size: 0.75rem; max-width: 800px; line-height: 1.5; color: var(--text-muted, #9ca3af);">
           <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
         </div>
       </div>
@@ -557,11 +244,7 @@
     const scrollBtn = document.getElementById('scrollTopBtn');
     if (!scrollBtn) return;
     const toggleBtn = () => {
-      if (window.scrollY > 300) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
     };
     window.addEventListener('scroll', toggleBtn, { passive: true });
     toggleBtn();
@@ -580,8 +263,9 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
+
 </body>
 </html>
