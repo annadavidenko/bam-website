@@ -6,36 +6,27 @@
   <title>Ethics &amp; Safety Charter | Biophilic Anchor Method™</title>
   <meta name="description" content="Biophilic Anchor Method™ (B.A.M.) Ethics &amp; Safety Charter: non-clinical boundaries, explicit 5-Elements safety, CFIA-exempt domestic biology, multi-kingdom husbandry ethics, PIPEDA zero-biometric privacy, and Ontario 988 crisis support.">
   <meta name="theme-color" content="#0a0d12">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- BAM ICON SET -->
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
-  
-  <link rel="stylesheet" href="../style.css">
-  
-  <style>
-    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;cursor:pointer;}
-    .btn-primary{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);color:#ffffff;box-shadow:0 10px 26px -10px rgba(16,185,129,.45);}
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(200,118,90,.55);color:#ffffff;}
-    .btn-ghost{background:rgba(19,26,36,.95);color:#f3f4f6;border-color:#34d399;}
-    .btn-ghost:hover{border-color:#10b981;background:rgba(16,185,129,.14);color:#ffffff;transform:translateY(-2px);}
 
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
     .charter-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2rem;}
-    .charter-card{background:linear-gradient(180deg,rgba(28,37,48,.6) 0%,rgba(19,26,36,.6) 100%);border:1px solid var(--border-color);border-radius:12px;padding:2rem;border-left:3px solid var(--accent-clay);transition:transform .3s, border-color .3s;}
-    .charter-card:hover{transform:translateX(4px);border-color:rgba(200,118,90,.5);}
-    .charter-card.bio{border-left-color:var(--accent-bio);}
-    .charter-card h3{font-size:1.15rem;margin-bottom:.75rem;color:var(--text-main);display:flex;align-items:center;gap:.5rem;}
-    .charter-card h3 span{font-size:1.2rem;color:var(--accent-clay);}
-    .charter-card.bio h3 span{color:var(--accent-bio);}
-    .charter-card p, .charter-card ul{color:var(--text-body);font-size:.95rem;line-height:1.7;}
+    .charter-card{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:12px;padding:2rem;border-top:3px solid var(--accent-clay);}
+    .charter-card.bio{border-top-color:var(--accent-bio);}
+    .charter-card h3{font-size:1.15rem;margin-bottom:.75rem;color:var(--text-main);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+    .charter-num{font-size:.8rem;font-weight:800;letter-spacing:1px;color:var(--accent-clay);border:1px solid rgba(200,118,90,.4);border-radius:6px;padding:.15rem .45rem;}
+    .charter-card.bio .charter-num{color:var(--accent-bio);border-color:rgba(16,185,129,.4);}
+    .charter-card p,.charter-card ul{color:var(--text-body);font-size:.95rem;line-height:1.7;}
     .charter-card ul{padding-left:1.5rem;margin-top:.5rem;}
     .charter-card li{margin-bottom:.4rem;}
-
-    .scroll-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:46px;height:46px;border-radius:999px;border:1px solid var(--accent-bio,#10b981);background:rgba(19,26,36,.95);color:#ffffff;font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:998;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.45);}
-    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
-    .scroll-top-btn:hover{background:linear-gradient(135deg,#c8765a 0%,#10b981 100%);transform:translateY(-2px);}
   </style>
 </head>
 <body>
@@ -44,9 +35,9 @@
 <div class="container">
 
   <!-- GLOBAL NAVIGATION -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <a href="../" class="logo">
-      <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+      <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -57,23 +48,22 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+      <a href="../partners/" class="nav-strong">Partners<span class="nav-long"> (Clinics, Offices &amp; Makers)</span></a>
       <a href="../resources/">Resources</a>
       <a href="../about/">About</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
+      <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">Sensory Match Quiz</a>
     </div>
   </nav>
-
-  <header class="page-header fade-up" id="main-content">
+  <header class="page-header" id="main-content">
     <a href="../" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
-    <div class="page-label">🛡️ Operational Commitments</div>
+    <div class="page-label"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Operational Commitments</div>
     <h1>Ethics &amp; Safety Charter</h1>
     <p class="page-lead">
-      <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong> is 100% non-clinical educational hardware and environmental sensory design (&ldquo;teachers, not doctors&rdquo;). We do not diagnose, treat, cure, or prevent any medical condition. Every product, guide, <strong>2-year R&amp;D &amp; 4-book runway</strong> item (2027 target series with HELIX launch mentorship and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>), and B2B partnership operated by <strong>Karma Strategic Intelligence Inc.</strong> (<strong>Bio Primary, Techno Secondary</strong>) is governed by six non-negotiable safety and ethical standards.
+      <strong>Biophilic Anchor Method&trade; (B.A.M.)</strong> is 100% non-clinical educational hardware and environmental sensory design (&ldquo;teachers, not doctors&rdquo;). We do not diagnose, treat, cure, or prevent any medical condition. Every product, guide, <strong>2-year R&amp;D &amp; 4-book runway</strong> item (2027 target series with HELIX launch mentorship and <a href="../bammies/">Bammies™ &amp; Freebies</a>), and B2B partnership operated by <strong>Karma Strategic Intelligence Inc.</strong> (<strong>Bio Primary, Techno Secondary</strong>) is governed by six non-negotiable safety and ethical standards.
     </p>
   </header>
 
@@ -85,27 +75,24 @@
     </p>
 
     <div class="charter-grid">
-      <!-- 1 -->
       <div class="charter-card">
-        <h3><span>01.</span> <span aria-hidden="true">🩺</span> Non-Clinical Firewall &amp; Mandatory Crisis Support</h3>
+        <h3><span class="charter-num">01</span> <span aria-hidden="true">🩺</span> Non-Clinical Firewall &amp; Mandatory Crisis Support</h3>
         <p>B.A.M.&trade; is strictly environmental sensory education&mdash;never a medical device, never a medical prescription, never an AODA Service Animal, and never an Emotional Support Animal (ESA). We are not an emergency service or crisis intervention provider.</p>
-        <p style="margin-top: 0.75rem;"><strong>🛡️ Ontario Crisis Support Catch:</strong> Every digital quiz, printable <em>Environmental Sensory Blueprint</em>, and printed guide prominently displays the <strong>988 Suicide Crisis Helpline</strong> (call or text 988) and <strong>ConnexOntario (1-866-531-2600)</strong> for anyone experiencing severe distress.</p>
+        <p style="margin-top: 0.75rem;"><strong><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Ontario Crisis Support Catch:</strong> Every digital quiz, printable <em>Environmental Sensory Blueprint</em>, and printed guide prominently displays the <strong>988 Suicide Crisis Helpline</strong> (call or text 988) and <strong>ConnexOntario (1-866-531-2600)</strong> for anyone experiencing severe distress.</p>
       </div>
 
-      <!-- 2 -->
       <div class="charter-card bio">
-        <h3><span>02.</span> <span aria-hidden="true">✨</span> Physical Safety &amp; Explicit 5-Elements Definition</h3>
+        <h3><span class="charter-num">02</span> <span aria-hidden="true">✨</span> Physical Safety &amp; Explicit 5-Elements Definition</h3>
         <p>Every B.A.M.&trade; module is engineered for safe, calm indoor placement in clinics, offices, schools, and homes:</p>
         <ul>
           <li><strong>✨ Fire Element Explicitly Defined:</strong> In our 5-Elements standard, &ldquo;Fire&rdquo; refers strictly to <strong>natural daylight timing, gentle thermal contrast, and visual energy cues&mdash;never open flame, candles, or heat hazards</strong>.</li>
-          <li><strong>🛡️ Child-Safe Locking Vessels &amp; Sterile Mode:</strong> Tier 1 and Tier 2 desk vessels utilize child-safe locking lids, and our 9-Node Blueprint Quiz includes a one-click <strong>Sterile Environment Mode</strong> for sensitive spaces. Small mineral stones should be kept out of reach of young children.</li>
+          <li><strong><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Child-Safe Locking Vessels &amp; Sterile Mode:</strong> Tier 1 and Tier 2 desk vessels utilize child-safe locking lids, and our Sensory Match Quiz includes a one-click <strong>Sterile Environment Mode</strong> for sensitive spaces. Small mineral stones should be kept out of reach of young children.</li>
           <li><strong>🔬 Liability Coverage:</strong> Karma Strategic Intelligence Inc. binds $2,000,000 Commercial General Liability (CGL) &amp; Product Liability Insurance prior to commercial delivery.</li>
         </ul>
       </div>
 
-      <!-- 3 -->
       <div class="charter-card">
-        <h3><span>03.</span> <span aria-hidden="true">🌱</span> Biosecurity, Domestic Species &amp; Multi-Kingdom Stewardship</h3>
+        <h3><span class="charter-num">03</span> <span aria-hidden="true"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span> Biosecurity, Domestic Species &amp; Multi-Kingdom Stewardship</h3>
         <p>Across our 42 Bio-Domes / Biopods taxonomy (Flora, Fauna, Insecta &amp; Micro-Fauna, Mineralia), we strictly protect Canadian ecosystems and uphold ethical stewardship across plants, micro-fauna, aquatics, reptiles, and minerals:</p>
         <ul>
           <li><strong>🌿 100% CFIA-Exempt Desk Biology:</strong> Standard desk pods source only domestically established Canadian hardy mosses and temperate micro-fauna from vetted Canadian breeders with written species-origin records on file.</li>
@@ -114,30 +101,27 @@
         </ul>
       </div>
 
-      <!-- 4 -->
       <div class="charter-card bio">
-        <h3><span>04.</span> <span aria-hidden="true">🌿</span> Practical Hygiene &amp; Low-Guilt Care Standards</h3>
+        <h3><span class="charter-num">04</span> <span aria-hidden="true">🌿</span> Practical Hygiene &amp; Low-Guilt Care Standards</h3>
         <p>Living soil, water, moss, and minerals require simple, realistic care habits without heavy guilt:</p>
         <ul>
-          <li>🌱 Wash hands thoroughly with soap and water after handling soil, water, substrate, or living organisms.</li>
-          <li>🧭 Follow the included placement card (avoid scorching direct sunlight and radiators) and respect your matched <strong>Lifestyle Pace</strong> and <strong>Desk Sensory Gap Score</strong>.</li>
-          <li>🪨 Keep sealed pods clean and intact; individuals with severe allergies or compromised immunity should choose a low-chore mineral/stone option or consult their healthcare provider.</li>
+          <li><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Wash hands thoroughly with soap and water after handling soil, water, substrate, or living organisms.</li>
+          <li><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Follow the included placement card (avoid scorching direct sunlight and radiators) and respect your matched <strong>Lifestyle Pace</strong> and <strong>Desk Sensory Gap Score</strong>.</li>
+          <li><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"> Keep sealed pods clean and intact; individuals with severe allergies or compromised immunity should choose a low-chore mineral/stone option or consult their healthcare provider.</li>
         </ul>
       </div>
 
-      <!-- 5 -->
       <div class="charter-card">
-        <h3><span>05.</span> <span aria-hidden="true">🛡️</span> PIPEDA Zero-Biometric Privacy</h3>
-        <p>We respect human dignity by refusing to harvest personal health data. Our <strong>9-Node Blueprint Quiz</strong> runs locally in your browser, and our optional Day 1 / Day 45 / Day 90 QR check-ins collect <strong>zero names, zero facial scans, and zero medical records</strong>&mdash;logging only anonymous room conditions and self-reported screen-break habits in full compliance with Canada&rsquo;s PIPEDA.</p>
+        <h3><span class="charter-num">05</span> <span aria-hidden="true"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span> PIPEDA Zero-Biometric Privacy</h3>
+        <p>We respect human dignity by refusing to harvest personal health data. Our <strong>Sensory Match Quiz</strong> runs locally in your browser, and our optional Day 1 / Day 45 / Day 90 QR check-ins collect <strong>zero names, zero facial scans, and zero medical records</strong>&mdash;logging only anonymous room conditions and self-reported screen-break habits in full compliance with Canada&rsquo;s PIPEDA.</p>
       </div>
 
-      <!-- 6 -->
       <div class="charter-card bio">
-        <h3><span>06.</span> <span aria-hidden="true">♻️</span> Radical Access, Circularity &amp; IP Integrity</h3>
+        <h3><span class="charter-num">06</span> <span aria-hidden="true">♻️</span> Radical Access, Circularity &amp; IP Integrity</h3>
         <p>We commit to keeping sensory literacy accessible and environmentally responsible across our 2-year R&amp;D &amp; 4-book runway:</p>
         <ul>
-          <li><strong>🌱 $0 Access Tier &amp; Freebies:</strong> Our free <em>Forager Window Jar&trade; Guide</em> and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> starter items ensure kids, students, and households are never priced out.</li>
-          <li><strong>🪨 Prioritizing Natural Materials &amp; Honest Testing:</strong> We prioritize natural materials (stone, local Ontario ceramics, glass, and durable components), avoid unnecessary plastic, and test components honestly rather than making blanket plastic-free claims.</li>
+          <li><strong><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> $0 Access Tier &amp; Freebies:</strong> Our free <em>Forager Window Jar&trade; Guide</em> and <a href="../bammies/">Bammies™ &amp; Freebies</a> starter items ensure kids, students, and households are never priced out.</li>
+          <li><strong><img src="../crystal-icon.png" alt="" aria-hidden="true" class="inline-ui-icon bam-ui-icon" width="20" height="20"> Prioritizing Natural Materials &amp; Honest Testing:</strong> We prioritize natural materials (stone, local Ontario ceramics, glass, and durable components), avoid unnecessary plastic, and test components honestly rather than making blanket plastic-free claims.</li>
           <li><strong>📖 Brand, Book &amp; Method Integrity:</strong> Protected under CIPO Reg. No. 1,251,262 (TMA 1,251,262) and Zenodo so our non-clinical safety standards are never diluted by unauthorized commercial copycats.</li>
         </ul>
       </div>
@@ -145,18 +129,17 @@
   </section>
 
   <section class="fade-up" style="border-bottom:none;">
-    <div class="cta-panel" style="background:linear-gradient(135deg,rgba(200,118,90,.08) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(200,118,90,.3);border-radius:16px;padding:3rem;text-align:center;margin-top:2rem;">
-      <h2 style="margin-bottom:1rem;">🧭 Questions About Our Safety or Ethics?</h2>
-      <p style="color:var(--text-body);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;">
-        If you are an Ontario Occupational Therapist, office operations lead, family, or partner with questions about our non-clinical firewall, biosecurity compliance, or PIPEDA privacy standards, reach out anytime.
-      </p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <div class="cta-panel">
+      <h2><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Questions About Our Safety or Ethics?</h2>
+      <p>If you are an Ontario Occupational Therapist, office operations lead, family, or partner with questions about our non-clinical firewall, biosecurity compliance, or PIPEDA privacy standards, reach out anytime.</p>
+      <div class="cta-actions">
         <a href="mailto:info@biophilic-anchor-method.com?subject=Ethics%20%26%20Safety%20Charter%20Inquiry" class="btn btn-primary">✉️ Contact Our Team &rarr;</a>
         <a href="../evidence-base/" class="btn btn-ghost">🔬 View the Biophysical Evidence Base</a>
         <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
       </div>
     </div>
   </section>
+
 </div>
 
 <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
@@ -167,53 +150,58 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="../" class="logo">
-          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
         <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
       </div>
+
       <div class="footer-col">
         <h5>Company</h5>
         <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
         <a href="../resources/">Resources</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
+        <a href="../bammies/" class="footer-lab">Bammies™ &amp; Freebies</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
+
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+        <a href="../questionnaire/">Sensory Match Quiz</a>
       </div>
+
       <div class="footer-col">
         <h5>Legal &amp; Ethics</h5>
         <a href="../ip-terms/">IP &amp; Terms</a>
-        <a href="./">Ethics Charter</a>
+        <a href="../ethics/">Ethics Charter</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../terms/">Terms of Use</a>
       </div>
     </div>
+
     <div class="footer-bottom">
       <div class="footer-legal-links">
         <a href="../ip-terms/">IP &amp; Terms</a>
-        <a href="./">Ethics Charter</a>
+        <a href="../ethics/">Ethics Charter</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../terms/">Terms of Use</a>
-        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+        <a href="mailto:info@biophilic-anchor-method.com">✉️ info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+        <div style="font-size: 0.75rem; max-width: 800px; line-height: 1.5; color: var(--text-muted, #9ca3af);">
           <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
         </div>
       </div>
     </div>
+
     <div id="google_translate_element"></div>
   </div>
 </footer>
@@ -223,11 +211,7 @@
     const scrollBtn = document.getElementById('scrollTopBtn');
     if (!scrollBtn) return;
     const toggleBtn = () => {
-      if (window.scrollY > 300) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
     };
     window.addEventListener('scroll', toggleBtn, { passive: true });
     toggleBtn();
@@ -246,7 +230,9 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 <script src="../script.js"></script>
+
 </body>
 </html>
