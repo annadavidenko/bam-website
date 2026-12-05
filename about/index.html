@@ -9,413 +9,62 @@
   <meta property="og:title" content="About | Biophilic Anchor Method™">
   <meta property="og:description" content="Engineered out of 224 hospital days and 11 live Ontario bio-labs — Bio Primary, Techno Secondary.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../2bam.png">
+  <meta property="og:image" content="../android-chrome-512x512.png">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <!-- BAM ICON SET -->
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
 
-  <!-- EXTERNAL STYLESHEET -->
   <link rel="stylesheet" href="../style.css">
 
-  <!-- PAGE-SPECIFIC STYLES & CRITICAL FALLBACKS -->
   <style>
-    .skip-link {
-      position: fixed;
-      top: -120px;
-      left: 1rem;
-      background: #10b981;
-      color: #0a0d12;
-      padding: 0.75rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 700;
-      z-index: 9999;
-      text-decoration: none;
-      transition: top 0.2s ease;
-    }
-    .skip-link:focus {
-      top: 1rem;
-    }
+    .founder-card{display:grid;grid-template-columns:280px 1fr;gap:3rem;align-items:start;padding:3rem;background:var(--bg-panel);border:1px solid var(--border-color);border-radius:16px;}
+    .founder-avatar{width:100%;aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;background:#e8e4d9;display:flex;align-items:center;justify-content:center;}
+    .founder-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;position:relative;z-index:1;}
+    .founder-avatar::before{content:'AD';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;font-weight:900;color:#0a0d12;letter-spacing:-.05em;z-index:0;}
+    .founder-avatar::after{content:'';position:absolute;inset:0;border-radius:14px;border:1px solid rgba(255,255,255,.08);pointer-events:none;z-index:2;}
+    .founder-info h3{font-size:1.5rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.5rem;color:var(--text-main);}
+    .founder-role{color:var(--accent-clay);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;}
+    .founder-bio{color:var(--text-body);font-size:.95rem;line-height:1.7;margin-bottom:1.25rem;}
+    .founder-bio strong{color:var(--text-main);font-weight:600;}
+    .founder-quote{font-style:italic;color:var(--text-main);border-left:3px solid var(--accent-clay);padding-left:1rem;}
+    .credential-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+    .credential{font-size:.75rem;padding:.4rem .8rem;background:rgba(212,165,116,.08);border:1px solid rgba(212,165,116,.3);border-radius:6px;color:var(--accent-sand);font-weight:600;}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.9rem 1.5rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.45);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -10px rgba(200, 118, 90, 0.55);
-      color: #ffffff;
-    }
-    .btn-ghost {
-      background: rgba(19, 26, 36, 0.92);
-      color: #f3f4f6;
-      border-color: #374151;
-    }
-    .btn-ghost:hover {
-      border-color: #10b981;
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
+    .pillar-mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
+    .pillar-mini{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:14px;padding:1.75rem;transition:transform .3s,border-color .3s;}
+    .pillar-mini:hover{transform:translateY(-3px);border-color:rgba(200,118,90,.45);}
+    .pillar-mini-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(200,118,90,.1);border:1px solid rgba(200,118,90,.25);margin-bottom:1rem;font-size:1.35rem;}
+    .pillar-mini h4{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--text-main);}
+    .pillar-mini p{color:var(--text-body);font-size:.88rem;line-height:1.65;margin:0;}
 
-    .founder-card {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 3rem;
-      align-items: start;
-      padding: 3rem;
-      background: linear-gradient(135deg, rgba(28, 37, 48, 0.75) 0%, rgba(19, 26, 36, 0.85) 100%);
-      border: 1px solid var(--border-color, #1f2937);
-      border-radius: 16px;
-      backdrop-filter: blur(12px);
-    }
-    .founder-avatar {
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 14px;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--accent-clay, #c8765a), var(--accent-bio, #10b981));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 20px 60px -20px rgba(200, 118, 90, 0.45);
-    }
-    .founder-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(0.98) contrast(1.03) brightness(0.98);
-      position: relative;
-      z-index: 1;
-    }
-    .founder-avatar::before {
-      content: 'AD';
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -0.05em;
-      z-index: 0;
-    }
-    .founder-avatar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.3);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .founder-info h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-main, #f3f4f6);
-    }
-    .founder-role {
-      color: var(--accent-clay, #c8765a);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    .founder-bio {
-      color: var(--text-body, #d4d7dc);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
-    .founder-bio strong {
-      color: var(--text-main, #f3f4f6);
-      font-weight: 600;
-    }
-    .credential-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .credential {
-      font-size: 0.72rem;
-      padding: 0.4rem 0.8rem;
-      background: rgba(200, 118, 90, 0.08);
-      border: 1px solid rgba(200, 118, 90, 0.2);
-      border-radius: 6px;
-      color: #fcd34d;
-      font-weight: 500;
-    }
-    .pillar-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-    .pillar-mini {
-      background: linear-gradient(180deg, rgba(28, 37, 48, 0.82) 0%, rgba(19, 26, 36, 0.9) 100%);
-      border: 1px solid var(--border-color, #1f2937);
-      border-radius: 14px;
-      padding: 1.75rem;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    }
-    .pillar-mini:hover {
-      transform: translateY(-3px);
-      border-color: rgba(200, 118, 90, 0.4);
-      box-shadow: 0 20px 40px -20px rgba(200, 118, 90, 0.45);
-    }
-    .pillar-mini-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(200, 118, 90, 0.1);
-      border: 1px solid rgba(200, 118, 90, 0.25);
-      color: var(--accent-clay, #c8765a);
-      margin-bottom: 1rem;
-      font-size: 1.35rem;
-    }
-    .pillar-mini h4 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--text-main, #f3f4f6);
-    }
-    .pillar-mini p {
-      color: var(--text-body, #d4d7dc);
-      font-size: 0.88rem;
-      line-height: 1.65;
-      margin: 0;
-    }
-    .timeline {
-      display: grid;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      background: rgba(28, 37, 48, 0.65);
-      border: 1px solid var(--border-color, #1f2937);
-      border-radius: 12px;
-      border-left: 3px solid var(--accent-clay, #c8765a);
-    }
-    .timeline-year {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--accent-clay, #c8765a);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-    }
-    .timeline-text {
-      color: var(--text-body, #d4d7dc);
-      font-size: 0.92rem;
-      line-height: 1.65;
-    }
-    .cta-panel {
-      background: linear-gradient(135deg, rgba(200, 118, 90, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
-      border: 1px solid rgba(200, 118, 90, 0.35);
-      border-radius: 16px;
-      padding: 3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-panel h2 {
-      margin-bottom: 1rem;
-      color: var(--text-main, #f3f4f6);
-    }
-    .cta-panel p {
-      color: var(--text-body, #d4d7dc);
-      max-width: 580px;
-      margin: 0 auto 2rem;
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-    .cta-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .timeline{display:grid;gap:1rem;margin-top:2rem;}
+    .timeline-item{display:grid;grid-template-columns:155px 1fr;gap:1.5rem;padding:1.5rem;background:var(--bg-panel);border:1px solid var(--border-color);border-radius:12px;}
+    .timeline-year{font-size:.82rem;font-weight:800;color:var(--accent-clay);letter-spacing:1px;text-transform:uppercase;display:flex;align-items:flex-start;gap:.45rem;}
+    .timeline-text{color:var(--text-body);font-size:.92rem;line-height:1.65;}
+    .timeline-text strong{color:var(--text-main);}
 
-    /* SCROLL TO TOP BUTTON */
-    .scroll-top-btn {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-bio, #10b981);
-      background: rgba(19, 26, 36, 0.95);
-      color: #ffffff;
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 998;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    @media(max-width:1024px){.pillar-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:900px){
+      .founder-card{grid-template-columns:1fr;padding:1.75rem;}
+      .founder-avatar{max-width:240px;}
+      .timeline-item{grid-template-columns:1fr;gap:.5rem;}
     }
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    .scroll-top-btn:hover {
-      background: linear-gradient(135deg, #c8765a 0%, #10b981 100%);
-      transform: translateY(-2px);
-    }
-
-    /* FOOTER FALLBACK STYLING */
-    footer {
-      margin-top: 4rem;
-      padding: 3rem 0 2.5rem;
-      border-top: 1px solid var(--border-color, #1f2937);
-      background: rgba(10, 13, 18, 0.95);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr);
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-    }
-    .footer-brand p {
-      font-size: 0.88rem;
-      color: var(--text-muted, #9ca3af);
-      line-height: 1.6;
-      margin-top: 0.85rem;
-      max-width: 340px;
-    }
-    .footer-col h5 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text-main, #f3f4f6);
-      margin: 0 0 0.9rem;
-    }
-    .footer-col a {
-      display: block;
-      color: var(--text-body, #d4d7dc);
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 0.55rem;
-    }
-    .footer-col a:hover {
-      color: var(--accent-bio, #10b981);
-      text-decoration: underline;
-    }
-    .footer-bottom {
-      border-top: 1px solid var(--border-color, #1f2937);
-      padding-top: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-align: center;
-    }
-    .footer-legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .footer-legal-links a {
-      color: var(--accent-bio, #34d399);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .footer-legal-links a:hover {
-      text-decoration: underline;
-    }
-    .footer-disclaimer {
-      font-size: 0.8rem;
-      color: var(--text-muted, #9ca3af);
-      line-height: 1.6;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .footer-copyright {
-      font-size: 0.8rem;
-      color: var(--text-muted, #9ca3af);
-    }
-
-    @media (max-width: 1024px) {
-      .pillar-mini-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 900px) {
-      .founder-card {
-        grid-template-columns: 1fr;
-        padding: 1.75rem;
-      }
-      .founder-avatar {
-        max-width: 240px;
-      }
-      .timeline-item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    @media (max-width: 600px) {
-      .pillar-mini-grid {
-        grid-template-columns: 1fr;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media(max-width:600px){.pillar-mini-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
-
 <div class="container">
 
   <!-- GLOBAL NAVIGATION -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <a href="../" class="logo">
-      <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+      <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
       <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -426,23 +75,23 @@
     <div class="nav-links">
       <a href="../#framework">The Method</a>
       <a href="../products/">Products</a>
-      <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+      <a href="../partners/" class="nav-strong">Partners<span class="nav-long"> (Clinics, Offices &amp; Makers)</span></a>
       <a href="../resources/">Resources</a>
-      <a href="./">About</a>
-      <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
-      <a href="../questionnaire/" class="nav-cta">9-Node Blueprint Quiz</a>
+      <a href="../about/" aria-current="page">About</a>
+      <a href="../bammies/" class="nav-lab">Bammies™ &amp; Freebies</a>
+      <a href="../questionnaire/" class="nav-cta">Sensory Match Quiz</a>
     </div>
   </nav>
 
   <header class="page-header" id="main-content">
     <a href="../" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       Back to Home
     </a>
     <div class="page-label">🌿 About B.A.M.&trade; &middot; Bio Primary, Techno Secondary</div>
     <h1>
       Biology Primary. Techno Secondary.<br>
-      <span class="gradient">The Geoeconomic Motherboard.</span>
+      <span class="accent">The Geoeconomic Motherboard.</span>
     </h1>
     <p class="page-lead">
       Operated by <strong>Karma Strategic Intelligence Inc.</strong> (Federal Corp. #1001472307; CIPO Trademark Reg. No. 1,251,262 / TMA 1,251,262; Zenodo DOI: 10.5281/zenodo.23674562) across a <strong>2-year R&amp;D &amp; 4-book runway</strong> (2027 target 4-Volume B.A.M. Book Series with <strong>HELIX</strong> launch mentorship), the Biophilic Anchor Method&trade; bridges forensic systems analysis, 33-sense biophysical design, and circular Ontario craftsmanship&mdash;connecting <strong>42 Bio-Domes / Biopods</strong> (Flora, Fauna, Insecta &amp; Micro-Fauna, Mineralia) with local makers and breeders to build non-clinical sensory infrastructure (&ldquo;teachers, not doctors&rdquo;) while prioritizing natural materials, avoiding unnecessary plastic, and testing components honestly under <strong>PIPEDA zero-biometric privacy</strong>.
@@ -457,10 +106,10 @@
     <div class="founder-card">
       <div class="founder-avatar"><img src="../annaD.jpg" alt="Anna Davidenko, Founder &amp; CEO of Biophilic Anchor Method"></div>
       <div class="founder-info">
-        <h3><span aria-hidden="true">🧭</span> Forensic Systems Architect</h3>
+        <h3><span aria-hidden="true"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span> Forensic Systems Architect</h3>
         <div class="founder-role">Founder &amp; CEO &middot; Karma Strategic Intelligence Inc.</div>
 
-        <p class="founder-bio" style="font-style: italic; color: var(--text-main, #f3f4f6); border-left: 3px solid var(--accent-clay, #c8765a); padding-left: 1rem;">
+        <p class="founder-bio founder-quote">
           &ldquo;I spent 224 days in a hospital bed watching sterile rooms fail to support the human spirit&mdash;and discovered firsthand how living ecosystems, aquatics, reptiles, and tactile natural materials restore rhythm and curiosity. B.A.M. is my life&rsquo;s legacy to ensure no one&mdash;kids, families, or adults&mdash;has to live or work inside an empty, disconnected box.&rdquo;
         </p>
 
@@ -477,7 +126,7 @@
           <span class="credential">📖 Dual 4.0 GPA &mdash; Seneca Polytechnic (IMD &amp; BCIA)</span>
           <span class="credential">🩺 Addictions &amp; Community Services (Honours)</span>
           <span class="credential">🌿 224 Hospital Days &middot; 11 Live Bio-Labs</span>
-          <span class="credential">🛡️ CIPO Reg. TMA 1,251,262</span>
+          <span class="credential"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> CIPO Reg. TMA 1,251,262</span>
         </div>
       </div>
     </div>
@@ -485,17 +134,17 @@
 
   <!-- PHILOSOPHY -->
   <section class="fade-up">
-    <div class="section-header">🌱 The Core Thesis &middot; Bio Primary, Techno Secondary</div>
+    <div class="section-header"><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> The Core Thesis &middot; Bio Primary, Techno Secondary</div>
     <h2>We Already Have the Stuff. Now We Connect It to Biology.</h2>
     <p class="section-lead">
       Modern populations spend roughly <strong>90% of daily life indoors</strong> staring at flat, backlit glass. Flat screens engage only a small slice of our <strong>33</strong> biological sensory sub-modalities, leaving tactile, thermal, acoustic, and spatial channels under-stimulated.
     </p>
     <p class="section-lead">
-      Digital wellness apps try to fix screen burnout by forcing you to stare at another screen&mdash;leading to Week-2 abandonment. B.A.M.&trade; flips the hierarchy: <strong>Biology is primary, technology is secondary</strong>. Using our <strong>9-Node Blueprint Quiz</strong> (including Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score) as a lightweight routing tool, we connect <strong>42 Bio-Domes / Biopods</strong> and <a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a> with existing Ontario ceramicists, makers, rock/mineral suppliers, and vetted plant, aquatic, reptile, and micro-fauna breeders into calm, analog-first setups that encourage curiosity and letting go without guilt.
+      Digital wellness apps try to fix screen burnout by forcing you to stare at another screen&mdash;leading to Week-2 abandonment. B.A.M.&trade; flips the hierarchy: <strong>Biology is primary, technology is secondary</strong>. Using our <strong>Sensory Match Quiz</strong> (including Sterile Mode, Lifestyle Pace, and Desk Sensory Gap Score) as a lightweight routing tool, we connect <strong>42 Bio-Domes / Biopods</strong> and <a href="../bammies/">Bammies™ &amp; Freebies</a> with existing Ontario ceramicists, makers, rock/mineral suppliers, and vetted plant, aquatic, reptile, and micro-fauna breeders into calm, analog-first setups that encourage curiosity and letting go without guilt.
     </p>
 
     <div class="highlight-box bio" style="margin-top: 1rem;">
-      <strong>🌍 Shared Biological Architecture &amp; 5 Elements:</strong> Both human biology and living ecosystems share foundational chemical elements&mdash;<strong>Carbon, Hydrogen, Oxygen, Nitrogen, and Phosphorus (C, H, O, N, P)</strong>. B.A.M.&trade; balances five corresponding environmental inputs (Water, Air, Fire [strictly natural daylight or gentle thermal cues&mdash;never open flame or candles], Soil, and Minerals) across 42 bio-domes to align internal human rhythms with external natural cues.
+      <strong><img src="../sprout-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Shared Biological Architecture &amp; 5 Elements:</strong> Both human biology and living ecosystems share foundational chemical elements&mdash;<strong>Carbon, Hydrogen, Oxygen, Nitrogen, and Phosphorus (C, H, O, N, P)</strong>. B.A.M.&trade; balances five corresponding environmental inputs (Water, Air, Fire [strictly natural daylight or gentle thermal cues&mdash;never open flame or candles], Soil, and Minerals) across 42 bio-domes to align internal human rhythms with external natural cues.
     </div>
   </section>
 
@@ -519,7 +168,7 @@
         <p>Spans live plants &amp; moss (Flora), aquatics &amp; reptiles (Fauna), micro-fauna/insects (Insecta), and rocks &amp; minerals (Mineralia)&mdash;matched to your Lifestyle Pace and care bandwidth.</p>
       </div>
       <div class="pillar-mini">
-        <div class="pillar-mini-icon" aria-hidden="true">🧭</div>
+        <div class="pillar-mini-icon" aria-hidden="true"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></div>
         <h4>Attention Restoration</h4>
         <p>Rooted in Attention Restoration Theory: brief &ldquo;soft fascination&rdquo; with living motion, fractal greenery, and cool stone gives screen-fatigued minds a restorative pause.</p>
       </div>
@@ -536,7 +185,7 @@
     <div class="section-header clay">📖 2-Year R&amp;D &amp; 4-Book Runway</div>
     <h2>From Lived Isolation to a Circular Bio-First Motherboard &amp; 2027 Book Series.</h2>
     <p class="section-lead">
-      Every tier, 9-node blueprint step, 2-year R&amp;D concept, and 2027 book volume in B.A.M.&trade; is built around real Ontario conditions, HELIX launch mentorship, and honest material testing.
+      Every tier, blueprint step, 2-year R&amp;D concept, and 2027 book volume in B.A.M.&trade; is built around real Ontario conditions, HELIX launch mentorship, and honest material testing.
     </p>
 
     <div class="timeline">
@@ -549,11 +198,11 @@
       <div class="timeline-item">
         <div class="timeline-year"><span aria-hidden="true">🌿</span> Stage 02 &middot; System</div>
         <div class="timeline-text">
-          <strong>42 Bio-Domes &amp; 9-Node Blueprint Architecture.</strong> Organized 42 living and mineral ecosystem formats into a 9-Node Environmental Blueprint engine (featuring Lifestyle Pace, Desk Sensory Gap Score, and Sterile Environment Mode) paired with clear tiers and a 2-Year R&amp;D Lab (<a href="../bammies/" style="color: var(--accent-bio, #10b981);">Bammies™ &amp; Freebies</a>).
+          <strong>42 Bio-Domes &amp; Environmental Blueprint Architecture.</strong> Organized 42 living and mineral ecosystem formats into an Environmental Blueprint engine (featuring Lifestyle Pace, Desk Sensory Gap Score, and Sterile Environment Mode) paired with clear tiers and a 2-Year R&amp;D Lab (<a href="../bammies/">Bammies™ &amp; Freebies</a>).
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-year"><span aria-hidden="true">🛡️</span> Stage 03 &middot; IP</div>
+        <div class="timeline-year"><span aria-hidden="true"><img src="../shiled-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"></span> Stage 03 &middot; IP</div>
         <div class="timeline-text">
           <strong>Federal Incorporation &amp; CIPO IP.</strong> Incorporated Karma Strategic Intelligence Inc. (Federal Corp. #1001472307), registered Biophilic Anchor Method&trade; with CIPO (TMA 1,251,262), and archived core documentation via Zenodo under HELIX launch mentorship.
         </div>
@@ -570,20 +219,19 @@
   <!-- CTA -->
   <section style="border-bottom: none;" class="fade-up">
     <div class="cta-panel">
-      <h2>🧭 Explore Your Path With B.A.M.&trade;</h2>
+      <h2><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Explore Your Path With B.A.M.&trade;</h2>
       <p>
-        Take our 9-Node Blueprint Quiz, explore Bammies™ &amp; Freebies (2-year R&amp;D) &amp; 42 Bio-Domes, or review our clinic, maker, and investor pages.
+        Take our Sensory Match Quiz, explore Bammies™ &amp; Freebies (2-year R&amp;D) &amp; 42 Bio-Domes, or review our clinic, maker, and investor pages.
       </p>
       <div class="cta-actions">
-        <a href="../questionnaire/" class="btn btn-primary">🧭 9-Node Blueprint Quiz &rarr;</a>
+        <a href="../questionnaire/" class="btn btn-primary"><img src="../compass-icon.png" alt="" aria-hidden="true" class="bam-ui-icon" width="20" height="20"> Take the Sensory Match Quiz &rarr;</a>
         <a href="../bammies/" class="btn btn-ghost">✨ Bammies™ &amp; Freebies</a>
         <a href="../evidence-base/" class="btn btn-ghost">🔬 Evidence Base</a>
-        <a href="../partners/" class="btn btn-ghost">🤝 Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../partners/" class="btn btn-ghost">🏢 Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../investors/" class="btn btn-ghost">📖 For Investors</a>
       </div>
     </div>
   </section>
-
 </div>
 
 <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">&uarr;</button>
@@ -594,7 +242,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="../" class="logo">
-          <img src="../2bam.png" alt="BAM Logo" class="logo-img">
+          <img src="../2bam-176.png" alt="BAM Logo" class="logo-img">
           <span class="logo-text">BAM<span class="sep">//</span>Biophilic Anchor Method</span>
         </a>
         <p>Nature-Assisted Regulation (NAR), engineered through living Ontario micro-ecosystems and circular material design. Operated by Karma Strategic Intelligence Inc., Midhurst / Barrie, Ontario.</p>
@@ -602,20 +250,20 @@
 
       <div class="footer-col">
         <h5>Company</h5>
-        <a href="./">About BAM</a>
+        <a href="../about/">About BAM</a>
         <a href="../products/">Products</a>
-        <a href="../bammies/" style="color: var(--accent-bio, #10b981); font-weight: 700;">Bammies™ &amp; Freebies</a>
         <a href="../resources/">Resources</a>
+        <a href="../bammies/" class="footer-lab">Bammies™ &amp; Freebies</a>
         <a href="../impact/">Community Impact</a>
         <a href="../faq/">FAQ</a>
       </div>
 
       <div class="footer-col">
         <h5>Audiences</h5>
-        <a href="../partners/" style="font-weight: 700;">Partners (Clinics, Offices &amp; Makers)</a>
+        <a href="../partners/">Partners (Clinics, Offices &amp; Makers)</a>
         <a href="../evidence-base/">Evidence Base</a>
         <a href="../investors/">Investors</a>
-        <a href="../questionnaire/">9-Node Blueprint Quiz</a>
+        <a href="../questionnaire/">Sensory Match Quiz</a>
       </div>
 
       <div class="footer-col">
@@ -633,14 +281,14 @@
         <a href="../ethics/">Ethics Charter</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../terms/">Terms of Use</a>
-        <a href="mailto:info@biophilic-anchor-method.com">info@biophilic-anchor-method.com</a>
+        <a href="mailto:info@biophilic-anchor-method.com">✉️ info@biophilic-anchor-method.com</a>
       </div>
       <div class="footer-disclaimer">
-        <strong style="color: var(--text-muted, #9ca3af);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. <strong>Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
+        <strong style="color: var(--text-main, #f3f4f6);">Educational &amp; Non-Clinical Disclaimer:</strong> Biophilic Anchor Method&trade; (B.A.M.) is 100% non-clinical educational hardware and environmental design (&ldquo;teachers, not doctors&rdquo;). We are not a licensed medical, psychological, or veterinary provider. B.A.M. is not a medical device, an AODA Service Animal, or an Emotional Support Animal (ESA), and does not diagnose, treat, cure, or prevent any condition. Living-system configurations follow responsible husbandry and non-clinical educational guidance. Wash hands after handling soil, water, or living organisms. Digital check-ins follow PIPEDA zero-biometric privacy. <strong style="color: var(--text-main, #f3f4f6);">Crisis Support (Ontario):</strong> If you or someone you know is in distress, call or text <strong>988</strong> (Suicide Crisis Helpline) or contact <strong>ConnexOntario at 1-866-531-2600</strong>.
       </div>
       <div class="footer-copyright">
         <div>&copy; 2026 Karma Strategic Intelligence Inc. &middot; Federal Corp #1001472307 &middot; Midhurst / Barrie, ON</div>
-        <div style="margin-top: 0.5rem; font-size: 0.75rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; color: var(--text-muted, #9ca3af);">
+        <div style="font-size: 0.75rem; max-width: 800px; line-height: 1.5; color: var(--text-muted, #9ca3af);">
           <strong style="color: var(--text-main, #f3f4f6);">Intellectual Property Notice:</strong> Biophilic Anchor Method&trade; (B.A.M.) and Anchored Biome Pod&trade; are proprietary marks of Karma Strategic Intelligence Inc. CIPO Reg. No. 1,251,262 (TMA 1,251,262). Archived via Zenodo (DOI: 10.5281/zenodo.23674562). All Rights Reserved.
         </div>
       </div>
@@ -655,11 +303,7 @@
     const scrollBtn = document.getElementById('scrollTopBtn');
     if (!scrollBtn) return;
     const toggleBtn = () => {
-      if (window.scrollY > 300) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
     };
     window.addEventListener('scroll', toggleBtn, { passive: true });
     toggleBtn();
@@ -678,9 +322,8 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script src="../script.js"></script>
-
 </body>
 </html>
