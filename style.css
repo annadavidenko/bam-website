@@ -1264,3 +1264,11 @@ html.a11y-motion .fade-in, html.a11y-motion [class*="fade"] { opacity: 1 !import
 /* Nav row 2 hard guard: always its own line, never inline */
 .nav > .nav-sub { flex: 0 0 100%; order: 99; }
 .nav-sub a { text-decoration: none !important; }
+
+/* Language picker (drives Google Translate via cookie) */
+.a11y-lang-label{display:block;font-size:.8rem;color:var(--text-muted);margin-bottom:.35rem;}
+.a11y-lang{width:100%;min-height:44px;padding:.5rem .6rem;border-radius:8px;background:#0a0d12;color:var(--text-main);border:1px solid var(--border-color);font:inherit;cursor:pointer;}
+#google_translate_element{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important;}
+.goog-text-highlight{background:none!important;box-shadow:none!important;}
+html body{top:0!important;position:static!important;}
