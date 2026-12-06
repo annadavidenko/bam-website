@@ -8,11 +8,11 @@ let sterileModeActive = false;
 const bammiesTrackCopy = {
   'moss-rock-eyes': {
     title: '🌿 Moss-Rock Bammie (Eyes Only · Light-Powered)',
-    detail: 'Pairs smooth natural stone and moss with blinking mini digital eyes powered by indoor grow light or sunlight via a capacitor, plus kid-friendly rock, moss, and sensory facts.'
+    detail: 'Pairs smooth natural stone and moss with soft glowing eyes (no screen) powered by indoor grow light or sunlight via a capacitor, plus kid-friendly rock, moss, and sensory facts.'
   },
   'plant-eyes-quotes': {
     title: '🌱 Living Plant Bammie (Eyes + Affirmation Quotes)',
-    detail: 'Combines a compact living plant/moss vessel with a low-power display showing eyes, gentle affirmations, water/light nudges, and plant/ecosystem facts under grow or window light.'
+    detail: 'Combines a compact living plant/moss vessel with soft glowing eyes, swappable printed affirmation and plant-fact cards, and a simple light cue when water or light runs low. No screen, no app, no Wi-Fi.'
   },
   'heartbeat-studio': {
     title: '✨ Silent "Heartbeat" + Custom Eyes/Quotes Studio',
@@ -327,7 +327,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
     : "Amber Chill-Out Lens (warm evening wind-down)";
   const protos = {
     wall: { name: "B'Blocks™ Sensory Wall", why: "You picked a space with only wall room free. B'Blocks™ are modular 12×12\" wall blocks (moss, stone, geode) that mount on the wall with zero desk or floor space.", href: "../products/#sensory-wall", cta: "See the Sensory Wall →" },
-    bammies: { name: "Bammies™ (Screen-Free Desk Companion)", why: "You want a gentle desk buddy without live care. Bammies™ are light-powered moss-rock companions with blinking eyes and kind quotes. No app, no Wi-Fi.", href: "../bammies/", cta: "Meet the Bammies →" },
+    bammies: { name: "Bammies™ (Screen-Free Desk Companion)", why: "You want a gentle desk buddy without live care. Bammies™ are light-powered moss-rock companions with soft glowing eyes and printed kind-message cards. No app, no Wi-Fi.", href: "../bammies/", cta: "Meet the Bammies →" },
     blenz: { name: "B'Lenz™ (“Be a Lenz”)", why: "Your answers point to tired, glare-strained eyes. B'Lenz™ are passive tinted lenses. Your matched mode: " + lensMode + ".", href: "../products/#blenz", cta: "See B'Lenz →" },
     biopods: { name: "42 Biopods (Full 33-Sense Taxonomy)", why: "You enjoy living detail and hands-on care. Explore all 42 Bio-Domes / Biopods to find your next living anchor.", href: "../products/#biopods-42", cta: "Explore all 42 →" }
   };
@@ -367,7 +367,7 @@ document.getElementById('quizForm').addEventListener('submit', function (e) {
         <h4>✨ Bammies™ &amp; Freebies (2-Year R&amp;D) &amp; 42 Bio-Domes Preview</h4>
         <p><strong>Selected R&amp;D Path:</strong> ${trackInfo.title}</p>
         <p>${trackInfo.detail}</p>
-        <p><strong>Est. Bench Prototype Parts (2-Year R&amp;D):</strong> $39–$65 CAD (ceramic/stone $12–$18, moss/plant $5–$8, mini eyes/display $14–$27, solar/moisture $8–$12; excludes labour &amp; commercial scaling). <a href="../bammies/">View Full Bammies™ &amp; Freebies Page &rarr;</a></p>
+        <p><strong>Est. Bench Prototype Parts (2-Year R&amp;D):</strong> $39–$65 CAD (ceramic/stone $12–$18, moss/plant $5–$8, glow eyes &amp; printed cards $14–$27, solar/moisture $8–$12; excludes labour &amp; commercial scaling). <a href="../bammies/">View Full Bammies™ &amp; Freebies Page &rarr;</a></p>
         <p style="font-size:0.82rem;color:var(--text-muted);">Zero biometric data stored locally (PIPEDA); living animals are not recommended through the quiz for client setups; non-clinical educational R&amp;D only.</p>
       </div>
     `;
