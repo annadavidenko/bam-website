@@ -1332,14 +1332,5 @@ html body{top:0!important;position:static!important;}
 .bench-list span{color:var(--text-muted);font-size:.92rem;line-height:1.5;}
 .bench-panel .blenz-note{margin-top:auto;}
 
-/* HERO SPLIT: fill the empty right side of every page header */
-.hero-art{display:none;margin:0;}
-@media (min-width:1000px){
-  .hero-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:3rem;align-items:start;}
-  .hero-split > *{grid-column:1;}
-  .hero-split > *:not(.hero-art){justify-self:start;}
-  .hero-split > h1, .hero-split > p, .hero-split > div:not([class*="badge"]):not(.page-label){justify-self:stretch;}
-  .hero-split > .back-link{margin-bottom:1rem;}
-  .hero-split > .hero-art{display:block;grid-column:2;grid-row:1 / span 12;align-self:center;}
-  .hero-art img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px;border:1px solid var(--border-color);box-shadow:0 20px 50px rgba(0,0,0,.45);}
-}
+/* Full-width page text: align headers, leads and section text with nav/footer width */
+h1, .hero-lead, .hero-simple, .page-lead, .section-lead { max-width: none; }
