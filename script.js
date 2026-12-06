@@ -106,6 +106,22 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   apply();
 
+  const LANGS = [['en','English'],['fr','Français'],['es','Español'],['pt','Português'],['it','Italiano'],['de','Deutsch'],['uk','Українська'],['ru','Русский'],['pl','Polski'],['ar','العربية'],['fa','فارسی'],['ur','اردو'],['hi','हिन्दी'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['tl','Tagalog'],['vi','Tiếng Việt'],['zh-CN','中文 (简体)'],['zh-TW','中文 (繁體)'],['ko','한국어'],['ja','日本語'],['so','Soomaali'],['iu','ᐃᓄᒃᑎᑐᑦ Inuktitut']];
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
+  const curLang = m ? decodeURIComponent(m[1]) : 'en';
+  const setLang = (code) => {
+    const host = location.hostname;
+    const doms = ['', host, '.' + host];
+    const parts = host.split('.');
+    if (parts.length > 2) doms.push('.' + parts.slice(-2).join('.'));
+    doms.forEach(d => {
+      const dm = d ? '; domain=' + d : '';
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + dm;
+      if (code !== 'en') document.cookie = 'googtrans=/en/' + code + '; path=/' + dm;
+    });
+    location.reload();
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.createElement('button');
     btn.className = 'a11y-btn';
@@ -124,7 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
       '<div class="a11y-row"><span>Text size</span><div class="a11y-size"><button type="button" data-s="-1" aria-label="Smaller text">A&minus;</button><span class="a11y-size-val">100%</span><button type="button" data-s="1" aria-label="Larger text">A+</button></div></div>' +
       '<div class="a11y-grid">' + tog('contrast', 'High contrast') + tog('readable', 'Readable font') + tog('spacing', 'Wider spacing') + tog('links', 'Underline links') + tog('motion', 'Stop motion') + '</div>' +
       '<div class="a11y-head a11y-head-2"><strong>Language</strong></div>' +
-      '<div id="google_translate_element"></div>' +
+      '<label class="a11y-lang-label" for="a11y-lang">Translate this site</label>' +
+      '<select id="a11y-lang" class="a11y-lang">' + LANGS.map(l => '<option value="' + l[0] + '"' + (l[0] === curLang ? ' selected' : '') + '>' + l[1] + '</option>').join('') + '</select>' +
+      '<div id="google_translate_element" aria-hidden="true"></div>' +
       '<p class="a11y-note">Machine translation by Google. Your phone\'s own zoom, screen reader and text-size settings also work on this site.</p>' +
       '<button type="button" class="a11y-reset">Reset all</button>';
 
@@ -140,12 +158,13 @@ document.addEventListener('DOMContentLoaded', () => {
       sc.src = 'https://translate.google.com/translate_a/element.js?cb=bamGT';
       document.body.appendChild(sc);
     };
-    if (/googtrans=/.test(document.cookie)) loadGT();
+    if (curLang !== 'en') loadGT();
+    panel.querySelector('#a11y-lang').addEventListener('change', (e) => setLang(e.target.value));
 
     const open = (v) => {
       panel.hidden = !v;
       btn.setAttribute('aria-expanded', String(v));
-      if (v) { loadGT(); panel.querySelector('.a11y-close').focus(); }
+      if (v) { panel.querySelector('.a11y-close').focus(); }
     };
     btn.addEventListener('click', (e) => { e.stopPropagation(); open(panel.hidden); });
     panel.addEventListener('click', (e) => {
@@ -154,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (t.classList.contains('a11y-close')) { open(false); btn.focus(); return; }
       if (t.dataset.s) { st.size = Math.max(-1, Math.min(4, st.size + Number(t.dataset.s))); }
       else if (t.dataset.t) { st[t.dataset.t] = !st[t.dataset.t]; }
-      else if (t.classList.contains('a11y-reset')) { st = Object.assign({}, defaults); }
+      else if (t.classList.contains('a11y-reset')) { st = Object.assign({}, defaults); if (curLang !== 'en') { apply(); setLang('en'); return; } }
       apply();
     });
     document.addEventListener('click', () => { if (!panel.hidden) open(false); });
